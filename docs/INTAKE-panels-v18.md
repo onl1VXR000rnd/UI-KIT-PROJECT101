@@ -37,7 +37,7 @@ The mock is four panels and no price chart, and that is the scope.
 | 5 | Telemetry log | yes — **promoted** from `PREVIEW ONLY` to a real component |
 
 The chart is a **future plan, parked** (`docs/PARKED-chart.md`). It is not a gap in
-this composition and it is not a missing fifth column. It is a component that will
+this composition and it is not a missing sixth column. It is a component that will
 be built when it is asked for, and until then the kit is complete without it.
 
 The log changes status. In the mock it carries a comment declaring itself a preview
