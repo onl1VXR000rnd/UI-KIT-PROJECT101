@@ -1,0 +1,1701 @@
+<!DOCTYPE html>
+<html lang="en" data-density="ultra" data-scale="1" data-skin="aeon" data-gutter="8">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AEON // Component UI Kit — Control Surface</title>
+<meta name="description" content="AEON Component UI Kit. A dense, dark, high-chroma control surface for technical operators. Zero radius, zero decoration, zero tolerance for slop.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2304040E'/%3E%3Cpath d='M4 4h8v4.5L8.5 12H4z' fill='%232E7BFF'/%3E%3C/svg%3E">
+
+<link rel="stylesheet" href="dist/aeon.css">
+</head>
+
+<body data-view="console">
+
+<!-- ======================================================================
+     APP BAR — navigation lives here. There is no side rail in this system.
+     ====================================================================== -->
+<header class="appbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-name">AEON <span>/ UI</span></span>
+    <span class="brand-build">0.3.0</span>
+  </div>
+
+  <nav class="nav" aria-label="Primary">
+    <button class="nav-i" data-view-target="console" aria-current="page"><span class="nav-n">01</span>Console</button>
+    <button class="nav-i" data-view-target="components"><span class="nav-n">02</span>Components</button>
+    <button class="nav-i" data-view-target="patterns"><span class="nav-n">03</span>Patterns</button>
+    <button class="nav-i" data-view-target="tokens"><span class="nav-n">04</span>Tokens</button>
+    <button class="nav-i" data-view-target="spec"><span class="nav-n">05</span>Spec</button>
+    <button class="nav-i" data-view-target="redesign"><span class="nav-n">06</span>Trading OS</button>
+  </nav>
+
+  <div class="appbar-right">
+    <div class="stat">
+      <span class="stat-k">Feed</span>
+      <span class="stat-v stat-v--live"><span class="dot dot--pulse"></span> LIVE</span>
+    </div>
+    <div class="stat">
+      <span class="stat-k">Latency</span>
+      <span class="stat-v">12<small style="color:var(--fg-4)">ms</small></span>
+    </div>
+    <div class="stat">
+      <span class="stat-k">UTC</span>
+      <span class="stat-v" data-clock="utc">--:--:--</span>
+    </div>
+    <div class="stat">
+      <span class="stat-k">UTC+3</span>
+      <span class="stat-v" data-clock="utc3">--:--:--</span>
+    </div>
+    <button class="stat stat--btn" data-open-palette>
+      <span class="stat-k">Command</span>
+      <span class="stat-v"><span class="kbd">CTRL</span><span class="kbd">K</span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ======================================================================
+     CONTEXT BAR
+     ====================================================================== -->
+<div class="ctxbar">
+  <div class="crumbs">
+    <span>AEON</span><i>/</i><span>LAB</span><i>/</i><b data-view-crumb>CONSOLE</b>
+  </div>
+  <span class="rule--v" style="height:12px"></span>
+  <span class="mono-9" data-view-meta>01 / 06</span>
+
+  <span class="lbl">Density</span>
+  <div class="seg" role="group" aria-label="Density">
+    <button data-set-density="ultra" aria-pressed="true">ULTRA</button>
+    <button data-set-density="compact" aria-pressed="false">COMPACT</button>
+    <button data-set-density="comfortable" aria-pressed="false">COMFORT</button>
+  </div>
+
+  <span class="lbl ctx-opt">Scale</span>
+  <div class="seg ctx-opt" role="group" aria-label="UI scale">
+    <button data-set-scale="0.9" aria-pressed="false">90</button>
+    <button data-set-scale="1" aria-pressed="true">100</button>
+    <button data-set-scale="1.1" aria-pressed="false">110</button>
+    <button data-set-scale="1.25" aria-pressed="false">125</button>
+  </div>
+
+  <span class="lbl">Gap</span>
+  <div class="seg" role="group" aria-label="Panel gutter">
+    <button data-set-gutter="1" aria-pressed="false">1</button>
+    <button data-set-gutter="8" aria-pressed="true">8</button>
+    <button data-set-gutter="12" aria-pressed="false">12</button>
+    <button data-set-gutter="16" aria-pressed="false">16</button>
+  </div>
+
+  <span class="u-spacer"></span>
+
+  <span class="status status--live"><span class="dot dot--pulse"></span>SESSION OPEN</span>
+
+  <div class="seg" role="group" aria-label="Skin">
+    <button data-skin-set="aeon" aria-pressed="true">AEON</button>
+    <button data-skin-set="redshift" aria-pressed="false">REDSHIFT</button>
+    <button data-skin-set="grayscale" aria-pressed="false">GRAYSCALE</button>
+  </div>
+
+  <button class="btn btn--sm btn--primary" data-copy="--blue:#2E7BFF; --green:#B8FF3D; --red:#FF3B4E; --gold:#FFC53D;">
+    COPY TOKENS
+  </button>
+</div>
+
+<!-- ======================================================================
+     PAGE HEADER — section identity, one per view. Outside the panel grid
+     on purpose: a section label is page chrome, not a panel, and a grid
+     row for it would steal height from the panels when the view fills.
+     ====================================================================== -->
+<div class="page-hd">
+
+  <div class="sec" data-v="console">
+    <span class="sec-id">01</span>
+    <span class="sec-name">Live Console</span>
+    <span class="sec-note">vertical slice / every primitive composed under real density</span>
+  </div>
+
+  <div class="sec" data-v="tokens">
+    <span class="sec-id">04</span>
+    <span class="sec-name">Tokens</span>
+    <span class="sec-note">surface ladder / accent family / type scale</span>
+  </div>
+
+  <div class="sec" data-v="components">
+    <span class="sec-id">02</span>
+    <span class="sec-name">Components</span>
+    <span class="sec-note">primitives / one row per variant / copyable markup</span>
+  </div>
+
+  <div class="sec" data-v="patterns">
+    <span class="sec-id">03</span>
+    <span class="sec-name">Patterns</span>
+    <span class="sec-note">composed blocks, not primitives / each one owns a row rhythm</span>
+  </div>
+
+  <div class="sec" data-v="spec">
+    <span class="sec-id">05</span>
+    <span class="sec-name">Spec</span>
+    <span class="sec-note">the rules that do not bend / if a screen breaks one, the screen is wrong</span>
+  </div>
+
+  <div class="sec" data-v="redesign">
+    <span class="sec-id">06</span>
+    <span class="sec-name">Trading OS Redesign</span>
+    <span class="sec-note">AEON&#8209;LTX console rebuilt on kit primitives / dummy FX data / the v0.3 acceptance target</span>
+  </div>
+
+</div>
+
+<!-- ======================================================================
+     WORKSPACE
+     ====================================================================== -->
+<main class="workspace">
+
+
+  <!-- ---------------- POSITIONS BLOTTER ---------------- -->
+  <section data-v="console" class="panel panel--key c-9" aria-label="Positions blotter">
+    <div class="panel-hd">
+      <span class="panel-title">Positions</span>
+      <span class="panel-meta">USD&#8209;M &middot; 5 OPEN</span>
+      <span class="u-spacer"></span>
+      <div class="panel-actions">
+        <button class="btn btn--icon btn--sm btn--ghost" data-tip="Filter" aria-label="Filter">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1 2h8M2.5 5h5M4 8h2"/></svg>
+        </button>
+        <button class="btn btn--icon btn--sm btn--ghost" data-tip="Export CSV" aria-label="Export">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M5 1v6M2.5 4.5L5 7l2.5-2.5M1.5 9h7"/></svg>
+        </button>
+        <button class="btn btn--icon btn--sm btn--ghost" data-tip="Flatten all" data-modal="flatten" aria-label="Flatten">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1 1l8 8M9 1L1 9"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="tbl-tools">
+      <span class="input-wrap" style="width:150px">
+        <span class="ic"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="5" cy="5" r="3.6"/><path d="M8 8l3 3"/></svg></span>
+        <input class="input" type="search" placeholder="filter symbol…" style="height:var(--ctl-h-sm)">
+      </span>
+      <div class="seg">
+        <button aria-pressed="true">ALL</button>
+        <button aria-pressed="false">LONG</button>
+        <button aria-pressed="false">SHORT</button>
+      </div>
+      <span class="u-spacer"></span>
+      <span class="status status--live"><span class="dot dot--pulse"></span>STREAM 1.1s</span>
+      <button class="btn btn--sm btn--ghost" id="sim" aria-pressed="true"><span class="js-sim">SIM ON</span></button>
+    </div>
+
+    <div class="panel-bd">
+      <table class="tbl blotter" id="blotter">
+        <colgroup>
+          <col class="c-sym"><col class="c-side"><col class="c-qty"><col class="c-px">
+          <col class="c-px"><col class="c-pnl"><col class="c-pct"><col class="c-exp">
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Symbol</th>
+            <th>Side</th>
+            <th class="num">Qty</th>
+            <th class="num">Entry</th>
+            <th class="num">Last</th>
+            <th class="num">P&amp;L</th>
+            <th class="num">%</th>
+            <th class="num">Exp</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-px="64120.50" data-entry="63480.00" data-qty="0.42" data-side="long" data-dec="2">
+            <td class="c-sym">BTC/USDT</td>
+            <td><span class="side-tag side-tag--long">LONG</span></td>
+            <td class="num">0.42</td>
+            <td class="num c-mute">63,480.00</td>
+            <td class="num js-px">64,120.50</td>
+            <td class="num num--up js-pnl">+269</td>
+            <td class="num num--up js-pct">+1.01%</td>
+            <td><span class="exp-cell"><span class="meter"><i style="--v:62%"></i></span>62</span></td>
+          </tr>
+          <tr data-px="3084.10" data-entry="3120.40" data-qty="6.8" data-side="long" data-dec="2">
+            <td class="c-sym">ETH/USDT</td>
+            <td><span class="side-tag side-tag--long">LONG</span></td>
+            <td class="num">6.80</td>
+            <td class="num c-mute">3,120.40</td>
+            <td class="num js-px">3,084.10</td>
+            <td class="num num--down js-pnl">&minus;247</td>
+            <td class="num num--down js-pct">&minus;1.16%</td>
+            <td><span class="exp-cell"><span class="meter"><i style="--v:44%"></i></span>44</span></td>
+          </tr>
+          <tr data-px="145.86" data-entry="148.20" data-qty="120" data-side="short" data-dec="2">
+            <td class="c-sym">SOL/USDT</td>
+            <td><span class="side-tag side-tag--short">SHORT</span></td>
+            <td class="num">120</td>
+            <td class="num c-mute">148.20</td>
+            <td class="num js-px">145.86</td>
+            <td class="num num--up js-pnl">+281</td>
+            <td class="num num--up js-pct">+1.58%</td>
+            <td><span class="exp-cell"><span class="meter"><i style="--v:28%"></i></span>28</span></td>
+          </tr>
+          <tr data-px="0.8615" data-entry="0.8420" data-qty="4200" data-side="long" data-dec="4">
+            <td class="c-sym">ARB/USDT</td>
+            <td><span class="side-tag side-tag--long">LONG</span></td>
+            <td class="num">4,200</td>
+            <td class="num c-mute">0.8420</td>
+            <td class="num js-px">0.8615</td>
+            <td class="num num--up js-pnl">+82</td>
+            <td class="num num--up js-pct">+2.32%</td>
+            <td><span class="exp-cell"><span class="meter"><i style="--v:19%"></i></span>19</span></td>
+          </tr>
+          <tr data-px="18.120" data-entry="17.840" data-qty="260" data-side="short" data-dec="3">
+            <td class="c-sym">LINK/USDT</td>
+            <td><span class="side-tag side-tag--short">SHORT</span></td>
+            <td class="num">260</td>
+            <td class="num c-mute">17.840</td>
+            <td class="num js-px">18.120</td>
+            <td class="num num--down js-pnl">&minus;73</td>
+            <td class="num num--down js-pct">&minus;1.57%</td>
+            <td><span class="exp-cell"><span class="meter"><i style="--v:12%"></i></span>12</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="blotter-sum">
+      <div>NET P&amp;L <b class="num num--up" id="net-pnl">+312</b></div>
+      <div>GROSS <b class="num">$186,420</b></div>
+      <div>MARGIN <b class="num">24.8%</b></div>
+      <div>LEVERAGE <b class="num">3.2&times;</b></div>
+      <div class="u-dim2">SELECT A ROW &middot; CLICK TO PIN</div>
+    </div>
+  </section>
+
+  <!-- ---------------- ORDER TICKET ---------------- -->
+  <section data-v="console" class="panel c-6" aria-label="Order ticket">
+    <div class="panel-hd">
+      <span class="panel-title">Order Ticket</span>
+      <span class="panel-meta">LIMIT</span>
+      <span class="u-spacer"></span>
+      <span class="badge badge--priv">ARMED</span>
+    </div>
+
+    <div class="ticket">
+      <div class="ticket-side" role="group" aria-label="Side">
+        <button data-side="long" aria-pressed="true">BUY / LONG</button>
+        <button data-side="short" aria-pressed="false">SELL / SHORT</button>
+      </div>
+
+      <div class="ticket-body">
+        <div class="form-grid form-grid--2">
+          <label class="field">
+            <span class="field-lbl">Symbol</span>
+            <select class="select">
+              <option>BTC/USDT</option>
+              <option>ETH/USDT</option>
+              <option>SOL/USDT</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field-lbl">TIF</span>
+            <select class="select">
+              <option>GTC</option>
+              <option>IOC</option>
+              <option>FOK</option>
+              <option>DAY</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="form-grid form-grid--2">
+          <label class="field">
+            <span class="field-lbl">Quantity</span>
+            <span class="stepper">
+              <button class="step" data-dir="down" aria-label="Decrease">&minus;</button>
+              <input class="input" id="tk-qty" value="0.42" data-step="0.01" data-dec="2">
+              <button class="step" data-dir="up" aria-label="Increase">+</button>
+            </span>
+          </label>
+          <label class="field">
+            <span class="field-lbl">Limit price</span>
+            <span class="stepper">
+              <button class="step" data-dir="down" aria-label="Decrease">&minus;</button>
+              <input class="input" value="64100.00" data-step="10" data-dec="2">
+              <button class="step" data-dir="up" aria-label="Increase">+</button>
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <dl class="ticket-preview">
+        <dt>NOTIONAL</dt><dd>26,922.00</dd>
+        <dt>EST. FEE</dt><dd>13.46</dd>
+        <dt>INIT. MARGIN</dt><dd class="warn">8,974.00</dd>
+      </dl>
+
+      <div class="ticket-ft">
+        <button class="btn btn--exec" id="exec" data-armed="false">
+          <span class="js-exec-lbl">EXECUTE</span>
+        </button>
+        <button class="btn btn--ghost btn--sm" data-modal="boot">ARM</button>
+        <span class="u-spacer"></span>
+        <button class="btn btn--quiet btn--sm">RESET</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------- DEPTH LADDER ---------------- -->
+  <section data-v="console" class="panel c-4" aria-label="Depth ladder">
+    <div class="panel-hd">
+      <span class="panel-title">Depth</span>
+      <span class="panel-meta">BTC/USDT &middot; 0.5</span>
+      <span class="u-spacer"></span>
+      <span class="status status--live"><span class="dot dot--pulse"></span></span>
+    </div>
+
+    <div class="panel-bd" style="padding:var(--sp-1) 0">
+      <div class="ladder">
+        <div class="ladder-row ask"><span class="p">64,148.50</span><span class="q">1.24</span><i style="--w:38%"></i></div>
+        <div class="ladder-row ask"><span class="p">64,144.00</span><span class="q">0.86</span><i style="--w:26%"></i></div>
+        <div class="ladder-row ask"><span class="p">64,139.50</span><span class="q">2.10</span><i style="--w:64%"></i></div>
+        <div class="ladder-row ask"><span class="p">64,135.00</span><span class="q">0.42</span><i style="--w:13%"></i></div>
+        <div class="ladder-row ask"><span class="p">64,130.50</span><span class="q">1.68</span><i style="--w:51%"></i></div>
+
+        <div class="ladder-mid">
+          <span class="lbl">SPREAD</span>
+          <span>0.50</span>
+        </div>
+
+        <div class="ladder-row bid"><span class="p">64,120.50</span><span class="q">0.94</span><i style="--w:29%"></i></div>
+        <div class="ladder-row bid"><span class="p">64,116.00</span><span class="q">2.46</span><i style="--w:75%"></i></div>
+        <div class="ladder-row bid"><span class="p">64,111.50</span><span class="q">1.12</span><i style="--w:34%"></i></div>
+        <div class="ladder-row bid"><span class="p">64,107.00</span><span class="q">3.28</span><i style="--w:100%"></i></div>
+        <div class="ladder-row bid"><span class="p">64,102.50</span><span class="q">0.58</span><i style="--w:18%"></i></div>
+      </div>
+    </div>
+
+    <div class="panel-ft">
+      <span>BID 64,120.50</span>
+      <span class="u-spacer"></span>
+      <span>ASK 64,148.50</span>
+    </div>
+  </section>
+
+  <!-- ---------------- SESSION ---------------- -->
+  <section data-v="console" class="panel c-5" aria-label="Session">
+    <div class="panel-hd">
+      <span class="panel-title">Session</span>
+      <span class="panel-meta">SINCE 00:00 UTC</span>
+    </div>
+
+    <div class="panel-bd panel-bd--pad">
+      <div class="u-row" style="margin-bottom:var(--sp-3)">
+        <div class="kpi" style="padding-left:0;border-left:0">
+          <span class="kpi-k">Net P&amp;L</span>
+          <span class="kpi-v u-up">+1,284<span class="u">USD</span></span>
+          <span class="kpi-d kpi-d--up">&#9650; 4.12% vs. prev</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-k">Win</span>
+          <span class="kpi-v">62<span class="u">%</span></span>
+          <span class="kpi-d">38 trades</span>
+        </div>
+      </div>
+
+      <svg class="spark spark--up" viewBox="0 0 200 34" preserveAspectRatio="none" aria-hidden="true">
+        <line class="base" x1="0" y1="17" x2="200" y2="17"/>
+        <polygon class="area" points="0,28 16,25 32,27 48,20 64,22 80,16 96,18 112,11 128,14 144,8 160,10 176,5 200,7 200,34 0,34"/>
+        <polyline points="0,28 16,25 32,27 48,20 64,22 80,16 96,18 112,11 128,14 144,8 160,10 176,5 200,7"/>
+      </svg>
+
+      <div style="margin-top:var(--sp-3);display:flex;flex-direction:column;gap:var(--sp-2)">
+        <div class="meter-row">
+          <span class="lbl">Gross exposure</span>
+          <span class="val">62%</span>
+          <div class="seg-meter"><i style="--v:62%;--c:var(--green)"></i></div>
+        </div>
+        <div class="meter-row">
+          <span class="lbl">Margin used</span>
+          <span class="val">24.8%</span>
+          <div class="seg-meter"><i style="--v:25%;--c:var(--blue)"></i></div>
+        </div>
+        <div class="meter-row">
+          <span class="lbl">VaR 95 / 1d</span>
+          <span class="val" style="color:var(--orange)">71%</span>
+          <div class="seg-meter"><i style="--v:71%;--c:var(--orange)"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------- RISK ---------------- -->
+  <section data-v="console" class="panel c-8" aria-label="Risk">
+    <div class="panel-hd">
+      <span class="panel-title">Risk Envelope</span>
+      <span class="panel-meta">REAL&#8209;TIME</span>
+      <span class="u-spacer"></span>
+      <span class="badge badge--warn">2 BREACHES</span>
+    </div>
+    <div class="panel-bd panel-bd--pad">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-3) var(--sp-4)">
+        <div class="meter-row">
+          <span class="lbl">Delta</span><span class="val">+0.42</span>
+          <div class="seg-meter"><i style="--v:58%;--c:var(--green)"></i></div>
+        </div>
+        <div class="meter-row">
+          <span class="lbl">Gamma</span><span class="val">&minus;0.08</span>
+          <div class="seg-meter"><i style="--v:22%;--c:var(--red)"></i></div>
+        </div>
+        <div class="meter-row">
+          <span class="lbl">Vega</span><span class="val">1,240</span>
+          <div class="seg-meter"><i style="--v:44%;--c:var(--blue)"></i></div>
+        </div>
+        <div class="meter-row">
+          <span class="lbl">Theta</span><span class="val">&minus;310</span>
+          <div class="seg-meter"><i style="--v:31%;--c:var(--orange)"></i></div>
+        </div>
+        <div class="meter-row">
+          <span class="lbl">Concentration</span><span class="val" style="color:var(--red)">86%</span>
+          <div class="seg-meter"><i style="--v:86%;--c:var(--red)"></i></div>
+        </div>
+        <div class="meter-row">
+          <span class="lbl">Liquidity buffer</span><span class="val">54%</span>
+          <div class="seg-meter"><i style="--v:54%;--c:var(--green)"></i></div>
+        </div>
+      </div>
+    </div>
+    <div class="panel-ft">
+      <span class="u-warn">&#9650; CONCENTRATION ABOVE 80% POLICY</span>
+      <span class="u-spacer"></span>
+      <button class="btn btn--quiet btn--sm" data-tip="Open risk policy">POLICY</button>
+    </div>
+  </section>
+
+  <!-- ---------------- EVENT LOG ---------------- -->
+  <section data-v="console" class="panel c-8" aria-label="Event log">
+    <div class="panel-hd">
+      <span class="panel-title">Event Log</span>
+      <span class="panel-meta">TAIL &middot; 8</span>
+      <span class="u-spacer"></span>
+      <div class="panel-actions">
+        <button class="btn btn--icon btn--sm btn--ghost" data-tip="Pause tail" aria-label="Pause">
+          <svg width="9" height="9" viewBox="0 0 10 10" fill="currentColor"><rect x="2" y="1.5" width="2" height="7"/><rect x="6" y="1.5" width="2" height="7"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="panel-bd">
+      <div class="log">
+        <div class="log-row log-row--up">
+          <span class="sev sev--up"></span>
+          <time>14:32:08</time><span class="lvl">FILL</span>
+          <span class="msg">BUY <em>0.42 BTC/USDT</em> @ 64,100.00 &middot; 100%</span>
+          <span class="tag badge badge--up">FILLED</span>
+        </div>
+        <div class="log-row log-row--info">
+          <span class="sev sev--info"></span>
+          <time>14:31:54</time><span class="lvl">INFO</span>
+          <span class="msg">Order <em>#88214</em> accepted &middot; venue BINANCE</span>
+          <span class="tag badge badge--info">ACK</span>
+        </div>
+        <div class="log-row log-row--warn">
+          <span class="sev sev--warn"></span>
+          <time>14:31:02</time><span class="lvl">WARN</span>
+          <span class="msg">Feed latency <em>142 ms</em> &middot; exceeding 100 ms policy</span>
+          <span class="tag badge badge--warn">DEGRADED</span>
+        </div>
+        <div class="log-row log-row--down">
+          <span class="sev sev--down"></span>
+          <time>14:29:41</time><span class="lvl">RISK</span>
+          <span class="msg">Concentration limit breached &middot; <em>BTC 86%</em></span>
+          <span class="tag badge badge--down">BREACH</span>
+        </div>
+        <div class="log-row log-row--info">
+          <span class="sev sev--info"></span>
+          <time>14:28:15</time><span class="lvl">INFO</span>
+          <span class="msg">Reconciliation complete &middot; 0 drift</span>
+          <span class="tag badge badge--mute">OK</span>
+        </div>
+        <div class="log-row log-row--up">
+          <span class="sev sev--up"></span>
+          <time>14:26:00</time><span class="lvl">FILL</span>
+          <span class="msg">SELL <em>120 SOL/USDT</em> @ 148.20 &middot; 100%</span>
+          <span class="tag badge badge--up">FILLED</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------- LATENCY / HEALTH ---------------- -->
+  <section data-v="console" class="panel c-8" aria-label="Venue health">
+    <div class="panel-hd">
+      <span class="panel-title">Venue Health</span>
+      <span class="panel-meta">3 VENUES</span>
+    </div>
+    <div class="panel-bd">
+      <table class="tbl">
+        <colgroup><col style="width:38%"><col style="width:16%"><col style="width:16%"><col style="width:16%"><col style="width:14%"></colgroup>
+        <thead>
+          <tr><th>Venue</th><th class="num">Ping</th><th class="num">Jitter</th><th class="num">Fill</th><th class="num">State</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="c-sym">BINANCE</td>
+            <td class="num">12 ms</td><td class="num">1.2</td><td class="num">99.8%</td>
+            <td><span class="badge badge--up">OK</span></td>
+          </tr>
+          <tr>
+            <td class="c-sym">BYBIT</td>
+            <td class="num">24 ms</td><td class="num">3.8</td><td class="num">99.1%</td>
+            <td><span class="badge badge--up">OK</span></td>
+          </tr>
+          <tr>
+            <td class="c-sym">OKX</td>
+            <td class="num u-warn">142 ms</td><td class="num u-warn">18.4</td><td class="num">97.4%</td>
+            <td><span class="badge badge--warn">DEGRADED</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="panel-ft">
+      <span class="status status--live"><span class="dot dot--pulse"></span>2 HEALTHY</span>
+      <span class="u-spacer"></span>
+      <span class="u-warn">1 DEGRADED</span>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       TOKENS
+       ==================================================================== -->
+
+  <!-- ---------------- SURFACES ---------------- -->
+  <section data-v="tokens" class="panel c-12" aria-label="Surfaces">
+    <div class="panel-hd">
+      <span class="panel-title">Surface Ladder</span>
+      <span class="panel-meta">7 STEPS &middot; 1.5&#8211;2.6&times; LUMINANCE</span>
+      <span class="u-spacer"></span>
+      <span class="panel-meta">CANONICAL VALUES &middot; SKIN OVERRIDES AT RUNTIME</span>
+    </div>
+    <div class="panel-bd panel-bd--pad">
+      <div class="sw-grid" style="grid-template-columns:repeat(7,1fr)">
+        <button class="sw" data-hex="#010108" data-name="void">
+          <span class="sw-chip" style="background:var(--void)"></span>
+          <span class="sw-info"><span class="sw-n">Void</span><span class="sw-h">#010108</span></span>
+        </button>
+        <button class="sw" data-hex="#02020A" data-name="sunken">
+          <span class="sw-chip" style="background:var(--s-sunken)"></span>
+          <span class="sw-info"><span class="sw-n">Sunken</span><span class="sw-h">#02020A</span></span>
+        </button>
+        <button class="sw" data-hex="#04040E" data-name="s-0">
+          <span class="sw-chip" style="background:var(--s-0)"></span>
+          <span class="sw-info"><span class="sw-n">S-0</span><span class="sw-h">#04040E</span></span>
+        </button>
+        <button class="sw" data-hex="#0A0A1E" data-name="s-1">
+          <span class="sw-chip" style="background:var(--s-1)"></span>
+          <span class="sw-info"><span class="sw-n">S-1</span><span class="sw-h">#0A0A1E</span></span>
+        </button>
+        <button class="sw" data-hex="#10102B" data-name="s-2">
+          <span class="sw-chip" style="background:var(--s-2)"></span>
+          <span class="sw-info"><span class="sw-n">S-2</span><span class="sw-h">#10102B</span></span>
+        </button>
+        <button class="sw" data-hex="#17173C" data-name="s-3">
+          <span class="sw-chip" style="background:var(--s-3)"></span>
+          <span class="sw-info"><span class="sw-n">S-3</span><span class="sw-h">#17173C</span></span>
+        </button>
+        <button class="sw" data-hex="#1E1E4A" data-name="s-4">
+          <span class="sw-chip" style="background:var(--s-4)"></span>
+          <span class="sw-info"><span class="sw-n">S-4</span><span class="sw-h">#1E1E4A</span></span>
+        </button>
+      </div>
+
+      <div class="spec-note" style="margin-top:var(--sp-3)">
+        Hierarchy comes from luminance, never from shadow. Lines are cool white at 14 / 26 / 42% &#8212;
+        a black border on a near-black surface is invisible, and invisible structure is not structure.
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------- ACCENTS ---------------- -->
+  <section data-v="tokens" class="panel c-12" aria-label="Accents">
+    <div class="panel-hd">
+      <span class="panel-title">Accent Family</span>
+      <span class="panel-meta">ONE HUE &middot; ONE JOB</span>
+      <span class="u-spacer"></span>
+      <span class="panel-meta">AREA BUDGET &le; 5%</span>
+    </div>
+    <div class="panel-bd panel-bd--pad">
+      <div class="acc-strip" aria-hidden="true">
+        <i style="background:var(--blue)"></i><i style="background:var(--green)"></i><i style="background:var(--red)"></i><i style="background:var(--orange)"></i><i style="background:var(--gold)"></i><i style="background:var(--navy)"></i>
+      </div>
+
+      <div class="acc-list">
+        <div class="acc-row"><span class="acc-chip" style="background:var(--blue)"></span><span class="acc-name">Blue</span><span class="acc-hex">#2E7BFF</span><span class="acc-cr">5.2:1</span><span class="acc-role">Interaction &#8212; focus border, active tab, selection, link</span></div>
+        <div class="acc-row"><span class="acc-chip" style="background:var(--green)"></span><span class="acc-name">Green</span><span class="acc-hex">#B8FF3D</span><span class="acc-cr">16.9:1</span><span class="acc-role">Live feed, streaming, connected, positive P&amp;L</span></div>
+        <div class="acc-row"><span class="acc-chip" style="background:var(--red)"></span><span class="acc-name">Red</span><span class="acc-hex">#FF3B4E</span><span class="acc-cr">5.8:1</span><span class="acc-role">Negative P&amp;L, destructive action, limit breach</span></div>
+        <div class="acc-row"><span class="acc-chip" style="background:var(--orange)"></span><span class="acc-name">Orange</span><span class="acc-hex">#FF8A1F</span><span class="acc-cr">8.7:1</span><span class="acc-role">Degraded &#8212; latency, stale quote, partial fill</span></div>
+        <div class="acc-row"><span class="acc-chip" style="background:var(--gold)"></span><span class="acc-name">Gold</span><span class="acc-hex">#FFC53D</span><span class="acc-cr">12.8:1</span><span class="acc-role">Privileged &#8212; focus ring, armed state, EXECUTE only</span></div>
+        <div class="acc-row"><span class="acc-chip" style="background:var(--navy)"></span><span class="acc-name" style="color:var(--fg-3)">Navy</span><span class="acc-hex">#1B2A6B</span><span class="acc-cr">struct</span><span class="acc-role">Structure, not signal &#8212; heatmap, chart grid, cell band</span></div>
+      </div>
+      </div>
+
+      <div class="spec-row" style="margin-top:var(--sp-3);gap:var(--sp-4)">
+        <span class="status status--live"><span class="dot"></span>GREEN = LIVE / UP</span>
+        <span class="status status--dead"><span class="dot"></span>RED = DOWN / BREACH</span>
+        <span class="status status--warn"><span class="dot"></span>ORANGE = DEGRADED</span>
+        <span class="status" style="color:var(--gold)"><span class="dot"></span>GOLD = FOCUS / ARMED</span>
+        <span class="status" style="color:var(--blue)"><span class="dot"></span>BLUE = INTERACTION</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------- TYPOGRAPHY ---------------- -->
+  <section data-v="tokens" class="panel c-24" aria-label="Typography">
+    <div class="panel-hd">
+      <span class="panel-title">Type System</span>
+      <span class="panel-meta">CHAKRA PETCH / BARLOW / JETBRAINS MONO</span>
+    </div>
+    <div class="panel-bd panel-bd--pad">
+      <div class="type-row">
+        <div class="type-meta"><b>CHAKRA 18</b>core<br>600 / 0.02em</div>
+        <div style="font-family:var(--font-core);font-size:var(--fs-18);font-weight:600;letter-spacing:0.02em">POSITION MANAGEMENT</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><b>CHAKRA 13</b>chrome<br>600 / 0.08em</div>
+        <div style="font-family:var(--font-core);font-size:var(--fs-13);font-weight:600;letter-spacing:0.08em;text-transform:uppercase">Execution &amp; Routing Control</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><b>CHAKRA 9</b>label<br>500 / 0.14em</div>
+        <div class="lbl" style="font-size:var(--fs-9);color:var(--fg-2)">GROSS EXPOSURE &middot; REALISED P&amp;L &middot; MARGIN RATIO</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><b>BARLOW 12</b>ui<br>400 / 1.6</div>
+        <div class="p" style="max-width:none">Barlow carries running copy and form values. It is the only humanist voice in the system, and it is deliberately quiet.</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><b>MONO 11</b>data<br>400 / tabular</div>
+        <div class="num" style="font-size:var(--fs-11);color:var(--fg-1)">64,120.50 &nbsp; 0.42 &nbsp; +269 &nbsp; 14:32:08 &nbsp; #88214</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><b>MONO 24</b>readout<br>500 / 1.1</div>
+        <div class="num" style="font-size:var(--fs-24);color:var(--green)">+1,284.40</div>
+      </div>
+    </div>
+    <div class="panel-ft">
+      <span>9 / 10 / 11 / 12 / 13 / 15 / 18 / 24 / 32</span>
+      <span class="u-spacer"></span><span>TABULAR &middot; SLASHED ZERO</span>
+    </div>
+  </section>
+
+
+  <!-- ---------------- BUTTONS ---------------- -->
+  <section data-v="components" class="panel c-12" aria-label="Buttons">
+    <div class="panel-hd">
+      <span class="panel-title">Controls</span>
+      <span class="panel-meta">5 VARIANTS &middot; 3 SIZES</span>
+    </div>
+    <div class="panel-bd panel-bd--pad">
+      <div class="spec">
+        <div class="spec-row">
+          <button class="btn">DEFAULT</button>
+          <button class="btn btn--primary">PRIMARY</button>
+          <button class="btn btn--ghost">GHOST</button>
+          <button class="btn btn--quiet">QUIET</button>
+          <button class="btn btn--danger">DANGER</button>
+          <button class="btn btn--exec">EXECUTE</button>
+        </div>
+
+        <div class="spec-row">
+          <button class="btn btn--primary btn--sm">SMALL</button>
+          <button class="btn btn--primary">MEDIUM</button>
+          <button class="btn btn--primary btn--lg">LARGE</button>
+          <span class="rule--v" style="height:14px"></span>
+          <button class="btn btn--icon" aria-label="Settings" data-tip="Settings">
+            <svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.6v1.7M8 12.7v1.7M14.4 8h-1.7M3.3 8H1.6M12.5 3.5l-1.2 1.2M4.7 11.3l-1.2 1.2M12.5 12.5l-1.2-1.2M4.7 4.7L3.5 3.5"/></svg>
+          </button>
+          <button class="btn btn--icon btn--danger" aria-label="Delete" data-tip="Delete">
+            <svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5"/></svg>
+          </button>
+        </div>
+
+        <div class="spec-row">
+          <button class="btn btn--primary" disabled>DISABLED</button>
+          <button class="btn" aria-busy="true"><span class="spin"></span>ROUTING</button>
+          <button class="btn btn--primary">SEND <span class="kbd">CTRL</span><span class="kbd">S</span></button>
+          <div class="btn-group">
+            <button class="btn btn--sm">1M</button>
+            <button class="btn btn--sm">5M</button>
+            <button class="btn btn--sm">1H</button>
+            <button class="btn btn--sm">1D</button>
+          </div>
+        </div>
+
+        <div class="spec-row">
+          <button class="btn btn--sm btn--ghost">GHOST</button>
+          <button class="btn btn--sm btn--quiet">QUIET</button>
+          <button class="btn btn--sm btn--danger">VOID</button>
+          <button class="btn btn--sm btn--solid-danger">CONFIRM VOID</button>
+          <span class="lbl">SOLID FILL IS DESTRUCTIVE ONLY</span>
+        </div>
+
+        <div class="spec-note">
+          Primary is an outline, not a slab. Solid fill is reserved for the single commit action,
+          and gold only appears on <span class="u-hi">EXECUTE</span>.
+        </div>
+      </div>
+    </div>
+    <div class="panel-ft">
+      <span>24 / 20 / 28 PX</span><span class="u-spacer"></span><span>FOCUS = GOLD &middot; HOVER = BLUE</span>
+    </div>
+  </section>
+
+  <!-- ---------------- CHOICE ---------------- -->
+  <section data-v="components" class="panel c-12" aria-label="Choice controls">
+    <div class="panel-hd">
+      <span class="panel-title">Choice</span>
+      <span class="panel-meta">12px</span>
+    </div>
+    <div class="panel-bd panel-bd--pad">
+      <div style="display:flex;flex-direction:column;gap:var(--sp-3)">
+        <div style="display:flex;flex-direction:column;gap:var(--sp-2)">
+          <label class="check"><input type="checkbox" checked><span class="txt">Persist layout on exit<small>Workspace &amp; panel sizes</small></span></label>
+          <label class="check"><input type="checkbox"><span class="txt">Confirm every order</span></label>
+          <label class="check"><input type="checkbox" disabled><span class="txt">Allow market orders</span></label>
+        </div>
+
+        <hr class="rule">
+
+        <div style="display:flex;flex-direction:column;gap:var(--sp-2)">
+          <label class="check"><input type="radio" name="routing" checked><span class="txt">Smart order router<small>Split across venues by price</small></span></label>
+          <label class="check"><input type="radio" name="routing"><span class="txt">Direct venue</span></label>
+        </div>
+
+        <hr class="rule">
+
+        <div style="display:flex;flex-direction:column;gap:var(--sp-2)">
+          <label class="switch"><input type="checkbox" checked><span>Live execution</span></label>
+          <label class="switch"><input type="checkbox"><span>Paper mode</span></label>
+        </div>
+
+        <div class="field">
+          <div class="u-row" style="justify-content:space-between">
+            <span class="field-lbl">Slippage tolerance</span>
+            <span class="num" style="font-size:var(--fs-10);color:var(--fg-1)">0.15%</span>
+          </div>
+          <input class="range" type="range" min="0" max="100" value="15">
+        </div>
+
+        <hr class="rule">
+
+        <label class="field" style="max-width:240px">
+          <span class="field-lbl">Max order size <span class="opt">USD</span></span>
+          <span class="input-wrap">
+            <input class="input input--unit" value="250000">
+            <span class="unit">USD</span>
+          </span>
+          <span class="field-hint">Hard block above this notional</span>
+        </label>
+      </div>
+    </div>
+    <div class="panel-ft">
+      <span>12PX BOX</span><span class="u-spacer"></span><span>NO RADIUS &middot; NO PILL</span>
+    </div>
+  </section>
+
+  <!-- ---------------- FORMS ---------------- -->
+  <section data-v="components" class="panel c-10" aria-label="Form controls">
+    <div class="panel-hd">
+      <span class="panel-title">Input</span>
+      <span class="panel-meta">GOLD = FOCUS</span>
+    </div>
+    <div class="panel-bd panel-bd--pad">
+      <div class="form-grid form-grid--2">
+        <label class="field">
+          <span class="field-lbl">Symbol <span class="req">*</span></span>
+          <span class="input-wrap">
+            <span class="ic"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="5" cy="5" r="3.6"/><path d="M8 8l3 3"/></svg></span>
+            <input class="input" placeholder="search instrument…">
+          </span>
+          <span class="field-hint">Type or use &#8593;&#8595; in the palette</span>
+        </label>
+
+        <label class="field">
+          <span class="field-lbl">Account</span>
+          <select class="select">
+            <option>MAIN &middot; 0x7F3A</option>
+            <option>HEDGE &middot; 0x21C4</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="field-lbl">Limit price</span>
+          <span class="input-wrap">
+            <input class="input input--unit" value="64100.00">
+            <span class="unit">USDT</span>
+          </span>
+        </label>
+
+        <label class="field">
+          <span class="field-lbl">Client order ID</span>
+          <input class="input" value="aeon-88215" aria-invalid="true">
+          <span class="field-err">&#9650; Duplicate of a working order</span>
+        </label>
+
+        <label class="field" style="grid-column:1/-1">
+          <span class="field-lbl">Note <span class="opt">optional</span></span>
+          <textarea class="textarea" rows="2" placeholder="Free text attached to the order record…"></textarea>
+        </label>
+      </div>
+    </div>
+    <div class="panel-ft">
+      <span>MONO 11 VALUE</span><span class="u-spacer"></span><span>SUNKEN WELL &middot; 1PX LINE</span>
+    </div>
+  </section>
+
+  <!-- ---------------- STATUS ---------------- -->
+  <section data-v="components" class="panel c-7" aria-label="Status">
+    <div class="panel-hd">
+      <span class="panel-title">Status</span>
+      <span class="panel-meta">BADGE / CHIP / DOT</span>
+    </div>
+    <div class="panel-bd panel-bd--pad">
+      <div class="spec">
+        <div class="spec-row">
+          <span class="badge badge--up">FILLED</span>
+          <span class="badge badge--down">REJECTED</span>
+          <span class="badge badge--warn">PARTIAL</span>
+          <span class="badge badge--info">WORKING</span>
+          <span class="badge badge--priv">ARMED</span>
+          <span class="badge badge--mute">CANCELLED</span>
+        </div>
+        <hr class="rule">
+        <div class="spec-row">
+          <span class="status status--live"><span class="dot dot--pulse"></span>STREAMING</span>
+          <span class="status status--warn"><span class="dot"></span>DEGRADED</span>
+          <span class="status status--dead"><span class="dot"></span>DISCONNECTED</span>
+        </div>
+        <hr class="rule">
+        <div class="spec-row">
+          <span class="chip">ORDERS <b>14</b></span>
+          <span class="chip">FILLS <b>382</b></span>
+          <span class="chip">DRIFT <b>0</b></span>
+        </div>
+      </div>
+    </div>
+    <div class="panel-ft">
+      <span>SEMANTIC ONLY</span><span class="u-spacer"></span><span>NEVER DECORATIVE</span>
+    </div>
+  </section>
+
+  <!-- ---------------- TABS ---------------- -->
+  <section data-v="components" class="panel c-7" aria-label="Tabs">
+    <div class="panel-hd">
+      <span class="panel-title">Tabs &amp; Segmented</span>
+    </div>
+    <div class="panel-bd">
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" aria-selected="true" aria-controls="tp1">Positions <span class="cnt">5</span></button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="tp2">Orders <span class="cnt">14</span></button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="tp3">Fills <span class="cnt">382</span></button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="tp4">Audit</button>
+      </div>
+      <div class="tabpanel" id="tp1">
+        <p class="p" style="font-size:var(--fs-11)">Five open positions, net long. Concentration in BTC above policy at 86%.</p>
+      </div>
+      <div class="tabpanel" id="tp2" hidden>
+        <p class="p" style="font-size:var(--fs-11)">Fourteen resting orders across three venues. Oldest is 00:14:22.</p>
+      </div>
+      <div class="tabpanel" id="tp3" hidden>
+        <p class="p" style="font-size:var(--fs-11)">382 fills today, 62% win rate, average hold 47 minutes.</p>
+      </div>
+      <div class="tabpanel" id="tp4" hidden>
+        <p class="p" style="font-size:var(--fs-11)">Every state transition is append-only and signed.</p>
+      </div>
+
+      <div style="padding:0 var(--sp-3) var(--sp-3)">
+        <div class="spec-hd"><span class="lbl">Segmented</span><span class="u-spacer"></span><span class="spec-note">single choice</span></div>
+        <div style="margin-top:var(--sp-2)" class="spec-row">
+          <div class="seg">
+            <button aria-pressed="true">1M</button>
+            <button aria-pressed="false">5M</button>
+            <button aria-pressed="false">15M</button>
+            <button aria-pressed="false">1H</button>
+            <button aria-pressed="false">4H</button>
+            <button aria-pressed="false">1D</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------- OVERLAYS ---------------- -->
+  <section data-v="components" class="panel c-8" aria-label="Overlays">
+    <div class="panel-hd">
+      <span class="panel-title">Overlays</span>
+      <span class="panel-meta">FOCUS&#8209;TRAPPED</span>
+    </div>
+    <div class="panel-bd panel-bd--pad">
+      <div class="spec">
+        <div class="spec-row">
+          <button class="btn btn--danger btn--sm" data-modal="flatten">FLATTEN ALL</button>
+          <button class="btn btn--sm" data-modal="cancel">CANCEL ALL</button>
+          <button class="btn btn--sm" data-modal="boot">ARM EXECUTION</button>
+          <button class="btn btn--primary btn--sm" data-open-palette>COMMAND PALETTE</button>
+        </div>
+        <hr class="rule">
+        <div class="spec-row">
+          <div style="position:relative">
+            <button class="btn btn--sm" id="menu-btn" aria-haspopup="true" aria-expanded="false">MENU</button>
+            <div class="menu" id="menu" hidden>
+              <button>Duplicate order <span class="k">CTRL D</span></button>
+              <button>Amend price <span class="k">CTRL E</span></button>
+              <button>Copy order ID</button>
+              <hr>
+              <button class="danger">Cancel order</button>
+            </div>
+          </div>
+          <button class="btn btn--sm btn--ghost" data-tip="Tooltip renders above">HOVER FOR TIP</button>
+          <span class="lbl">ESC CLOSES &middot; TAB TRAPS</span>
+        </div>
+        <div class="spec-note">
+          The veil is a flat ink wash, never a blur. Armed confirmations take a gold border and a
+          single glow &#8212; one of only three places in the system where a glow is permitted.
+        </div>
+      </div>
+    </div>
+    <div class="panel-ft">
+      <span>Z 200</span><span class="u-spacer"></span><span>FLAT VEIL &middot; NO BACKDROP FILTER</span>
+    </div>
+  </section>
+
+  <!-- ---------------- KEYBOARD ---------------- -->
+  <section data-v="components" class="panel panel--fit c-8" aria-label="Keyboard">
+    <div class="panel-hd">
+      <span class="panel-title">Keyboard</span>
+      <span class="panel-meta">OPERATOR FIRST</span>
+    </div>
+    <div class="panel-bd panel-bd--pad">
+      <dl class="kb-map">
+        <dt>Command palette</dt><dd><span class="kbd">CTRL</span><span class="kbd">K</span></dd>
+        <dt>Search instrument</dt><dd><span class="kbd">/</span></dd>
+        <dt>Buy / Sell toggle</dt><dd><span class="kbd">B</span><span class="kbd">S</span></dd>
+        <dt>Arm execution</dt><dd><span class="kbd">CTRL</span><span class="kbd">SHIFT</span><span class="kbd">A</span></dd>
+        <dt>Flatten all</dt><dd><span class="kbd">CTRL</span><span class="kbd">SHIFT</span><span class="kbd">F</span></dd>
+        <dt>Cycle density</dt><dd><span class="kbd">CTRL</span><span class="kbd">SHIFT</span><span class="kbd">D</span></dd>
+        <dt>Close overlay</dt><dd><span class="kbd">ESC</span></dd>
+        <dt>Switch view 1&ndash;6</dt><dd><span class="kbd">CTRL</span><span class="kbd">1</span><span class="kbd">&hellip;</span><span class="kbd">6</span></dd>
+        <dt>Cycle skin</dt><dd><span class="kbd">CTRL</span><span class="kbd">SHIFT</span><span class="kbd">S</span></dd>
+      </dl>
+      <div class="spec-note" style="margin-top:var(--sp-3)">
+        Gold is the locus of control. Whatever holds focus is outlined in gold &#8212;
+        the panel, the field, the button. You can always see where you are.
+      </div>
+    </div>
+    <div class="panel-ft">
+      <span>OPERATOR FIRST</span><span class="u-spacer"></span><span>EVERY ACTION HAS A KEY</span>
+    </div>
+  </section>
+
+  <!-- ---------------- ALERTS ---------------- -->
+  <section data-v="components" class="panel c-8" aria-label="Alerts">
+    <div class="panel-hd">
+      <span class="panel-title">Alerts &amp; Toast</span>
+    </div>
+    <div class="panel-bd panel-bd--pad">
+      <div style="display:flex;flex-direction:column;gap:var(--sp-2)">
+        <div class="alert alert--info">
+          <div class="body"><b>Session restored</b><span>Workspace layout loaded from local state.</span></div>
+        </div>
+        <div class="alert alert--warn">
+          <div class="body"><b>Venue degraded</b><span>OKX latency 142 ms &#8212; orders rerouted to BINANCE.</span></div>
+        </div>
+        <div class="alert alert--down">
+          <div class="body"><b>Risk breach</b><span>Concentration on BTC exceeded the 80% policy limit.</span></div>
+        </div>
+      </div>
+      <hr class="rule" style="margin:var(--sp-3) 0">
+      <div class="spec-row">
+        <button class="btn btn--sm" data-toast="info" data-t="Acknowledged" data-s="Alert cleared by operator.">INFO</button>
+        <button class="btn btn--sm" data-toast="up" data-t="Filled" data-s="0.42 BTC @ 64,100.00">UP</button>
+        <button class="btn btn--sm" data-toast="warn" data-t="Degraded" data-s="Latency 142 ms">WARN</button>
+        <button class="btn btn--sm" data-toast="down" data-t="Rejected" data-s="Insufficient margin">DOWN</button>
+        <button class="btn btn--sm" data-toast="priv" data-t="Armed" data-s="Confirm to dispatch">GOLD</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 03 · PATTERNS ==================== -->
+
+  <section data-v="patterns" class="panel c-14" aria-label="Pattern index">
+    <div class="panel-hd">
+      <span class="panel-title">Pattern index</span>
+      <span class="panel-meta">5 PATTERNS</span>
+    </div>
+    <div class="panel-bd panel-bd--flush">
+      <table class="tbl">
+        <colgroup><col style="width:96px"><col style="width:110px"><col><col style="width:70px"></colgroup>
+        <thead>
+          <tr><th>Pattern</th><th>File</th><th>Owns</th><th class="num">Row</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="c-strong">Shell</td><td class="c-mute">shell.css</td><td>24-column grid, gutter, view switching</td><td class="num c-mute">&mdash;</td></tr>
+          <tr><td class="c-strong">Blotter</td><td class="c-mute">blotter.css</td><td>positions, fills, frozen symbol column</td><td class="num">22</td></tr>
+          <tr><td class="c-strong">Ladder</td><td class="c-mute">ladder.css</td><td>depth, price axis, mid marker</td><td class="num">20</td></tr>
+          <tr><td class="c-strong">Rail</td><td class="c-mute">rail.css</td><td>close, harvest, execute &mdash; the first three moves</td><td class="num">28</td></tr>
+          <tr><td class="c-strong">Fence</td><td class="c-mute">rail.css</td><td>budget split, trade windows, defensives</td><td class="num">24</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="panel-ft">
+      <span class="mono-9">A PATTERN MAY COMPOSE PRIMITIVES. IT MAY NOT INVENT ONE.</span>
+    </div>
+  </section>
+
+  <section data-v="patterns" class="panel c-10" aria-label="Row rhythm">
+    <div class="panel-hd">
+      <span class="panel-title">Row rhythm</span>
+      <span class="panel-meta">density owns height</span>
+    </div>
+    <div class="panel-bd panel-bd--pad">
+      <div class="row-3" style="height:22px;border-bottom:1px solid var(--line)">
+        <span class="mono-9" style="width:56px">ULTRA</span>
+        <span class="mono-9">22px</span>
+        <span class="u-spacer"></span>
+        <span class="badge badge--up">DEFAULT</span>
+      </div>
+      <div class="row-3" style="height:26px;border-bottom:1px solid var(--line)">
+        <span class="mono-9" style="width:56px">COMPACT</span>
+        <span class="mono-9">26px</span>
+        <span class="u-spacer"></span>
+        <span class="badge badge--mute">OPT-IN</span>
+      </div>
+      <div class="row-3" style="height:30px">
+        <span class="mono-9" style="width:56px">COMFORT</span>
+        <span class="mono-9">30px</span>
+        <span class="u-spacer"></span>
+        <span class="badge badge--mute">OPT-IN</span>
+      </div>
+      <p class="note" style="margin-top:var(--sp-4)">One row height per view. Mixed heights make a table look broken and make a virtualized grid expensive. Density changes the number, never the rhythm.</p>
+    </div>
+  </section>
+
+  <section data-v="patterns" class="panel c-12" aria-label="Armed action">
+    <div class="panel-hd">
+      <span class="panel-title">Armed action</span>
+      <span class="panel-meta">2&#8209;STEP CONFIRM</span>
+      <span class="u-spacer"></span>
+      <span class="badge badge--mute">PATTERN 04</span>
+    </div>
+    <div class="panel-bd panel-bd--pad">
+      <div class="spec">
+        <div class="spec-row">
+          <button class="btn btn--solid-danger" data-armed>CLOSE ALL</button>
+          <button class="btn">CLOSE BUY</button>
+          <button class="btn">CLOSE SELL</button>
+          <span class="lbl">CLICK THE FIRST ONE TWICE</span>
+        </div>
+        <div class="spec-row">
+          <span class="mono-9">ARM</span>
+          <span class="mono-9" style="color:var(--fg-4)">&#8594;</span>
+          <span class="mono-9">2.5S WINDOW</span>
+          <span class="mono-9" style="color:var(--fg-4)">&#8594;</span>
+          <span class="mono-9">CONFIRM</span>
+          <span class="mono-9" style="color:var(--fg-4)">&#8594;</span>
+          <span class="mono-9">FIRE</span>
+        </div>
+        <div class="spec-note">
+          A modal is too slow for an action taken ten times a session; an instant button is too
+          fast to be safe. So the button changes its own label and holds the state for 2.5s.
+          No overlay, no lost context, no single click that closes six positions.
+        </div>
+      </div>
+    </div>
+    <div class="panel-ft">
+      <span>DESTRUCTIVE ACTIONS NEVER FIRE ON ONE CLICK</span>
+    </div>
+  </section>
+
+  <section data-v="patterns" class="panel c-12" aria-label="Panel anatomy">
+    <div class="panel-hd">
+      <span class="panel-title">Panel anatomy</span>
+      <span class="panel-meta">4 PARTS</span>
+      <span class="u-spacer"></span>
+      <span class="badge badge--mute">PATTERN 05</span>
+    </div>
+    <div class="panel-bd panel-bd--flush">
+      <div class="cred"><span class="cred-k">Header</span><span class="cred-v">24px, s-1, 2% sheen, title + meta + actions</span><span class="badge badge--mute">FIXED</span></div>
+      <div class="cred"><span class="cred-k">Body</span><span class="cred-v">flex 1, scrolls, owns the row rhythm</span><span class="badge badge--up">GROWS</span></div>
+      <div class="cred"><span class="cred-k">Footer</span><span class="cred-v">22px, one status line, never a second toolbar</span><span class="badge badge--mute">FIXED</span></div>
+      <div class="cred"><span class="cred-k">Ticks</span><span class="cred-v">7px corner marks, gold on focus-within</span><span class="badge badge--info">STATE</span></div>
+    </div>
+    <div class="panel-ft">
+      <span class="mono-9">A PANEL THAT NEEDS A FIFTH PART NEEDS A DIFFERENT PANEL</span>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 05 · SPEC ==================== -->
+
+  <section data-v="spec" class="panel c-12" aria-label="Five rules">
+    <div class="panel-hd">
+      <span class="panel-title">Five rules</span>
+      <span class="panel-meta">NON&#8209;NEGOTIABLE</span>
+    </div>
+    <div class="panel-bd panel-bd--pad">
+      <div class="stack-2">
+        <div class="row-3"><span class="badge badge--mute">01</span><span style="font-size:var(--fs-11);color:var(--fg-2)">Hierarchy comes from luminance, never from shadow.</span></div>
+        <div class="row-3"><span class="badge badge--mute">02</span><span style="font-size:var(--fs-11);color:var(--fg-2)">One hue, one job. If a hue means two things, one of them is wrong.</span></div>
+        <div class="row-3"><span class="badge badge--mute">03</span><span style="font-size:var(--fs-11);color:var(--fg-2)">High chroma lives on small areas. Accents may touch 5% of the screen.</span></div>
+        <div class="row-3"><span class="badge badge--mute">04</span><span style="font-size:var(--fs-11);color:var(--fg-2)">Gold is the locus of control. Whatever holds focus is outlined gold.</span></div>
+        <div class="row-3"><span class="badge badge--mute">05</span><span style="font-size:var(--fs-11);color:var(--fg-2)">Glow is a signal, not a style. Three states only: focus, critical, armed.</span></div>
+      </div>
+    </div>
+    <div class="panel-ft">
+      <span class="mono-9">COLOUR IS NEVER THE ONLY CARRIER. GLYPH OR WEIGHT ALWAYS ACCOMPANIES IT.</span>
+    </div>
+  </section>
+
+  <section data-v="spec" class="panel c-12" aria-label="Focus contract">
+    <div class="panel-hd">
+      <span class="panel-title">Focus contract</span>
+      <span class="panel-meta">KEYBOARD FIRST</span>
+    </div>
+    <div class="panel-bd panel-bd--flush">
+      <div class="cred cred--wrap"><span class="cred-k">01</span><span class="cred-v" style="color:var(--fg-2)">Every focusable element shows a gold ring. No exceptions.</span></div>
+      <div class="cred cred--wrap"><span class="cred-k">02</span><span class="cred-v" style="color:var(--fg-2)">An overlay traps focus while open.</span></div>
+      <div class="cred cred--wrap"><span class="cred-k">03</span><span class="cred-v" style="color:var(--fg-2)">Closing returns focus to the element that opened it.</span></div>
+      <div class="cred cred--wrap"><span class="cred-k">04</span><span class="cred-v" style="color:var(--fg-2)">Esc closes exactly one layer per press.</span></div>
+      <div class="cred cred--wrap"><span class="cred-k">05</span><span class="cred-v" style="color:var(--fg-2)">A focused panel gets a gold inset ring and gold corner ticks.</span></div>
+      <div class="cred cred--wrap"><span class="cred-k">06</span><span class="cred-v" style="color:var(--fg-2)">A destructive action never fires on one click. Armed, or type to confirm.</span></div>
+    </div>
+  </section>
+
+  <section data-v="spec" class="panel c-12" aria-label="Spacing ladder">
+    <div class="panel-hd">
+      <span class="panel-title">Spacing ladder</span>
+      <span class="panel-meta">8 STEPS / NO INVENTED VALUES</span>
+    </div>
+    <div class="panel-bd panel-bd--pad">
+      <div class="stack-2">
+        <div class="row-3"><span class="mono-9" style="width:44px">--sp-1</span><i style="height:6px;width:8px;background:var(--fg-3)"></i><span class="mono-9">2px</span></div>
+        <div class="row-3"><span class="mono-9" style="width:44px">--sp-2</span><i style="height:6px;width:16px;background:var(--fg-3)"></i><span class="mono-9">4px</span></div>
+        <div class="row-3"><span class="mono-9" style="width:44px">--sp-3</span><i style="height:6px;width:24px;background:var(--fg-3)"></i><span class="mono-9">6px</span></div>
+        <div class="row-3"><span class="mono-9" style="width:44px">--sp-4</span><i style="height:6px;width:32px;background:var(--fg-3)"></i><span class="mono-9">8px</span></div>
+        <div class="row-3"><span class="mono-9" style="width:44px">--sp-6</span><i style="height:6px;width:48px;background:var(--fg-3)"></i><span class="mono-9">12px</span></div>
+        <div class="row-3"><span class="mono-9" style="width:44px">--sp-8</span><i style="height:6px;width:64px;background:var(--fg-3)"></i><span class="mono-9">16px</span></div>
+        <div class="row-3"><span class="mono-9" style="width:44px">--sp-12</span><i style="height:6px;width:96px;background:var(--fg-3)"></i><span class="mono-9">24px</span></div>
+        <div class="row-3"><span class="mono-9" style="width:44px">--sp-16</span><i style="height:6px;width:128px;background:var(--fg-3)"></i><span class="mono-9">32px</span></div>
+      </div>
+    </div>
+    <div class="panel-ft">
+      <span class="mono-9">IF A GAP IS NOT ON THIS LIST, IT SHOULD NOT EXIST.</span>
+    </div>
+  </section>
+
+  <section data-v="spec" class="panel c-12" aria-label="Locked decisions">
+    <div class="panel-hd">
+      <span class="panel-title">Locked decisions</span>
+      <span class="panel-meta">v0.3.0</span>
+    </div>
+    <div class="panel-bd panel-bd--flush">
+      <div class="cred cred--wrap"><span class="cred-k">Surface</span><span class="cred-v">Dark only. Seven-step ladder, 1.5&ndash;2.6&times; per step.</span><span class="badge badge--mute">LOCKED</span></div>
+      <div class="cred cred--wrap"><span class="cred-k">Radius</span><span class="cred-v">0 everywhere. No pill, no circle.</span><span class="badge badge--mute">LOCKED</span></div>
+      <div class="cred cred--wrap"><span class="cred-k">Nav</span><span class="cred-v">Header only. Six views. No side rail.</span><span class="badge badge--mute">LOCKED</span></div>
+      <div class="cred cred--wrap"><span class="cred-k">Density</span><span class="cred-v">ULTRA default &mdash; 22px rows, 24px controls, 11px data.</span><span class="badge badge--up">DEFAULT</span></div>
+      <div class="cred cred--wrap"><span class="cred-k">Gutter</span><span class="cred-v">8px between panels, 12px frame. 1px seam survives as an option.</span><span class="badge badge--up">DEFAULT</span></div>
+      <div class="cred cred--wrap"><span class="cred-k">Skins</span><span class="cred-v">AEON, REDSHIFT, EXTREME GRAYSCALE &mdash; token remaps, never filters.</span><span class="badge badge--mute">LOCKED</span></div>
+      <div class="cred cred--wrap"><span class="cred-k">Modifier</span><span class="cred-v">Ctrl. Windows 11 is the reference platform, not a fallback.</span><span class="badge badge--mute">LOCKED</span></div>
+    </div>
+  </section>
+
+
+  <!-- ============ ZONE 1 · COMMAND RAIL ============ -->
+    <section data-v="redesign" class="panel c-8" aria-label="Close actions">
+      <div class="panel-hd">
+        <span class="panel-title">Close actions</span>
+        <span class="panel-meta">6 OPEN &middot; +1,122.00</span>
+      </div>
+      <div class="panel-bd panel-bd--flush bd-flex">
+        <div class="closegrid">
+          <button class="btn btn--ghost">CLOSE BUY</button>
+          <button class="btn btn--ghost">CLOSE SELL</button>
+          <button class="btn btn--ghost u-up">CLOSE PROFIT</button>
+          <button class="btn btn--solid-danger" data-armed>CLOSE ALL</button>
+        </div>
+        <div class="pad-3 bdc">
+          <div class="row-2">
+            <span class="mono-9">LONG 3 &middot; SHORT 3 &middot; GREEN 4 / 6</span>
+            <span class="u-spacer"></span>
+            <span class="badge badge--warn">1 FLAT</span>
+          </div>
+          <p class="note">Armed, not instant: click, 2.5s window, click again.</p>
+          <div style="margin-top:auto;border-top:1px solid var(--line)">
+            <div class="statrow statrow--flush"><span class="statrow-k">Long side</span><span class="statrow-v u-up">+1,148.00</span></div>
+            <div class="statrow statrow--flush"><span class="statrow-k">Short side</span><span class="statrow-v u-down">&minus;26.00</span></div>
+            <div class="statrow statrow--flush" style="border-bottom:0"><span class="statrow-k">Harvest ready</span><span class="statrow-v">4 / 6</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section data-v="redesign" class="panel c-8" aria-label="Harvest target">
+      <div class="panel-hd">
+        <span class="panel-title">Harvest target</span>
+        <span class="panel-meta">GLOBAL LAYER</span>
+        <span class="u-spacer"></span>
+        <span class="badge badge--up">ON</span>
+      </div>
+      <div class="panel-bd panel-bd--pad">
+        <div class="form-grid form-grid--2">
+          <label class="field">
+            <span class="field-lbl">Target mode</span>
+            <select class="select"><option>$ TOTAL</option><option>% OF EQUITY</option><option>PIPS</option></select>
+          </label>
+          <label class="field">
+            <span class="field-lbl">Target value</span>
+            <span class="stepper">
+              <button class="step" data-dir="down" aria-label="Decrease">&minus;</button>
+              <input class="input" value="3000" data-step="100">
+              <button class="step" data-dir="up" aria-label="Increase">+</button>
+            </span>
+          </label>
+        </div>
+
+        <div style="margin-top:var(--sp-3)">
+          <span class="field-lbl" style="display:block;margin-bottom:var(--sp-1)">Scope</span>
+          <div class="seg" style="width:100%">
+            <button aria-pressed="true">ALL</button>
+            <button aria-pressed="false">EXCEPT PDS</button>
+          </div>
+        </div>
+        <button class="btn btn--primary btn--block" style="margin-top:var(--sp-3)">SAVE GLOBAL LAYER</button>
+
+        <div style="margin-top:var(--sp-4)">
+          <div class="row-2" style="justify-content:space-between;margin-bottom:var(--sp-2)">
+            <span class="mono-9">HARVESTED 1,122.00 / 3,000.00</span>
+            <span class="mono-9 u-hi">37%</span>
+          </div>
+          <span class="meter" style="display:block"><i style="--v:37%"></i></span>
+          <p class="note" style="margin-top:var(--sp-2)">Runs above every mode and RR state. Harvests each winner once.</p>
+        </div>
+      </div>
+    </section>
+
+    <section data-v="redesign" class="panel c-8 panel--key" aria-label="Manual ticket">
+      <div class="panel-hd">
+        <span class="panel-title">Manual ticket</span>
+        <span class="panel-meta">AUD/USD</span>
+        <span class="u-spacer"></span>
+        <span class="badge badge--info">1C</span>
+      </div>
+      <div class="panel-bd panel-bd--pad">
+        <div class="form-grid form-grid--2">
+          <label class="field">
+            <span class="field-lbl">Side</span>
+            <div class="seg" style="width:100%">
+              <button aria-pressed="true">BUY</button>
+              <button aria-pressed="false">SELL</button>
+            </div>
+          </label>
+          <label class="field">
+            <span class="field-lbl">Lots</span>
+            <span class="stepper">
+              <button class="step" data-dir="down" aria-label="Decrease">&minus;</button>
+              <input class="input" value="0.50" data-step="0.01" data-dec="2">
+              <button class="step" data-dir="up" aria-label="Increase">+</button>
+            </span>
+          </label>
+        </div>
+        <div class="form-grid form-grid--2" style="margin-top:var(--sp-3)">
+          <label class="field">
+            <span class="field-lbl">Stop loss</span>
+            <input class="input num" value="0.6550">
+          </label>
+          <label class="field">
+            <span class="field-lbl">Take profit</span>
+            <input class="input num" value="0.6620">
+          </label>
+        </div>
+        <div style="display:flex;gap:1px;margin-top:var(--sp-3)">
+          <button class="btn btn--exec flex1" data-armed><span>EXECUTE</span></button>
+          <button class="btn btn--ghost" style="width:56px;justify-content:center">ARM</button>
+        </div>
+        <div class="row-2" style="margin-top:var(--sp-2)">
+          <span class="mono-9">NOTIONAL 32,960 &middot; FEE 3.20 &middot; RISK 210.00</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ZONE 2 · CONTEXT STRIP ============ -->
+    <div data-v="redesign" class="strip c-24" aria-label="Context">
+      <div class="strip-c">
+        <span class="strip-k">Sym</span>
+        <span class="strip-v strip-v--sym">AUD/USD</span>
+        <span class="badge badge--up">+0.12%</span>
+      </div>
+      <div class="strip-c"><span class="strip-k">TF</span><span class="strip-v">M1</span></div>
+      <div class="strip-c"><span class="strip-k">Agent TF</span><span class="strip-v">5m</span></div>
+      <div class="strip-c"><span class="strip-k">Session</span><span class="strip-v">LONDON</span><span class="badge badge--mute">2h 14m left</span></div>
+      <div class="strip-c" style="gap:var(--sp-3)">
+        <span class="strip-k">Conf</span>
+        <span class="gauge">
+          <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="thr"></i>
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </span>
+        <span class="strip-v u-warn">0.23</span>
+        <span class="badge badge--warn">&lt; 0.25 GATE</span>
+      </div>
+      <div class="strip-c"><span class="strip-k">Mode</span><span class="strip-v u-warn">HOLD</span></div>
+      <div class="strip-c"><span class="strip-k">Autonomy</span><span class="strip-v">ADVISORY</span></div>
+      <div class="strip-c" style="margin-left:auto;border-left:1px solid var(--line)">
+        <span class="strip-k">Feed</span>
+        <span class="status status--live"><span class="dot dot--pulse"></span>42ms</span>
+      </div>
+    </div>
+
+    <!-- ============ ZONE 3 · BLOTTER + ACCOUNT ============ -->
+    <section data-v="redesign" class="panel c-16" aria-label="Positions">
+      <div class="panel-hd">
+        <span class="panel-title">Positions</span>
+        <span class="panel-meta">USD&#8209;M &middot; 6 OPEN &middot; BENCH 12,480</span>
+        <span class="u-spacer"></span>
+        <div class="panel-actions">
+          <button class="btn btn--icon btn--sm btn--ghost" data-tip="Filter" aria-label="Filter">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1 2h8M2.5 5h5M4 8h2"/></svg>
+          </button>
+          <button class="btn btn--icon btn--sm btn--ghost" data-tip="Export CSV" aria-label="Export">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M5 1v6M2.5 4.5L5 7l2.5-2.5M1.5 9h7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="tbl-tools">
+        <span class="input-wrap" style="width:160px">
+          <span class="ic"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="5" cy="5" r="3.6"/><path d="M8 8l3 3"/></svg></span>
+          <input class="input" type="search" placeholder="filter symbol…" style="height:var(--ctl-h-sm)">
+        </span>
+        <div class="seg">
+          <button aria-pressed="true">ALL</button>
+          <button aria-pressed="false">LONG</button>
+          <button aria-pressed="false">SHORT</button>
+        </div>
+        <span class="mono-9">SORT P&amp;L &#9660;</span>
+        <span class="u-spacer"></span>
+        <span class="status status--live"><span class="dot dot--pulse"></span>0.4s</span>
+      </div>
+
+      <div class="panel-bd panel-bd--flush">
+        <table class="tbl blotter">
+          <colgroup>
+            <col style="width:96px"><col style="width:56px"><col style="width:52px"><col style="width:74px">
+            <col style="width:74px"><col style="width:86px"><col style="width:56px"><col style="width:56px">
+            <col style="width:70px"><col style="width:64px">
+          </colgroup>
+          <thead>
+            <tr>
+              <th>Symbol</th><th>Side</th><th class="num">Lots</th><th class="num">Avg px</th>
+              <th class="num">Last</th><th class="num">P&amp;L</th><th class="num">Pips</th><th class="num">Swap</th>
+              <th class="num">Margin</th><th>Exp</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="c-sym c-strong">EUR/USD</td><td><span class="side-tag side-tag--long">LONG</span></td><td class="num">1.20</td><td class="num c-mute">1.08420</td><td class="num">1.08710</td><td class="num num--up"><span class="sign"></span>348.00</td><td class="num num--up">+29.0</td><td class="num c-mute">&minus;1.20</td><td class="num c-mute">240.00</td><td><span class="exp-cell"><span class="meter"><i style="--v:78%"></i></span>78</span></td></tr>
+            <tr><td class="c-sym c-strong">GBP/JPY</td><td><span class="side-tag side-tag--short">SHORT</span></td><td class="num">0.80</td><td class="num c-mute">188.420</td><td class="num">188.090</td><td class="num num--up"><span class="sign"></span>262.00</td><td class="num num--up">+33.0</td><td class="num c-mute">0.85</td><td class="num c-mute">210.00</td><td><span class="exp-cell"><span class="meter"><i style="--v:64%"></i></span>64</span></td></tr>
+            <tr><td class="c-sym c-strong">USD/JPY</td><td><span class="side-tag side-tag--long">LONG</span></td><td class="num">1.50</td><td class="num c-mute">151.280</td><td class="num">151.020</td><td class="num num--down"><span class="sign"></span>390.00</td><td class="num num--down">&minus;26.0</td><td class="num c-mute">&minus;2.40</td><td class="num c-mute">300.00</td><td><span class="exp-cell"><span class="meter meter--down"><i style="--v:41%"></i></span>41</span></td></tr>
+            <tr><td class="c-sym c-strong">AUD/USD</td><td><span class="side-tag side-tag--long">LONG</span></td><td class="num">2.00</td><td class="num c-mute">0.65840</td><td class="num">0.65920</td><td class="num num--up"><span class="sign"></span>160.00</td><td class="num num--up">+8.0</td><td class="num c-mute">0.00</td><td class="num c-mute">400.00</td><td><span class="exp-cell"><span class="meter"><i style="--v:55%"></i></span>55</span></td></tr>
+            <tr><td class="c-sym c-strong">XAU/USD</td><td><span class="side-tag side-tag--short">SHORT</span></td><td class="num">0.30</td><td class="num c-mute">2,341.20</td><td class="num">2,338.60</td><td class="num num--up"><span class="sign"></span>780.00</td><td class="num num--up">+26.0</td><td class="num c-mute">&minus;0.90</td><td class="num c-mute">180.00</td><td><span class="exp-cell"><span class="meter"><i style="--v:88%"></i></span>88</span></td></tr>
+            <tr><td class="c-sym c-strong">EUR/GBP</td><td><span class="side-tag side-tag--long">LONG</span></td><td class="num">1.00</td><td class="num c-mute">0.85410</td><td class="num">0.85380</td><td class="num num--down"><span class="sign"></span>38.00</td><td class="num num--down">&minus;3.0</td><td class="num c-mute">&minus;1.10</td><td class="num c-mute">200.00</td><td><span class="exp-cell"><span class="meter meter--down"><i style="--v:22%"></i></span>22</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel-ft">
+        <span class="blotter-sum">NET <b class="num num--up">+1,122.00</b></span>
+        <span class="blotter-sum">MARGIN <b class="num">1,530.00</b></span>
+        <span class="blotter-sum">GROSS EXP <b class="num">4,240.00</b></span>
+        <span class="u-spacer"></span>
+        <span class="mono-9">GLYPH + WEIGHT + LUMINANCE</span>
+      </div>
+    </section>
+
+    <section data-v="redesign" class="panel c-8" aria-label="Account">
+      <div class="panel-hd">
+        <span class="panel-title">Account</span>
+        <span class="panel-meta">LIVE / WALLET</span>
+        <span class="u-spacer"></span>
+        <span class="status status--live"><span class="dot dot--pulse"></span>SYNC</span>
+      </div>
+      <div class="panel-bd panel-bd--flush">
+        <div class="statrow"><span class="statrow-k">Balance</span><span class="statrow-v">100,802.46</span></div>
+        <div class="statrow"><span class="statrow-k">Equity</span><span class="statrow-v u-up">101,924.46</span></div>
+        <div class="statrow"><span class="statrow-k">Margin</span><span class="statrow-v">1,530.00</span></div>
+        <div class="statrow"><span class="statrow-k">Free margin</span><span class="statrow-v">100,394.46</span></div>
+        <div class="statrow"><span class="statrow-k">Floating</span><span class="statrow-v u-up">+1,122.00</span></div>
+        <div class="statrow"><span class="statrow-k">Realized today</span><span class="statrow-v u-up">+2,840.10</span></div>
+        <div class="statrow"><span class="statrow-k">Margin level</span><span class="statrow-v">6,660.9%</span></div>
+        <div class="statrow"><span class="statrow-k">PoR</span><span class="statrow-v">1.0111</span></div>
+      </div>
+      <div class="panel-ft">
+        <span class="mono-9">EQUITY &minus; BALANCE = FLOATING. NO SECOND SOURCE OF TRUTH.</span>
+      </div>
+    </section>
+
+    <!-- ============ ZONE 4 · LOG + FENCE ============ -->
+    <section data-v="redesign" class="panel c-14" aria-label="Cycle log">
+      <div class="panel-hd">
+        <span class="panel-title">Cycle log</span>
+        <span class="panel-meta">#13 &middot; DECISION REASON</span>
+        <span class="u-spacer"></span>
+        <div class="panel-actions">
+          <button class="btn btn--sm btn--ghost" aria-pressed="true" id="tail">TAIL</button>
+        </div>
+      </div>
+      <div class="panel-bd panel-bd--flush" style="max-height:190px;overflow:auto">
+        <div class="log">
+          <div class="log-row log-row--warn">
+            <span class="sev sev--warn"></span><time>18:16:39</time><span class="lvl">GATE</span>
+            <span class="msg">Confidence <em>0.23</em> below entry gate 0.25 &middot; no position opened</span>
+            <span class="tag badge badge--warn">HELD</span>
+          </div>
+          <div class="log-row log-row--info">
+            <span class="sev sev--info"></span><time>18:16:38</time><span class="lvl">DECIDE</span>
+            <span class="msg">entry=BUY &middot; decision=HOLD &middot; conf 0.23 &middot; agreement 0.95</span>
+          </div>
+          <div class="log-row log-row--info">
+            <span class="sev sev--info"></span><time>18:16:31</time><span class="lvl">AGENT</span>
+            <span class="msg">timeframe=5m &middot; aligned on 4 of 4 checks &middot; bias <em>LONG</em></span>
+          </div>
+          <div class="log-row log-row--up">
+            <span class="sev sev--up"></span><time>18:14:02</time><span class="lvl">FILL</span>
+            <span class="msg">BUY <em>2.00 AUD/USD</em> @ 0.65840 &middot; slice 1 of 2</span>
+            <span class="tag badge badge--up">FILLED</span>
+          </div>
+          <div class="log-row log-row--up">
+            <span class="sev sev--up"></span><time>18:02:11</time><span class="lvl">HARVEST</span>
+            <span class="msg">Closed <em>EUR/JPY</em> +214.00 &middot; target layer 1 of 3</span>
+            <span class="tag badge badge--up">+214</span>
+          </div>
+          <div class="log-row log-row--info">
+            <span class="sev sev--info"></span><time>17:58:40</time><span class="lvl">VENUE</span>
+            <span class="msg">Heartbeat ok &middot; 42ms &middot; vault token valid 5h 12m</span>
+          </div>
+          <div class="log-row log-row--down">
+            <span class="sev sev--down"></span><time>17:41:07</time><span class="lvl">RISK</span>
+            <span class="msg">Conflict guard blocked 1 order &middot; <em>0.95 &gt; 0.90 cap</em></span>
+            <span class="tag badge badge--down">BLOCKED</span>
+          </div>
+          <div class="log-row log-row--info">
+            <span class="sev sev--info"></span><time>17:40:00</time><span class="lvl">CYCLE</span>
+            <span class="msg">Loop restart &middot; state restored from snapshot</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section data-v="redesign" class="panel c-10" aria-label="Structural fence">
+      <div class="panel-hd">
+        <span class="panel-title">Structural fence</span>
+        <span class="panel-meta">LARRY PRINCIPLE</span>
+        <span class="u-spacer"></span>
+        <span class="badge badge--up">ARMED</span>
+      </div>
+      <div class="panel-bd panel-bd--pad">
+        <div class="grid4">
+          <label class="field"><span class="field-lbl">Set this cycle</span>
+            <span class="stepper"><button class="step" data-dir="down">&minus;</button><input class="input" value="2" data-step="1"><button class="step" data-dir="up">+</button></span>
+          </label>
+          <label class="field"><span class="field-lbl">Max trades</span>
+            <span class="stepper"><button class="step" data-dir="down">&minus;</button><input class="input" value="3" data-step="1"><button class="step" data-dir="up">+</button></span>
+          </label>
+          <label class="field"><span class="field-lbl">Slice 1</span>
+            <span class="stepper"><button class="step" data-dir="down">&minus;</button><input class="input" value="18" data-step="1"><button class="step" data-dir="up">+</button></span>
+          </label>
+          <label class="field"><span class="field-lbl">Slice 2</span>
+            <span class="stepper"><button class="step" data-dir="down">&minus;</button><input class="input" value="5" data-step="1"><button class="step" data-dir="up">+</button></span>
+          </label>
+        </div>
+
+        <div style="margin-top:var(--sp-3)">
+          <div class="row-2" style="justify-content:space-between;margin-bottom:var(--sp-2)">
+            <span class="mono-9">BUDGET 23 ALLOCATED</span><span class="mono-9">CONFLICT CAP 0.90</span>
+          </div>
+          <span class="splitbar"><i class="a" style="width:78%"></i><i class="b" style="width:22%"></i></span>
+        </div>
+
+        <div class="form-grid form-grid--2" style="margin-top:var(--sp-3)">
+          <label class="field"><span class="field-lbl">SL window</span><input class="input num" value="08:00"></label>
+          <label class="field"><span class="field-lbl">TP window</span><input class="input num" value="23:59"></label>
+        </div>
+
+        <label class="field" style="margin-top:var(--sp-3)">
+          <span class="field-lbl">Strategy defensives</span>
+          <div class="seg" style="width:100%">
+            <button aria-pressed="false">ONLY ALLOWED</button>
+            <button aria-pressed="true">ALL ALIGNED</button>
+            <button aria-pressed="false">ONLY ALIGNED</button>
+          </div>
+        </label>
+
+        <p class="note" style="margin-top:var(--sp-3)">Disarm only by widening the slice next cycle. Changes persist atomically with SAVE.</p>
+      </div>
+      <div class="panel-ft">
+        <span class="mono-9">AGENT CAP 5</span>
+        <span class="u-spacer"></span>
+        <button class="btn btn--sm btn--quiet">SAVE FENCE</button>
+      </div>
+    </section>
+
+    <!-- ============ ZONE 5 · VAULT + AGENT ============ -->
+    <section data-v="redesign" class="panel c-16" aria-label="Venue and vault">
+      <div class="panel-hd">
+        <span class="panel-title">Venue &amp; vault</span>
+        <span class="panel-meta">AUD/USD &middot; CLOF 27TH PRECISION</span>
+        <span class="u-spacer"></span>
+        <span class="badge badge--priv">PRIVILEGED</span>
+      </div>
+      <div class="panel-bd panel-bd--flush">
+        <div class="cred2">
+        <div class="cred">
+          <span class="cred-k">Venue</span>
+          <span class="cred-v">AUD/USD &middot; OANDA</span>
+          <span class="badge badge--up">CONNECTED</span>
+        </div>
+        <div class="cred">
+          <span class="cred-k">Model flavor</span>
+          <span class="cred-v">CLOF 27th Precision</span>
+          <button class="btn btn--sm btn--ghost">CHANGE</button>
+        </div>
+        <div class="cred">
+          <span class="cred-k">Account ID</span>
+          <span class="cred-v cred-v--masked">&#9679;&#9679;&#9679;&#9679; &#9679;&#9679;&#9679;&#9679; 3a2b</span>
+          <button class="btn btn--sm btn--ghost" data-reveal>REVEAL</button>
+        </div>
+        <div class="cred">
+          <span class="cred-k">Webhook secret</span>
+          <span class="cred-v cred-v--masked">&#9679;&#9679;&#9679;&#9679;&#9679;&#9679;&#9679;&#9679;&#9679;&#9679;&#9679;&#9679;</span>
+          <button class="btn btn--sm btn--ghost">ROTATE</button>
+        </div>
+        <div class="cred">
+          <span class="cred-k">Webhook URL</span>
+          <span class="cred-v">https://api.aeon-ltx.io/hooks/v1/audusd</span>
+          <button class="btn btn--sm btn--ghost">COPY</button>
+        </div>
+        <div class="cred">
+          <span class="cred-k">API key</span>
+          <span class="cred-v cred-v--masked">WRITE&#8209;ONLY &middot; STORED IN VAULT</span>
+          <span class="badge badge--mute">SEALED</span>
+        </div>
+        <div class="cred">
+          <span class="cred-k">Vault token</span>
+          <span class="cred-v">VALID 5H 12M</span>
+          <span class="badge badge--up">OK</span>
+        </div>
+        <div class="cred">
+          <span class="cred-k">Last rotation</span>
+          <span class="cred-v">2024&#8209;12&#8209;06 21:40 UTC</span>
+          <button class="btn btn--sm btn--ghost">LOG</button>
+        </div>
+        </div>
+      </div>
+      <div class="panel-ft" style="gap:var(--sp-2)">
+        <button class="btn btn--sm btn--primary">TEST CONNECTION</button>
+        <button class="btn btn--sm btn--ghost">ATTACH</button>
+        <span class="u-spacer"></span>
+        <button class="btn btn--sm btn--solid-danger" data-armed>WIPE FROM VAULT</button>
+      </div>
+    </section>
+
+    <section data-v="redesign" class="panel c-8" aria-label="Agent">
+      <div class="panel-hd">
+        <span class="panel-title">Agent</span>
+        <span class="panel-meta">CYCLE #13</span>
+        <span class="u-spacer"></span>
+        <span class="status status--warn"><span class="dot"></span>HELD</span>
+      </div>
+      <div class="panel-bd panel-bd--flush">
+        <div class="statrow"><span class="statrow-k">Model</span><span class="statrow-v">claude-sonnet-4.6</span></div>
+        <div class="statrow"><span class="statrow-k">Agent ID</span><span class="statrow-v">ltx-audusd-07</span></div>
+        <div class="statrow"><span class="statrow-k">Last call</span><span class="statrow-v">18:16:38</span></div>
+        <div class="statrow"><span class="statrow-k">Latency</span><span class="statrow-v">842ms</span></div>
+        <div class="statrow"><span class="statrow-k">State</span><span class="statrow-v u-warn">ALL (S)FLASH</span></div>
+        <div class="statrow"><span class="statrow-k">Saved</span><span class="statrow-v">18:16:39</span></div>
+      </div>
+      <div class="panel-ft">
+        <span class="mono-9">AUTONOMY: ADVISORY &middot; NEVER EXECUTES ALONE</span>
+      </div>
+    </section>
+
+  <div class="view-end" data-v="console components patterns tokens spec redesign">
+    <span class="mono-9">AEON UI KIT &middot; 0.3.0 OPERATOR</span>
+    <span class="rule--v" style="height:9px"></span>
+    <span class="mono-9">6 VIEWS &middot; CTRL+1&hellip;6</span>
+    <span class="u-spacer"></span>
+    <span class="mono-9">PANELS ARE COMPOSED, NEVER INVENTED</span>
+  </div>
+
+</main>
+
+<!-- ======================================================================
+     STATUS BAR
+     ====================================================================== -->
+<footer class="statusbar">
+  <span><span class="dot dot--pulse" style="background:var(--green)"></span>ENGINE 0x7F3A</span>
+  <span>BLOTTER 5</span>
+  <span>ORDERS 14</span>
+  <span>RECON 0 DRIFT</span>
+  <span class="u-spacer"></span>
+  <span class="sb-hint"><span class="kbd">CTRL</span><span class="kbd">K</span> COMMAND</span>
+  <span class="sb-hint"><span class="kbd">?</span> KEYS</span>
+  <span>AEON 0.3.0 &middot; BUILD 20261208</span>
+</footer>
+
+<!-- ======================================================================
+     OVERLAYS
+     ====================================================================== -->
+<div class="veil" id="modal" aria-hidden="true">
+  <div class="modal" id="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-hd">
+      <span class="panel-title" id="modal-title">Confirm</span>
+      <span class="u-spacer"></span>
+      <button class="x" aria-label="Close" onclick="AEON.close(document.getElementById('modal'))">&#215;</button>
+    </div>
+    <div class="modal-bd" id="modal-body"></div>
+    <div class="modal-ft">
+      <button class="btn btn--sm" onclick="AEON.close(document.getElementById('modal'))">CANCEL</button>
+      <span class="u-spacer"></span>
+      <button class="btn btn--sm btn--danger" id="modal-confirm">CONFIRM</button>
+    </div>
+  </div>
+</div>
+
+<div class="veil veil--top" id="palette" aria-hidden="true">
+  <div class="palette" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="palette-input">
+      <span class="ic">
+        <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 3.5l5-2.5 5 2.5-5 2.5z"/><path d="M1 8.5l5 2.5 5-2.5"/></svg>
+      </span>
+      <input type="text" placeholder="Type a command or symbol…" autocomplete="off" spellcheck="false">
+      <span class="kbd">ESC</span>
+    </div>
+    <div class="palette-list">
+      <div class="palette-group">Execution</div>
+      <div class="palette-item" data-label="Flatten all positions"><span class="ic">&#9650;</span>Flatten all positions<span class="k">CTRL SHIFT F</span></div>
+      <div class="palette-item" data-label="Cancel all working orders"><span class="ic">&#9632;</span>Cancel all working orders<span class="k">CTRL SHIFT C</span></div>
+      <div class="palette-item" data-label="Arm execution"><span class="ic">&#9670;</span>Arm execution<span class="k">CTRL SHIFT A</span></div>
+      <div class="palette-group">Navigate</div>
+      <div class="palette-item" data-label="Go to positions"><span class="ic">&#8250;</span>Go to positions<span class="k">G P</span></div>
+      <div class="palette-item" data-label="Go to risk envelope"><span class="ic">&#8250;</span>Go to risk envelope<span class="k">G R</span></div>
+      <div class="palette-item" data-label="Go to event log"><span class="ic">&#8250;</span>Go to event log<span class="k">G L</span></div>
+      <div class="palette-group">Instrument</div>
+      <div class="palette-item" data-label="BTC/USDT"><span class="ic">&#9679;</span>BTC/USDT<span class="k">64,120.50</span></div>
+      <div class="palette-item" data-label="ETH/USDT"><span class="ic">&#9679;</span>ETH/USDT<span class="k">3,084.10</span></div>
+      <div class="palette-item" data-label="SOL/USDT"><span class="ic">&#9679;</span>SOL/USDT<span class="k">145.86</span></div>
+    </div>
+    <div class="palette-ft">
+      <span>&#8593;&#8595; NAVIGATE</span><span>&#8629; RUN</span><span>ESC CLOSE</span>
+    </div>
+  </div>
+</div>
+
+<div class="toast-zone" aria-live="polite"></div>
+
+<script src="src/js/core.js"></script>
+<script src="src/js/lab.js"></script>
+</body>
+</html>

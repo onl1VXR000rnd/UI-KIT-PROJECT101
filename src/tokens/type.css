@@ -1,0 +1,65 @@
+/* ==========================================================================
+   AEON COMPONENT UI KIT / tokens / type
+   Three families, three jobs. No serif: this is machine-issued copy.
+   ========================================================================== */
+
+:root {
+  /* core  - chrome, nav, buttons, labels, section titles  (squared, technical) */
+  --font-core: "Chakra Petch", "Barlow", system-ui, sans-serif;
+  /* ui    - body copy, form values, descriptions                            */
+  --font-ui:   "Barlow", system-ui, -apple-system, sans-serif;
+  /* data  - prices, sizes, ids, timestamps, logs, terminal                  */
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* --- scale (rem so --ui-scale scales everything at once) --------------- */
+  --fs-9:  0.5625rem;   /*  9px  micro-label            */
+  --fs-10: 0.625rem;    /* 10px  nav, badge, table head */
+  --fs-11: 0.6875rem;   /* 11px  data, dense rows       */
+  --fs-12: 0.75rem;     /* 12px  UI base                */
+  --fs-13: 0.8125rem;   /* 13px  relaxed body           */
+  --fs-15: 0.9375rem;   /* 15px  prose                  */
+  --fs-18: 1.125rem;    /* 18px  panel hero             */
+  --fs-24: 1.5rem;      /* 24px  numeric hero           */
+  --fs-32: 2rem;        /* 32px  readout                */
+
+  --lh-tight: 1.15;
+  --lh-ui:    1.40;
+  --lh-prose: 1.60;
+
+  --tr-caps:  0.14em;   /* uppercase tracking  */
+  --tr-wide:  0.20em;   /* brand / section id  */
+  --tr-num:   0.00em;
+}
+
+/* --- roles --------------------------------------------------------------- */
+.t-core  { font-family: var(--font-core); }
+.t-ui    { font-family: var(--font-ui); }
+.t-mono  { font-family: var(--font-mono); }
+
+/* micro-label: the single most used piece of typography in this kit */
+.lbl {
+  font-family: var(--font-core);
+  font-size: var(--fs-9);
+  font-weight: 500;
+  letter-spacing: var(--tr-caps);
+  text-transform: uppercase;
+  color: var(--fg-3);
+  line-height: 1;
+}
+.lbl--dim { color: var(--fg-4); }
+.lbl--hi  { color: var(--fg-2); }
+
+/* data numerals: tabular + slashed zero, never let a column jitter */
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums slashed-zero;
+  font-feature-settings: "tnum" 1, "zero" 1;
+  letter-spacing: var(--tr-num);
+}
+.num--up   { color: var(--green); }
+.num--down { color: var(--red); }
+.num--flat { color: var(--fg-2); }
+
+/* sign glyphs for redundant encoding (never colour alone) */
+.sign::before { content: "\2212"; margin-right: 1px; }
+.num--up .sign::before, .up .sign::before { content: "+"; }

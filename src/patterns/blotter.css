@@ -1,0 +1,70 @@
+/* ==========================================================================
+   AEON COMPONENT UI KIT / patterns / blotter
+   The position table. This is the component the whole system exists for.
+   ========================================================================== */
+
+.blotter .tbl th { background: var(--s-0); }
+
+/* column contract */
+.blotter col.c-sym   { width: 74px; }
+.blotter col.c-side  { width: 46px; }
+.blotter col.c-qty   { width: 62px; }
+.blotter col.c-px    { width: 78px; }
+.blotter col.c-pnl   { width: 86px; }
+.blotter col.c-pct   { width: 62px; }
+.blotter col.c-exp   { width: 54px; }
+
+/* side marker: a 2px rail, no pill, no colour block */
+.side-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-core);
+  font-size: var(--fs-9);
+  font-weight: 600;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+}
+.side-tag::before {
+  content: "";
+  width: 2px;
+  height: 9px;
+  background: currentColor;
+}
+.side-tag--long  { color: var(--green); }
+.side-tag--short { color: var(--red); }
+
+/* summary strip under the blotter */
+.blotter-sum {
+  display: flex;
+  align-items: stretch;
+  height: var(--panel-ft);
+  border-top: var(--bd) solid var(--line-2);
+  background: var(--s-1);
+}
+.blotter-sum > div {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 0 var(--sp-3);
+  border-right: var(--bd) solid var(--line);
+  font-family: var(--font-mono);
+  font-size: var(--fs-9);
+  color: var(--fg-3);
+  white-space: nowrap;
+}
+.blotter-sum > div b {
+  color: var(--fg-1);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.blotter-sum > div:last-child { border-right: 0; margin-left: auto; }
+
+/* exposure cell with an inline mini meter */
+.exp-cell {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  justify-content: flex-end;
+}
+.exp-cell .meter { width: 26px; flex: 0 0 auto; }

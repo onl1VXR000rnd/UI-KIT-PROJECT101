@@ -1,0 +1,13 @@
+# build artifacts that must never be committed
+*.zip
+aeon-ui-kit*.zip
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# local scratch
+.tmp/
+node_modules/

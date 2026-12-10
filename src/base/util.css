@@ -1,0 +1,46 @@
+/* ==========================================================================
+   AEON COMPONENT UI KIT / base / util
+   Layout primitives only. If a utility starts describing a component,
+   it belongs in components/, not here.
+   ========================================================================== */
+
+.u-row    { display: flex; align-items: center; }
+.u-col    { display: flex; flex-direction: column; }
+.u-spacer { flex: 1 1 auto; }
+.u-grow   { flex: 1 1 auto; min-width: 0; }
+
+/* vertical rhythm inside a panel body */
+.stack-2  { display: flex; flex-direction: column; gap: var(--sp-2); }
+.stack-3  { display: flex; flex-direction: column; gap: var(--sp-3); }
+.row-2    { display: flex; align-items: center; gap: var(--sp-2); }
+.row-3    { display: flex; align-items: center; gap: var(--sp-3); }
+
+.pad-3    { padding: var(--sp-3); }
+.pad-4    { padding: var(--sp-4); }
+
+/* dense machine copy: 9px mono, dim, uppercase-friendly */
+.mono-9 {
+  font-family: var(--font-mono);
+  font-size: var(--fs-9);
+  letter-spacing: 0.05em;
+  color: var(--fg-4);
+}
+.note {
+  font-family: var(--font-mono);
+  font-size: var(--fs-9);
+  line-height: 1.55;
+  color: var(--fg-4);
+  margin: 0;
+}
+
+/* a panel body that needs to push something to its own bottom */
+.bd-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* panel body that must lay its children out as a column */
+.bd-flex { display: flex; flex-direction: column; }

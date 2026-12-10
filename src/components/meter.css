@@ -1,0 +1,135 @@
+/* ==========================================================================
+   AEON COMPONENT UI KIT / components / meter + gauge + sparkline + kpi
+   ========================================================================== */
+
+/* --- flat meter -------------------------------------------------------- */
+.meter {
+  position: relative;
+  height: 3px;
+  background: var(--line);
+  overflow: hidden;
+  flex: 1 1 auto;
+}
+.meter > i {
+  display: block;
+  height: 100%;
+  width: var(--v, 0%);
+  background: var(--blue);
+  transition: width var(--dur-3) var(--ease-out);
+}
+.meter--up   > i { background: var(--green); }
+.meter--warn > i { background: var(--orange); }
+.meter--down > i { background: var(--red); }
+.meter--gold > i { background: var(--gold); }
+
+/* --- segmented gauge: 20 hard blocks, instrument style ----------------- */
+.seg-meter {
+  position: relative;
+  height: 7px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--line) 0 3px,
+    transparent 3px 5px
+  );
+  flex: 1 1 auto;
+}
+.seg-meter > i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--v, 0%);
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--c, var(--green)) 0 3px,
+    transparent 3px 5px
+  );
+  transition: width var(--dur-3) var(--ease-out);
+}
+
+/* --- meter row --------------------------------------------------------- */
+.meter-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-3);
+}
+.meter-row .lbl { grid-column: 1; }
+.meter-row .val {
+  grid-column: 2;
+  font-family: var(--font-mono);
+  font-size: var(--fs-10);
+  font-variant-numeric: tabular-nums;
+  color: var(--fg-1);
+  text-align: right;
+}
+.meter-row .seg-meter,
+.meter-row .meter { grid-column: 1 / -1; }
+
+/* --- sparkline --------------------------------------------------------- */
+.spark {
+  width: 100%;
+  height: 34px;
+  display: block;
+  overflow: visible;
+}
+.spark polyline {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 1.25;
+  vector-effect: non-scaling-stroke;
+}
+.spark .area { stroke: none; fill: var(--blue-dim); }
+.spark--up polyline { stroke: var(--green); }
+.spark--up .area { fill: var(--green-dim); }
+.spark--down polyline { stroke: var(--red); }
+.spark--down .area { fill: var(--red-dim); }
+.spark .base { stroke: var(--line); stroke-width: 1; }
+
+/* --- kpi block --------------------------------------------------------- */
+.kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--sp-2) var(--sp-3);
+  border-left: var(--bd) solid var(--line);
+  min-width: 0;
+}
+.kpi:first-child { border-left: 0; }
+.kpi-k {
+  font-family: var(--font-core);
+  font-size: var(--fs-9);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-4);
+  line-height: 1;
+  white-space: nowrap;
+}
+.kpi-v {
+  font-family: var(--font-mono);
+  font-size: var(--fs-18);
+  font-variant-numeric: tabular-nums slashed-zero;
+  line-height: 1.1;
+  color: var(--fg-1);
+  white-space: nowrap;
+}
+.kpi-v .u {
+  font-size: var(--fs-10);
+  color: var(--fg-3);
+  margin-left: 2px;
+}
+.kpi-d {
+  font-family: var(--font-mono);
+  font-size: var(--fs-9);
+  color: var(--fg-3);
+  white-space: nowrap;
+}
+.kpi-d--up   { color: var(--green); }
+.kpi-d--down { color: var(--red); }
+
+/* --- heat cell --------------------------------------------------------- */
+.heat {
+  display: block;
+  height: 100%;
+  min-height: 8px;
+  background: var(--navy);
+  opacity: var(--o, 0.2);
+}

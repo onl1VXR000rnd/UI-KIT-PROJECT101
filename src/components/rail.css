@@ -1,0 +1,71 @@
+/* ==========================================================================
+   AEON COMPONENT UI KIT / components / rail
+   The command rail: the three things an operator does before anything else
+   happens — close, harvest, execute. Plus the armed affordance that keeps
+   "close all" from being one careless click.
+   ========================================================================== */
+
+/* --- action grid ---------------------------------------------------------
+   A 2x2 matrix of destructive actions. One danger per row, maximum.
+   The seam between cells is the only line; the buttons carry no borders.
+   -------------------------------------------------------------------------- */
+
+.closegrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--line);
+}
+.closegrid .btn {
+  height: 28px;
+  justify-content: center;
+  font-size: var(--fs-10);
+  letter-spacing: 0.06em;
+}
+.closegrid .btn:not(.btn--solid-danger) {
+  background: var(--s-1);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+}
+.closegrid .btn:not(.btn--solid-danger):hover {
+  background: var(--s-2);
+  box-shadow: inset 0 0 0 1px var(--line-3);
+}
+
+/* --- numeric group -------------------------------------------------------
+   Four controls across. Never two across in a 360px panel — the stepper
+   stretches to 180px and the number floats away from its own buttons.
+   -------------------------------------------------------------------------- */
+
+.grid4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--sp-2);
+}
+.grid2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--sp-2);
+}
+
+/* --- armed ---------------------------------------------------------------
+   Two-step confirm for high-frequency danger. A modal is too slow for an
+   action you take ten times a session; an instant button is too fast to be
+   safe. 2.5s hold is the middle: long enough to notice, short enough to use.
+   -------------------------------------------------------------------------- */
+
+.btn.is-armed {
+  color: var(--gold);
+  box-shadow: inset 0 0 0 1px var(--gold), var(--glow-armed);
+  animation: armed-pulse 900ms steps(2) infinite;
+}
+@keyframes armed-pulse { 50% { opacity: 0.55; } }
+
+[data-skin="grayscale"] .btn.is-armed {
+  color: #000000;
+  background: #FFFFFF;
+  box-shadow: inset 0 0 0 2px #000000;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn.is-armed { animation: none; }
+}

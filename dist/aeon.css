@@ -1,0 +1,3243 @@
+/*!
+ * AEON Component UI Kit v0.3.0
+ * Dark-only control surface. Zero radius, zero shadow, zero decoration.
+ * Generated file - edit src/ and run ./build.sh
+ */
+
+/* ===== tokens ===================================================== */
+/* ==========================================================================
+   AEON COMPONENT UI KIT / tokens / color
+   Dark only. High chroma on small areas only.
+   ========================================================================== */
+
+:root {
+  /* --- surfaces: a real luminance ladder, 1.5-2.6x per step ------------- */
+  --void:        #010108;   /* app backdrop, only behind panels           */
+  --s-sunken:    #02020A;   /* input wells, grid body                     */
+  --s-0:         #04040E;   /* panel base                                 */
+  --s-1:         #0A0A1E;   /* panel header, toolbar                      */
+  --s-2:         #10102B;   /* hover                                      */
+  --s-3:         #17173C;   /* active / pressed                           */
+  --s-4:         #1E1E4A;   /* overlay / popover                          */
+
+  /* --- lines: cool white, never black ---------------------------------- */
+  --line:        rgba(140, 150, 200, 0.14);
+  --line-2:      rgba(140, 150, 200, 0.26);
+  --line-3:      rgba(140, 150, 200, 0.42);
+
+  /* --- text: no pure white, it blooms on OLED --------------------------- */
+  --fg-1:        #E6E8F5;   /* 16.7:1 on --s-0 */
+  --fg-2:        #A2A9C7;   /*  8.8:1 */
+  --fg-3:        #7A81A6;   /*  5.4:1 */
+  --fg-4:        #4E5474;   /*  2.6:1 - decorative only */
+  --fg-inv:      #05050C;
+
+  /* --- accents: base / hi / dim, one hue one job ----------------------- */
+  --blue:        #2E7BFF;   /* 5.2:1  PRIMARY - interaction             */
+  --blue-hi:     #5A9BFF;
+  --blue-dim:    rgba(46, 123, 255, 0.14);
+  --blue-ghost:  rgba(46, 123, 255, 0.06);
+
+  --green:       #B8FF3D;   /* 16.9:1 SECONDARY - live / up             */
+  --green-hi:    #CDFF76;
+  --green-dim:   rgba(184, 255, 61, 0.12);
+
+  --red:         #FF3B4E;   /* 5.8:1  down / destructive / breach       */
+  --red-hi:      #FF6B78;
+  --red-dim:     rgba(255, 59, 78, 0.12);
+
+  --orange:      #FF8A1F;   /* 8.7:1  degraded / stale / partial        */
+  --orange-dim:  rgba(255, 138, 31, 0.12);
+
+  --gold:        #FFC53D;   /* 12.8:1 PRIVILEGED - focus / armed        */
+  --gold-hi:     #FFD673;
+  --gold-dim:    rgba(255, 197, 61, 0.10);
+
+  --navy:        #1B2A6B;   /* structure, not an accent                 */
+
+  /* --- semantic aliases ------------------------------------------------- */
+  --accent:      var(--blue);
+  --up:          var(--green);
+  --down:        var(--red);
+  --warn:        var(--orange);
+  --priv:        var(--gold);
+  --live:        var(--green);
+  --focus:       var(--gold);
+
+  /* --- glow: exactly three states are allowed to glow ------------------- */
+  --glow-focus:  0 0 10px -3px rgba(255, 197, 61, 0.42);
+  --glow-crit:   0 0 12px -3px rgba(255, 59, 78, 0.55);
+  --glow-armed:  0 0 14px -4px rgba(255, 197, 61, 0.50);
+
+  /* --- selection / caret ------------------------------------------------ */
+  --sel:         rgba(46, 123, 255, 0.30);
+}
+
+/* ==========================================================================
+   SKIN: REDSHIFT
+   Long-wavelength monochrome. Every hue collapses into a 580-650nm band so
+   rhodopsin is preserved in dark rooms. Luminance carries all meaning.
+   ========================================================================== */
+[data-skin="redshift"] {
+  --void:        #0A0103;
+  --s-sunken:    #0D0104;
+  --s-0:         #100205;
+  --s-1:         #170408;
+  --s-2:         #1F060B;
+  --s-3:         #290A0F;
+  --s-4:         #341016;
+
+  --line:        rgba(255, 120, 90, 0.16);
+  --line-2:      rgba(255, 120, 90, 0.28);
+  --line-3:      rgba(255, 120, 90, 0.44);
+
+  --fg-1:        #F6E4DC;
+  --fg-2:        #C6A69C;
+  --fg-3:        #95736A;
+  --fg-4:        #5E4640;
+  --fg-inv:      #120103;
+
+  --blue:        #FF6B3D;
+  --blue-hi:     #FF8F6A;
+  --blue-dim:    rgba(255, 107, 61, 0.16);
+  --blue-ghost:  rgba(255, 107, 61, 0.07);
+
+  --green:       #FFB347;
+  --green-hi:    #FFC978;
+  --green-dim:   rgba(255, 179, 71, 0.14);
+
+  --red:         #FF3B2F;
+  --red-hi:      #FF6B5F;
+  --red-dim:     rgba(255, 59, 47, 0.14);
+
+  --orange:      #FF8A4A;
+  --orange-dim:  rgba(255, 138, 74, 0.14);
+
+  --gold:        #FFD08A;
+  --gold-hi:     #FFE0B0;
+  --gold-dim:    rgba(255, 208, 138, 0.12);
+
+  --navy:        #3A1208;
+
+  --glow-focus:  0 0 10px -3px rgba(255, 208, 138, 0.40);
+  --glow-crit:   0 0 12px -3px rgba(255, 59, 47, 0.50);
+  --glow-armed:  0 0 14px -4px rgba(255, 208, 138, 0.45);
+
+  --sel:         rgba(255, 107, 61, 0.30);
+}
+
+/* ==========================================================================
+   SKIN: EXTREME GRAYSCALE
+   Not `filter: grayscale(1)`. A filter throws away control exactly where it
+   matters: red and green P&L land on similar luminance, and a monochrome
+   terminal you cannot read direction from is not a terminal.
+
+   So this is a token remap, and colour's job is handed to three channels:
+     glyph      + / -  (or up/down), mandatory, never optional
+     weight     600 significant, 400 noise
+     luminance  7-step ladder preserved; up = brighter, down = dimmer
+
+   Side effect, not a coincidence: this doubles as a deuteranopia-safe mode.
+   Same problem, solved once.
+   ========================================================================== */
+[data-skin="grayscale"] {
+  --void:      #000000;
+  --s-sunken:  #060606;
+  --s-0:       #0B0B0B;
+  --s-1:       #161616;
+  --s-2:       #212121;
+  --s-3:       #2C2C2C;
+  --s-4:       #383838;
+
+  --line:      rgba(255, 255, 255, 0.16);
+  --line-2:    rgba(255, 255, 255, 0.30);
+  --line-3:    rgba(255, 255, 255, 0.48);
+
+  --fg-1:      #DEDEDE;   /* deliberately below white so "up" can outrank it */
+  --fg-2:      #A6A6A6;
+  --fg-3:      #7C7C7C;
+  --fg-4:      #545454;
+  --fg-inv:    #000000;
+
+  --blue:      #C6C6C6;   /* interaction: mid-light                       */
+  --blue-hi:   #F0F0F0;
+  --blue-dim:  rgba(255, 255, 255, 0.13);
+  --blue-ghost:rgba(255, 255, 255, 0.05);
+
+  --green:     #FFFFFF;   /* up: max luminance                            */
+  --green-hi:  #FFFFFF;
+  --green-dim: rgba(255, 255, 255, 0.16);
+
+  --red:       #7A7A7A;   /* down: dim + glyph + weight                   */
+  --red-hi:    #969696;
+  --red-dim:   rgba(255, 255, 255, 0.05);
+
+  --orange:    #BEBEBE;
+  --orange-dim:rgba(255, 255, 255, 0.09);
+
+  --gold:      #FFFFFF;   /* focus: white, gold has no hue left to spend  */
+  --gold-hi:   #FFFFFF;
+  --gold-dim:  rgba(255, 255, 255, 0.10);
+
+  --navy:      #3A3A3A;
+
+  --glow-focus: 0 0 0 1px rgba(255, 255, 255, 0.9);
+  --glow-crit:  0 0 0 1px rgba(255, 255, 255, 0.9);
+  --glow-armed: 0 0 0 1px rgba(255, 255, 255, 0.9);
+
+  --sel: rgba(255, 255, 255, 0.28);
+}
+
+/* hazard cannot be a hue — it becomes the highest-contrast block on screen */
+[data-skin="grayscale"] .btn--solid-danger,
+[data-skin="grayscale"] .btn--danger {
+  background: #FFFFFF;
+  color: #000000;
+  box-shadow: inset 0 0 0 2px #000000;
+  font-weight: 700;
+}
+
+/* severity needs three lanes, not one: fill / dash / tint replaces hue */
+[data-skin="grayscale"] .badge--down {
+  background: #FFFFFF;
+  color: #000000;
+  border-color: #FFFFFF;
+  font-weight: 700;
+}
+[data-skin="grayscale"] .badge--warn {
+  background: transparent;
+  border-style: dashed;
+  color: #D8D8D8;
+}
+[data-skin="grayscale"] .badge--up,
+[data-skin="grayscale"] .badge--info {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.30);
+  color: #FFFFFF;
+}
+[data-skin="grayscale"] .badge--mute { background: transparent; color: #6E6E6E; }
+
+[data-skin="grayscale"] .side-tag--long  { border-color: #FFFFFF; color: #FFFFFF; }
+[data-skin="grayscale"] .side-tag--short { border-color: #6A6A6A; color: #A0A0A0; }
+[data-skin="grayscale"] .meter i         { background: #E8E8E8; }
+
+/* borders lift a step to replace the separation hue used to provide */
+[data-skin="grayscale"] .workspace > .panel,
+[data-skin="grayscale"] .workspace > .strip {
+  box-shadow: inset 0 0 0 1px var(--line-2);
+}
+/* ==========================================================================
+   AEON COMPONENT UI KIT / tokens / type
+   Three families, three jobs. No serif: this is machine-issued copy.
+   ========================================================================== */
+
+:root {
+  /* core  - chrome, nav, buttons, labels, section titles  (squared, technical) */
+  --font-core: "Chakra Petch", "Barlow", system-ui, sans-serif;
+  /* ui    - body copy, form values, descriptions                            */
+  --font-ui:   "Barlow", system-ui, -apple-system, sans-serif;
+  /* data  - prices, sizes, ids, timestamps, logs, terminal                  */
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* --- scale (rem so --ui-scale scales everything at once) --------------- */
+  --fs-9:  0.5625rem;   /*  9px  micro-label            */
+  --fs-10: 0.625rem;    /* 10px  nav, badge, table head */
+  --fs-11: 0.6875rem;   /* 11px  data, dense rows       */
+  --fs-12: 0.75rem;     /* 12px  UI base                */
+  --fs-13: 0.8125rem;   /* 13px  relaxed body           */
+  --fs-15: 0.9375rem;   /* 15px  prose                  */
+  --fs-18: 1.125rem;    /* 18px  panel hero             */
+  --fs-24: 1.5rem;      /* 24px  numeric hero           */
+  --fs-32: 2rem;        /* 32px  readout                */
+
+  --lh-tight: 1.15;
+  --lh-ui:    1.40;
+  --lh-prose: 1.60;
+
+  --tr-caps:  0.14em;   /* uppercase tracking  */
+  --tr-wide:  0.20em;   /* brand / section id  */
+  --tr-num:   0.00em;
+}
+
+/* --- roles --------------------------------------------------------------- */
+.t-core  { font-family: var(--font-core); }
+.t-ui    { font-family: var(--font-ui); }
+.t-mono  { font-family: var(--font-mono); }
+
+/* micro-label: the single most used piece of typography in this kit */
+.lbl {
+  font-family: var(--font-core);
+  font-size: var(--fs-9);
+  font-weight: 500;
+  letter-spacing: var(--tr-caps);
+  text-transform: uppercase;
+  color: var(--fg-3);
+  line-height: 1;
+}
+.lbl--dim { color: var(--fg-4); }
+.lbl--hi  { color: var(--fg-2); }
+
+/* data numerals: tabular + slashed zero, never let a column jitter */
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums slashed-zero;
+  font-feature-settings: "tnum" 1, "zero" 1;
+  letter-spacing: var(--tr-num);
+}
+.num--up   { color: var(--green); }
+.num--down { color: var(--red); }
+.num--flat { color: var(--fg-2); }
+
+/* sign glyphs for redundant encoding (never colour alone) */
+.sign::before { content: "\2212"; margin-right: 1px; }
+.num--up .sign::before, .up .sign::before { content: "+"; }
+/* ==========================================================================
+   AEON COMPONENT UI KIT / tokens / space + density
+   A short ladder. If a gap is not on the list it should not exist.
+   ========================================================================== */
+
+:root {
+  --sp-1:  0.125rem;   /*  2px */
+  --sp-2:  0.25rem;    /*  4px */
+  --sp-3:  0.375rem;   /*  6px */
+  --sp-4:  0.5rem;     /*  8px */
+  --sp-6:  0.75rem;    /* 12px */
+  --sp-8:  1rem;       /* 16px */
+  --sp-12: 1.5rem;     /* 24px */
+  --sp-16: 2rem;       /* 32px */
+
+  --bd: 1px;           /* never scales, never rounds */
+
+  /* --- panel separation -------------------------------------------------
+     Two different things, deliberately kept apart:
+       --seam   the hairline itself. Lives INSIDE panels. Never changes.
+       --gutter the space BETWEEN panels. This is what gives the eye room.
+     v0.1 welded panels with a 1px gap and used the seam as the only
+     separation. That reads as "no negative space". Gutter is now its own
+     axis, set by [data-gutter] on <html>.
+     ---------------------------------------------------------------------- */
+  --seam:   1px;
+  --gutter: 8px;
+  --frame:  12px;      /* workspace → viewport edge */
+
+  /* --- structural heights (ULTRA is the default) ------------------------ */
+  --bar-h:      2.25rem;    /* 36px  app bar      */
+  --bar-h-2:    1.5rem;     /* 24px  context bar  */
+  --bar-h-3:    1.375rem;   /* 22px  status bar   */
+  --panel-hd:   1.5rem;     /* 24px  panel header */
+  --panel-ft:   1.375rem;   /* 22px  panel footer */
+  --row-h:      1.375rem;   /* 22px  grid row     */
+  --ctl-h:      1.5rem;     /* 24px  control      */
+  --ctl-h-sm:   1.25rem;    /* 20px  small control*/
+  --ctl-h-lg:   1.75rem;    /* 28px  large control*/
+}
+
+/* --- density presets ------------------------------------------------------ */
+[data-density="compact"] {
+  --row-h:    1.625rem;
+  --ctl-h:    1.75rem;
+  --ctl-h-sm: 1.5rem;
+  --ctl-h-lg: 2rem;
+}
+
+[data-density="comfortable"] {
+  --row-h:    1.875rem;
+  --ctl-h:    2rem;
+  --ctl-h-sm: 1.75rem;
+  --ctl-h-lg: 2.25rem;
+  --panel-hd: 1.75rem;
+}
+
+/* --- scale ---------------------------------------------------------------- */
+[data-scale="0.9"]  { --ui-scale: 0.9; }
+[data-scale="1"]    { --ui-scale: 1; }
+[data-scale="1.1"]  { --ui-scale: 1.1; }
+[data-scale="1.25"] { --ui-scale: 1.25; }
+
+/* --- gutter: the space between panels -------------------------------------
+   1 is the v0.1 welded look, kept because it is a legitimate aesthetic.
+   8 is the default: enough room to read one panel without the others
+   leaning into it, still dense enough for a 27" panel wall.
+   -------------------------------------------------------------------------- */
+[data-gutter="1"]  { --gutter: 1px;  --frame: 0; }
+[data-gutter="8"]  { --gutter: 8px;  --frame: 12px; }
+[data-gutter="12"] { --gutter: 12px; --frame: 16px; }
+[data-gutter="16"] { --gutter: 16px; --frame: 20px; }
+/* ==========================================================================
+   AEON COMPONENT UI KIT / tokens / motion
+   Mechanical, never bouncy. Motion explains origin; it never performs.
+   ========================================================================== */
+
+:root {
+  --dur-1: 80ms;    /* state colour flips          */
+  --dur-2: 120ms;   /* hover, press                */
+  --dur-3: 180ms;   /* panel / overlay enter       */
+  --dur-4: 300ms;   /* cell flash decay            */
+
+  --ease-out:   cubic-bezier(0.2, 0, 0, 1);
+  --ease-inout: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --flash-up:   rgba(184, 255, 61, 0.10);
+  --flash-down: rgba(255, 59, 78, 0.11);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ===== base ======================================================= */
+/* --- chrome.css --- */
+/* ==========================================================================
+   AEON COMPONENT UI KIT / base / chrome
+   Selection, scrollbars, focus. Focus is GOLD everywhere - it is the locus
+   of control, and it is one of the only three things allowed to glow.
+   ========================================================================== */
+
+::selection {
+  background: var(--sel);
+  color: var(--fg-1);
+}
+
+/* --- scrollbars: 6px, square, no track ------------------------------- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--s-3) transparent;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--s-3);
+  border: 0;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--line-3); }
+::-webkit-scrollbar-corner { background: transparent; }
+
+/* --- focus ------------------------------------------------------------ */
+:focus { outline: none; }
+
+:focus-visible {
+  outline: var(--bd) solid var(--focus);
+  outline-offset: 1px;
+  box-shadow: var(--glow-focus);
+}
+
+/* inputs own their focus treatment, see form.css */
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: none;
+}
+
+/* --- thin separator --------------------------------------------------- */
+.rule { height: var(--bd); background: var(--line); border: 0; }
+.rule--v { width: var(--bd); height: auto; align-self: stretch; background: var(--line); }
+
+/* --- dot / live indicator --------------------------------------------- */
+.dot {
+  display: inline-block;
+  width: 5px; height: 5px;
+  background: currentColor;
+  flex: 0 0 auto;
+}
+.dot--pulse {
+  animation: aeon-pulse 1.8s var(--ease-inout) infinite;
+}
+@keyframes aeon-pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.25; }
+}
+
+/* --- utilities -------------------------------------------------------- */
+.u-row    { display: flex; align-items: center; }
+.u-gap-1  { gap: var(--sp-1); }
+.u-gap-2  { gap: var(--sp-2); }
+.u-gap-3  { gap: var(--sp-3); }
+.u-gap-4  { gap: var(--sp-4); }
+.u-gap-6  { gap: var(--sp-6); }
+.u-spacer { flex: 1 1 auto; }
+.u-right  { text-align: right; }
+.u-nowrap { white-space: nowrap; }
+.u-trunc  { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.u-scroll { overflow: auto; }
+
+.u-up   { color: var(--green); }
+.u-down { color: var(--red); }
+.u-warn { color: var(--orange); }
+.u-dim  { color: var(--fg-3); }
+.u-dim2 { color: var(--fg-4); }
+.u-hi   { color: var(--fg-1); }
+
+/* --- corner tick: the signature motif --------------------------------- */
+.tick { position: relative; }
+.tick::before,
+.tick::after {
+  content: "";
+  position: absolute;
+  width: 6px; height: 6px;
+  border: 0 solid var(--fg-4);
+  pointer-events: none;
+  z-index: 3;
+}
+.tick::before { top: 0; left: 0; border-top-width: 1px; border-left-width: 1px; }
+.tick::after  { bottom: 0; right: 0; border-bottom-width: 1px; border-right-width: 1px; }
+/* --- fonts.css --- */
+/* ==========================================================================
+   AEON COMPONENT UI KIT / base / fonts
+   Self-hosted. A trading terminal that loses its typeface when the network
+   drops is not a terminal — it falls back to Consolas, which is wider than
+   SF Mono at 11px, and every numeric column shifts.
+   Barlow 400/500/600 · Chakra Petch 400/500/600/700 · JetBrains Mono 400/500/700
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Barlow';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/barlow-400-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Barlow';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/barlow-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Barlow';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(../fonts/barlow-500-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Barlow';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(../fonts/barlow-500-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Barlow';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(../fonts/barlow-600-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Barlow';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(../fonts/barlow-600-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Chakra Petch';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/chakra-petch-400-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Chakra Petch';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/chakra-petch-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Chakra Petch';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(../fonts/chakra-petch-500-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Chakra Petch';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(../fonts/chakra-petch-500-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Chakra Petch';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(../fonts/chakra-petch-600-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Chakra Petch';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(../fonts/chakra-petch-600-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Chakra Petch';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(../fonts/chakra-petch-700-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Chakra Petch';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(../fonts/chakra-petch-700-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/jetbrains-mono-400-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/jetbrains-mono-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(../fonts/jetbrains-mono-500-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(../fonts/jetbrains-mono-500-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(../fonts/jetbrains-mono-700-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(../fonts/jetbrains-mono-700-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* --- reset.css --- */
+/* ==========================================================================
+   AEON COMPONENT UI KIT / base / reset
+   ========================================================================== */
+
+:root { --ui-scale: 1; }
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  /* every rem-based dimension scales from here; borders stay 1px */
+  font-size: calc(16px * var(--ui-scale));
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--void);
+  color: var(--fg-1);
+  font-family: var(--font-ui);
+  font-size: var(--fs-12);
+  line-height: var(--lh-ui);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-kerning: normal;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  border-radius: 0;
+  text-align: inherit;
+}
+
+input, select, textarea {
+  font: inherit;
+  color: inherit;
+  border-radius: 0;
+}
+
+a { color: inherit; text-decoration: none; }
+
+img, svg, canvas { display: block; max-width: 100%; }
+
+table { border-collapse: collapse; border-spacing: 0; }
+
+hr { border: 0; border-top: var(--bd) solid var(--line); margin: 0; }
+
+[hidden] { display: none !important; }
+
+/* nothing in this kit rounds. ever. */
+*, *::before, *::after { border-radius: 0 !important; }
+/* --- type.css --- */
+/* ==========================================================================
+   AEON COMPONENT UI KIT / base / typography
+   ========================================================================== */
+
+/* --- headings: Chakra Petch, uppercase, tracked, never large --------- */
+.h1, .h2, .h3, .h4 {
+  font-family: var(--font-core);
+  font-weight: 600;
+  line-height: var(--lh-tight);
+  letter-spacing: 0.02em;
+  color: var(--fg-1);
+}
+
+.h1 { font-size: var(--fs-24); letter-spacing: var(--tr-wide); text-transform: uppercase; }
+.h2 { font-size: var(--fs-18); letter-spacing: 0.10em; text-transform: uppercase; }
+.h3 { font-size: var(--fs-13); letter-spacing: 0.08em; text-transform: uppercase; }
+.h4 { font-size: var(--fs-11); letter-spacing: var(--tr-caps); text-transform: uppercase; color: var(--fg-2); }
+
+/* --- body copy -------------------------------------------------------- */
+.p {
+  font-family: var(--font-ui);
+  font-size: var(--fs-12);
+  line-height: var(--lh-prose);
+  color: var(--fg-2);
+  max-width: 62ch;
+}
+.p + .p { margin-top: var(--sp-3); }
+.p strong { color: var(--fg-1); font-weight: 600; }
+.p em { color: var(--fg-1); font-style: normal; border-bottom: 1px solid var(--line-3); }
+.p code {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  color: var(--blue-hi);
+  background: var(--blue-ghost);
+  padding: 0 3px;
+}
+
+/* --- page header: one section identity per view -----------------------
+   Sits above the panel grid, never inside it. A header that owns a grid row
+   takes a share of the free height when a view fills the window, which opens
+   a gap between the label and the thing it labels.
+   ---------------------------------------------------------------------- */
+.page-hd { padding: var(--sp-2) var(--frame) 0; background: var(--void); }
+[data-gutter="1"] .page-hd { padding-left: 0; padding-right: 0; }
+
+.sec {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-3);
+  padding: var(--sp-4) var(--sp-4) var(--sp-3);
+  border-bottom: var(--bd) solid var(--line);
+  background: var(--void);
+}
+.sec-id {
+  font-family: var(--font-mono);
+  font-size: var(--fs-10);
+  color: var(--blue);
+  letter-spacing: 0.06em;
+}
+.sec-name {
+  font-family: var(--font-core);
+  font-size: var(--fs-11);
+  font-weight: 600;
+  letter-spacing: var(--tr-wide);
+  text-transform: uppercase;
+  color: var(--fg-1);
+}
+.sec-note {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: var(--fs-9);
+  color: var(--fg-4);
+  letter-spacing: 0.04em;
+}
+/* --- util.css --- */
+/* ==========================================================================
+   AEON COMPONENT UI KIT / base / util
+   Layout primitives only. If a utility starts describing a component,
+   it belongs in components/, not here.
+   ========================================================================== */
+
+.u-row    { display: flex; align-items: center; }
+.u-col    { display: flex; flex-direction: column; }
+.u-spacer { flex: 1 1 auto; }
+.u-grow   { flex: 1 1 auto; min-width: 0; }
+
+/* vertical rhythm inside a panel body */
+.stack-2  { display: flex; flex-direction: column; gap: var(--sp-2); }
+.stack-3  { display: flex; flex-direction: column; gap: var(--sp-3); }
+.row-2    { display: flex; align-items: center; gap: var(--sp-2); }
+.row-3    { display: flex; align-items: center; gap: var(--sp-3); }
+
+.pad-3    { padding: var(--sp-3); }
+.pad-4    { padding: var(--sp-4); }
+
+/* dense machine copy: 9px mono, dim, uppercase-friendly */
+.mono-9 {
+  font-family: var(--font-mono);
+  font-size: var(--fs-9);
+  letter-spacing: 0.05em;
+  color: var(--fg-4);
+}
+.note {
+  font-family: var(--font-mono);
+  font-size: var(--fs-9);
+  line-height: 1.55;
+  color: var(--fg-4);
+  margin: 0;
+}
+
+/* a panel body that needs to push something to its own bottom */
+.bd-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* panel body that must lay its children out as a column */
+.bd-flex { display: flex; flex-direction: column; }
+
+/* ===== components ================================================= */
+/* --- alert.css --- */
+/* ==========================================================================
+   AEON COMPONENT UI KIT / components / alert + event log + toast
+   A trading surface needs history, not notifications that vanish. The log
+   row is the primary feedback primitive; toast is the exception.
+   ========================================================================== */
+
+/* --- inline alert ------------------------------------------------------ */
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+  border: var(--bd) solid var(--line);
+  border-left-width: 2px;
+  border-left-color: var(--fg-3);
+  background: var(--s-0);
+  font-size: var(--fs-11);
+  line-height: 1.45;
+}
+.alert .body { flex: 1; min-width: 0; }
+.alert .body b {
+  display: block;
+  font-family: var(--font-core);
+  font-size: var(--fs-9);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-1);
+  margin-bottom: 2px;
+}
+.alert .body span { color: var(--fg-3); }
+
+.alert--info  { border-left-color: var(--blue);   background: var(--blue-ghost); }
+.alert--up    { border-left-color: var(--green);  background: var(--green-dim); }
+.alert--warn  { border-left-color: var(--orange); background: var(--orange-dim); }
+.alert--down  { border-left-color: var(--red);    background: var(--red-dim); }
+
+/* --- event log --------------------------------------------------------- */
+.log { display: flex; flex-direction: column; }
+
+.log-row {
+  display: grid;
+  grid-template-columns: 2px 54px 42px 1fr auto;
+  align-items: center;
+  gap: var(--sp-3);
+  height: var(--row-h);
+  padding: 0 var(--sp-3) 0 0;
+  overflow: hidden;
+  border-bottom: var(--bd) solid var(--line);
+  font-size: var(--fs-11);
+  transition: background var(--dur-1) var(--ease-out);
+}
+.log-row:hover { background: var(--s-1); }
+
+.log-row .sev { width: 2px; height: 100%; }
+.log-row time {
+  font-family: var(--font-mono);
+  font-size: var(--fs-9);
+  color: var(--fg-4);
+  padding-left: var(--sp-3);
+  font-variant-numeric: tabular-nums;
+}
+.log-row .lvl {
+  font-family: var(--font-core);
+  font-size: var(--fs-9);
+  font-weight: 600;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color: var(--fg-3);
+}
+.log-row .msg {
+  font-family: var(--font-mono);
+  font-size: var(--fs-10);
+  color: var(--fg-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.log-row .msg em { color: var(--fg-1); font-style: normal; }
+.log-row .tag { justify-self: end; }
+
+.log-row--warn .lvl { color: var(--orange); }
+.log-row--down .lvl { color: var(--red); }
+.log-row--up   .lvl { color: var(--green); }
+.log-row--info .lvl { color: var(--blue); }
+
+/* --- toast ------------------------------------------------------------- */
+.toast-zone {
+  position: fixed;
+  right: var(--sp-4);
+  bottom: calc(var(--bar-h-3) + var(--sp-3));
+  z-index: 300;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--sp-2);
+  width: 300px;
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+  background: var(--s-1);
+  border: var(--bd) solid var(--line-3);
+  border-left: 2px solid var(--blue);
+  font-size: var(--fs-11);
+  line-height: 1.4;
+  pointer-events: auto;
+  animation: aeon-toast-in var(--dur-3) var(--ease-out);
+}
+.toast.out { animation: aeon-toast-out var(--dur-2) var(--ease-out) forwards; }
+
+.toast .t {
+  font-family: var(--font-core);
+  font-size: var(--fs-9);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-1);
+}
+.toast .s {
+  font-family: var(--font-mono);
+  font-size: var(--fs-9);
+  color: var(--fg-3);
+  margin-top: 2px;
+}
+.toast .x {
+  margin-left: auto;
+  color: var(--fg-4);
+  font-family: var(--font-mono);
+  font-size: var(--fs-11);
+  line-height: 1;
+  padding-left: var(--sp-2);
+}
+.toast .x:hover { color: var(--fg-1); }
+
+.toast--up   { border-left-color: var(--green); }
+.toast--down { border-left-color: var(--red); }
+.toast--warn { border-left-color: var(--orange); }
+.toast--priv { border-left-color: var(--gold); }
+
+@keyframes aeon-toast-in {
+  from { opacity: 0; transform: translateX(8px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes aeon-toast-out {
+  to { opacity: 0; transform: translateX(8px); }
+}
+/* --- appbar.css --- */
+/* ==========================================================================
+   AEON COMPONENT UI KIT / components / app bar + status bar
+   Navigation lives here. There is no side rail in this system.
+   ========================================================================== */
+
+.appbar {
+  position: sticky;
+  top: 0;
+  z-index: 80;
+  display: flex;
+  align-items: stretch;
+  height: var(--bar-h);
+  background: var(--s-0);
+  border-bottom: var(--bd) solid var(--line-2);
+}
+
+/* --- brand ------------------------------------------------------------- */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: 0 var(--sp-4);
+  border-right: var(--bd) solid var(--line);
+  flex: 0 0 auto;
+}
+
+.brand-mark {
+  width: 13px; height: 13px;
+  background: var(--blue);
+  /* one cut corner is the only "curve" this system allows: none */
+  clip-path: polygon(0 0, 100% 0, 100% 58%, 58% 100%, 0 100%);
+  flex: 0 0 auto;
+}
+
+.brand-name {
+  font-family: var(--font-core);
+  font-size: var(--fs-13);
+  font-weight: 700;
+  letter-spacing: var(--tr-wide);
+  text-transform: uppercase;
+  color: var(--fg-1);
+  line-height: 1;
+}
+.brand-name span {
+  color: var(--fg-4);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+}
+
+.brand-build {
+  font-family: var(--font-mono);
+  font-size: var(--fs-9);
+  color: var(--fg-4);
+  letter-spacing: 0.02em;
+  margin-left: var(--sp-2);
+}
+
+/* --- nav --------------------------------------------------------------- */
+.nav {
+  display: flex;
+  align-items: stretch;
+  flex: 0 0 auto;
+}
+
+.nav-i {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 0 var(--sp-4);
+  font-family: var(--font-core);
+  font-size: var(--fs-10);
+  font-weight: 600;
+  letter-spacing: var(--tr-caps);
+  text-transform: uppercase;
+  color: var(--fg-3);
+  border-right: var(--bd) solid var(--line);
+  position: relative;
+  transition: color var(--dur-2) var(--ease-out), background var(--dur-2) var(--ease-out);
+}
+.nav-i:hover { color: var(--fg-1); background: var(--s-1); }
+.nav-i[aria-current="page"] {
+  color: var(--fg-1);
+  background: var(--s-1);
+  box-shadow: inset 0 -2px 0 var(--blue);
+}
+.nav-i[aria-current="page"] .nav-n { color: var(--blue); }
+
+.nav-n {
+  font-family: var(--font-mono);
+  font-size: var(--fs-9);
+  color: var(--fg-4);
+  font-weight: 400;
+}
+
+/* --- right cluster ----------------------------------------------------- */
+.appbar-right {
+  display: flex;
+  align-items: stretch;
+  margin-left: auto;
+  flex: 0 0 auto;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+  padding: 0 var(--sp-3);
+  border-left: var(--bd) solid var(--line);
+  min-width: 0;
+}
+.stat-k {
+  font-family: var(--font-core);
+  font-size: var(--fs-9);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-4);
+  line-height: 1;
+}
+.stat-v {
+  font-family: var(--font-mono);
+  font-size: var(--fs-11);
+  font-variant-numeric: tabular-nums slashed-zero;
+  color: var(--fg-1);
+  line-height: 1;
+  white-space: nowrap;
+}
+.stat-v--live { color: var(--green); }
+.stat-v--warn { color: var(--orange); }
+
+/* --- status bar -------------------------------------------------------- */
+.statusbar {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 80;
+  display: flex;
+  align-items: stretch;
+  height: var(--bar-h-3);
+  background: var(--s-0);
+  border-top: var(--bd) solid var(--line-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-9);
+  color: var(--fg-3);
+  letter-spacing: 0.02em;
+}
+.statusbar > * {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 0 var(--sp-3);
+  border-right: var(--bd) solid var(--line);
+  white-space: nowrap;
+}
+.statusbar .u-spacer { border-right: 0; }
+.statusbar .sb-hint kbd { margin-right: 2px; }
+
+/* --- context bar ------------------------------------------------------- */
+.ctxbar {
+  position: sticky;
+  top: var(--bar-h);
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  height: var(--bar-h-2);
+  padding: 0 var(--sp-3);
+  background: var(--s-0);
+  border-bottom: var(--bd) solid var(--line);
+}
+
+.crumbs {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-9);
+  color: var(--fg-3);
+  letter-spacing: 0.02em;
+}
+.crumbs b { color: var(--fg-1); font-weight: 400; }
+.crumbs i { color: var(--fg-4); font-style: normal; }
+
+/* --- palette trigger --------------------------------------------------- */
+.stat--btn {
+  cursor: pointer;
+  transition: background var(--dur-1) var(--ease-out);
+}
+.stat--btn:hover { background: var(--s-2); }
+.stat--btn .stat-v { display: flex; align-items: center; gap: 2px; }
+.stat--btn .kbd {
+  min-width: 12px;
+  height: 12px;
+  border-color: var(--line-2);
+  background: transparent;
+  color: var(--fg-3);
+  font-size: var(--fs-9);
+}
+
+.stat-v small {
+  font-size: var(--fs-9);
+  margin-left: 1px;
+}
+
+/* --- context bar density ------------------------------------------------
+   The bar is 24px and it now carries four control groups. Scale is the one
+   an operator sets once and forgets, so it is the one that yields when the
+   window gets narrow. Density, gap and skin never yield: those are the
+   three things you actually compare while working.
+   ------------------------------------------------------------------------ */
+.ctxbar { overflow: hidden; }
+
+@media (max-width: 1620px) {
+  .ctxbar .ctx-opt { display: none; }
+}
+@media (max-width: 1400px) {
+  .ctxbar .lbl { display: none; }
+}
+/* --- badge.css --- */
+/* ==========================================================================
+   AEON COMPONENT UI KIT / components / badge + tag + status
+   ========================================================================== */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 14px;
+  padding: 0 4px;
+  border: var(--bd) solid var(--line-2);
+  background: transparent;
+  font-family: var(--font-core);
+  font-size: var(--fs-9);
+  font-weight: 600;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  line-height: 1;
+  color: var(--fg-2);
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+.badge .dot { width: 4px; height: 4px; }
+
+.badge--up    { color: var(--green);  border-color: rgba(184, 255, 61, 0.40);  background: var(--green-dim); }
+.badge--down  { color: var(--red);    border-color: rgba(255, 59, 78, 0.40);   background: var(--red-dim); }
+.badge--warn  { color: var(--orange); border-color: rgba(255, 138, 31, 0.40);  background: var(--orange-dim); }
+.badge--info  { color: var(--blue);   border-color: rgba(46, 123, 255, 0.40);  background: var(--blue-dim); }
+.badge--priv  { color: var(--gold);   border-color: rgba(255, 197, 61, 0.40);  background: var(--gold-dim); }
+.badge--mute  { color: var(--fg-3);   border-color: var(--line); }
+.badge--solid { color: var(--fg-inv); background: var(--fg-1); border-color: var(--fg-1); }
+
+/* square swatch used for severity, no text */
+.sev {
+  width: 3px;
+  align-self: stretch;
+  flex: 0 0 auto;
+  background: var(--fg-4);
+}
+.sev--up   { background: var(--green); }
+.sev--down { background: var(--red); }
+.sev--warn { background: var(--orange); }
+.sev--info { background: var(--blue); }
+
+/* --- inline status pill ------------------------------------------------ */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-9);
+  letter-spacing: 0.04em;
+  color: var(--fg-2);
+  white-space: nowrap;
+}
+.status .dot { width: 5px; height: 5px; }
+.status--live  { color: var(--green); }
+.status--warn  { color: var(--orange); }
+.status--dead  { color: var(--red); }
+
+/* --- counter / kpi chip ------------------------------------------------ */
+.chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--sp-1);
+  height: 16px;
+  padding: 0 var(--sp-2);
+  border: var(--bd) solid var(--line);
+  font-family: var(--font-mono);
+  font-size: var(--fs-9);
+  color: var(--fg-3);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.chip b { color: var(--fg-1); font-weight: 500; }
+/* --- button.css --- */
+/* ==========================================================================
+   AEON COMPONENT UI KIT / components / button
+   No candy fills. A primary button is a blue outline, not a blue slab.
+   The single commit action is gold, and gold is never used twice.
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  height: var(--ctl-h);
+  padding: 0 var(--sp-3);
+  flex: 0 0 auto;
+  background: var(--s-1);
+  border: var(--bd) solid var(--line-2);
+  color: var(--fg-1);
+  font-family: var(--font-core);
+  font-size: var(--fs-10);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
+  user-select: none;
+  transition:
+    background var(--dur-1) var(--ease-out),
+    border-color var(--dur-1) var(--ease-out),
+    color var(--dur-1) var(--ease-out),
+    box-shadow var(--dur-1) var(--ease-out);
+}
+
+.btn:hover {
+  background: var(--s-2);
+  border-color: var(--line-3);
+}
+.btn:active {
+  background: var(--s-3);
+}
+
+/* --- variants ---------------------------------------------------------- */
+.btn--primary {
+  background: transparent;
+  border-color: var(--blue);
+  color: var(--blue);
+}
+.btn--primary:hover {
+  background: var(--blue-dim);
+  border-color: var(--blue-hi);
+  color: var(--blue-hi);
+}
+.btn--primary:active { background: rgba(46, 123, 255, 0.22); }
+
+.btn--ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--fg-2);
+}
+.btn--ghost:hover {
+  background: var(--s-2);
+  border-color: transparent;
+  color: var(--fg-1);
+}
+
+.btn--quiet {
+  background: transparent;
+  border-color: transparent;
+  color: var(--fg-3);
+  letter-spacing: 0.06em;
+}
+.btn--quiet:hover {
+  background: var(--s-1);
+  color: var(--fg-1);
+}
+
+.btn--danger {
+  background: transparent;
+  border-color: var(--red);
+  color: var(--red);
+}
+.btn--danger:hover {
+  background: var(--red-dim);
+  border-color: var(--red-hi);
+  color: var(--red-hi);
+}
+
+/* the commit action: one per screen, gold, and it glows when armed */
+.btn--exec {
+  background: transparent;
+  border-color: var(--gold);
+  color: var(--gold);
+  letter-spacing: 0.12em;
+}
+.btn--exec:hover {
+  background: var(--gold-dim);
+  border-color: var(--gold-hi);
+  color: var(--gold-hi);
+  box-shadow: var(--glow-armed);
+}
+.btn--exec[data-armed="true"] {
+  background: var(--gold-dim);
+  box-shadow: var(--glow-armed);
+}
+
+/* solid: reserved for destructive confirmation only */
+.btn--solid-danger {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--fg-inv);
+}
+.btn--solid-danger:hover {
+  background: var(--red-hi);
+  border-color: var(--red-hi);
+  color: var(--fg-inv);
+}
+
+/* --- sizes ------------------------------------------------------------- */
+.btn--sm {
+  height: var(--ctl-h-sm);
+  padding: 0 var(--sp-2);
+  font-size: var(--fs-9);
+  letter-spacing: 0.08em;
+}
+.btn--lg {
+  height: var(--ctl-h-lg);
+  padding: 0 var(--sp-4);
+  font-size: var(--fs-11);
+}
+.btn--block { width: 100%; }
+
+.btn--icon {
+  width: var(--ctl-h);
+  padding: 0;
+}
+.btn--icon.btn--sm { width: var(--ctl-h-sm); }
+.btn--icon.btn--lg { width: var(--ctl-h-lg); }
+
+/* --- states ------------------------------------------------------------ */
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.34;
+  pointer-events: none;
+}
+
+.btn[aria-busy="true"] { pointer-events: none; }
+
+/* --- spinner ----------------------------------------------------------- */
+.spin {
+  width: 9px; height: 9px;
+  border: 1.5px solid currentColor;
+  border-top-color: transparent;
+  animation: aeon-spin 0.65s linear infinite;
+  flex: 0 0 auto;
+}
+@keyframes aeon-spin { to { transform: rotate(360deg); } }
+
+/* --- keyboard hint ----------------------------------------------------- */
+.kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 13px;
+  height: 13px;
+  padding: 0 3px;
+  border: var(--bd) solid var(--line-3);
+  background: var(--s-2);
+  color: var(--fg-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-9);
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1;
+}
+.btn .kbd {
+  border-color: currentColor;
+  background: transparent;
+  opacity: 0.5;
+  height: 12px;
+  min-width: 12px;
+}
+
+/* --- button group ------------------------------------------------------ */
+.btn-group {
+  display: inline-flex;
+}
+.btn-group > .btn {
+  border-right-width: 0;
+}
+.btn-group > .btn:last-child { border-right-width: var(--bd); }
+.btn-group > .btn:hover { position: relative; z-index: 1; }
+/* --- cred.css --- */
+/* ==========================================================================
+   AEON COMPONENT UI KIT / components / cred
+   Credential and configuration rows. Secrets are masked by default, revealed
+   on intent, and wiped only through an armed action. A trading terminal that
+   prints an API key in a text input is a terminal that leaks one.
+   ========================================================================== */
+
+.cred {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--sp-2);
+  height: 26px;
+  padding: 0 var(--sp-3);
+  border-bottom: var(--bd) solid var(--line);
+}
+.cred:last-child { border-bottom: 0; }
+
+.cred-k {
+  font-family: var(--font-mono);
+  font-size: var(--fs-9);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--fg-4);
+  white-space: nowrap;
+}
+.cred-v {
+  font-family: var(--font-mono);
+  font-size: var(--fs-10);
+  color: var(--fg-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cred-v--masked { color: var(--fg-4); letter-spacing: 0.12em; }
+.cred-v--key    { color: var(--fg-3); letter-spacing: 0.06em; }
+
+/* two credential columns: uses the width of a wide panel without stretching
+   a single value across 900px of nothing */
+.cred2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.cred2 .cred { grid-template-columns: 92px minmax(0, 1fr) auto; padding-right: var(--sp-3); }
+.cred2 .cred:nth-child(odd) { border-right: var(--bd) solid var(--line); }
+.cred2 .cred:nth-last-child(-n + 2) { border-bottom: 0; }
+
+/* ==========================================================================
+   SPLIT BAR
+   4px. Two segments, no label inside, no legend — the numbers above it
+   already say what it is. Any thicker and it becomes a chart, which it is not.
+   ========================================================================== */
+
+.splitbar {
+  display: flex;
+  height: 4px;
+  background: var(--s-sunken);
+  border: var(--bd) solid var(--line);
+}
+.splitbar i { display: block; height: 100%; }
+.splitbar i.a { background: var(--fg-3); }
+.splitbar i.b { background: var(--line-3); }
+
+/* long prose values: let the row grow instead of ellipsing the meaning away */
+.cred--wrap {
+  height: auto;
+  min-height: 26px;
+  padding-top: var(--sp-2);
+  padding-bottom: var(--sp-2);
+}
+.cred--wrap .cred-v { white-space: normal; overflow: visible; line-height: 1.5; }
+/* --- form.css --- */
+/* ==========================================================================
+   AEON COMPONENT UI KIT / components / form
+   ========================================================================== */
+
+/* --- field shell ------------------------------------------------------- */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  min-width: 0;
+}
+
+.field-lbl {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-family: var(--font-core);
+  font-size: var(--fs-9);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-3);
+  line-height: 1;
+}
+.field-lbl .req { color: var(--red); }
+.field-lbl .opt {
+  margin-left: auto;
+  color: var(--fg-4);
+  letter-spacing: 0.04em;
+  text-transform: none;
+  font-family: var(--font-mono);
+}
+
+.field-hint {
+  font-family: var(--font-mono);
+  font-size: var(--fs-9);
+  color: var(--fg-4);
+  line-height: 1.4;
+}
+.field-err {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-9);
+  color: var(--red);
+  line-height: 1.4;
+}
+
+/* --- text inputs ------------------------------------------------------- */
+.input,
+.select,
+.textarea {
+  width: 100%;
+  height: var(--ctl-h);
+  padding: 0 var(--sp-2);
+  background: var(--s-sunken);
+  border: var(--bd) solid var(--line-2);
+  color: var(--fg-1);
+  font-family: var(--font-mono);
+  font-size: var(--fs-11);
+  font-variant-numeric: tabular-nums slashed-zero;
+  line-height: 1;
+  transition:
+    border-color var(--dur-1) var(--ease-out),
+    background var(--dur-1) var(--ease-out),
+    box-shadow var(--dur-1) var(--ease-out);
+}
+
+.input::placeholder,
+.textarea::placeholder { color: var(--fg-4); }
+
+.input:hover,
+.select:hover,
+.textarea:hover { border-color: var(--line-3); }
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+  border-color: var(--gold);
+  background: var(--s-0);
+  box-shadow: var(--glow-focus);
+}
+
+.input[aria-invalid="true"],
+.textarea[aria-invalid="true"] {
+  border-color: var(--red);
+  box-shadow: var(--glow-crit);
+}
+
+.input:disabled,
+.select:disabled,
+.textarea:disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.textarea {
+  height: auto;
+  min-height: 3.25rem;
+  padding: var(--sp-2);
+  font-family: var(--font-ui);
+  font-size: var(--fs-12);
+  line-height: 1.5;
+  resize: vertical;
+}
+
+/* --- select ------------------------------------------------------------ */
+.select {
+  appearance: none;
+  padding-right: var(--sp-8);
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M0 0h8L4 5z' fill='%237A81A6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--sp-3) center;
+}
+[data-skin="redshift"] .select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M0 0h8L4 5z' fill='%2395736A'/%3E%3C/svg%3E");
+}
+.select option {
+  background: var(--s-1);
+  color: var(--fg-1);
+}
+
+/* --- input with leading icon / trailing unit --------------------------- */
+.input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.input-wrap .ic {
+  position: absolute;
+  left: var(--sp-2);
+  color: var(--fg-4);
+  pointer-events: none;
+  display: flex;
+}
+.input-wrap .ic + .input { padding-left: var(--sp-8); }
+
+.input-wrap .unit {
+  position: absolute;
+  right: var(--sp-2);
+  font-family: var(--font-core);
+  font-size: var(--fs-9);
+  letter-spacing: 0.1em;
+  color: var(--fg-4);
+  pointer-events: none;
+}
+.input-wrap .input--unit { padding-right: 2rem; text-align: right; }
+
+/* numeric stepper */
+.stepper {
+  display: flex;
+  height: var(--ctl-h);
+}
+.stepper .input {
+  text-align: right;
+  border-left: 0;
+  border-right: 0;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.stepper .step {
+  width: var(--ctl-h);
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--s-1);
+  border: var(--bd) solid var(--line-2);
+  color: var(--fg-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-12);
+  line-height: 1;
+  transition: background var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out);
+}
+.stepper .step:hover { background: var(--s-3); color: var(--fg-1); }
+.stepper .step:active { background: var(--blue-dim); color: var(--blue-hi); }
+
+/* --- checkbox / radio -------------------------------------------------- */
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-2);
+  cursor: pointer;
+  font-size: var(--fs-12);
+  line-height: 1.35;
+  color: var(--fg-2);
+  user-select: none;
+}
+.check:hover { color: var(--fg-1); }
+
+.check input {
+  appearance: none;
+  flex: 0 0 auto;
+  width: 12px; height: 12px;
+  margin: 2px 0 0;
+  background: var(--s-sunken);
+  border: var(--bd) solid var(--line-3);
+  position: relative;
+  cursor: pointer;
+  transition: background var(--dur-1) var(--ease-out), border-color var(--dur-1) var(--ease-out);
+}
+.check input:hover { border-color: var(--fg-3); }
+
+.check input:checked {
+  background: var(--blue);
+  border-color: var(--blue);
+}
+.check input[type="checkbox"]:checked::after {
+  content: "";
+  position: absolute;
+  left: 3px; top: 0px;
+  width: 3px; height: 7px;
+  border: solid var(--fg-inv);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(42deg);
+}
+
+.check input[type="radio"] { border-radius: 0; }
+.check input[type="radio"]:checked::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  background: var(--fg-inv);
+}
+
+.check input:disabled { opacity: 0.35; pointer-events: none; }
+
+.check .txt { display: flex; flex-direction: column; gap: 1px; }
+.check .txt small {
+  font-family: var(--font-mono);
+  font-size: var(--fs-9);
+  color: var(--fg-4);
+  line-height: 1.4;
+}
+
+/* --- switch ------------------------------------------------------------ */
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  cursor: pointer;
+  font-size: var(--fs-11);
+  color: var(--fg-2);
+  user-select: none;
+}
+.switch input {
+  appearance: none;
+  width: 24px; height: 12px;
+  margin: 0;
+  background: var(--s-3);
+  border: var(--bd) solid var(--line-2);
+  position: relative;
+  cursor: pointer;
+  flex: 0 0 auto;
+  transition: background var(--dur-2) var(--ease-out), border-color var(--dur-2) var(--ease-out);
+}
+.switch input::after {
+  content: "";
+  position: absolute;
+  top: 1px; left: 1px;
+  width: 8px; height: 8px;
+  background: var(--fg-3);
+  transition: transform var(--dur-2) var(--ease-out), background var(--dur-2) var(--ease-out);
+}
+.switch input:checked {
+  background: var(--blue-dim);
+  border-color: rgba(46, 123, 255, 0.55);
+}
+.switch input:checked::after {
+  transform: translateX(12px);
+  background: var(--blue);
+}
+
+/* --- range ------------------------------------------------------------- */
+.range {
+  appearance: none;
+  width: 100%;
+  height: 14px;
+  background: transparent;
+  cursor: pointer;
+}
+.range::-webkit-slider-runnable-track {
+  height: 2px;
+  background: var(--line-2);
+}
+.range::-webkit-slider-thumb {
+  appearance: none;
+  width: 8px; height: 12px;
+  margin-top: -5px;
+  background: var(--blue);
+  border: 0;
+}
+.range::-moz-range-track { height: 2px; background: var(--line-2); }
+.range::-moz-range-thumb {
+  width: 8px; height: 12px;
+  background: var(--blue);
+  border: 0;
+}
+
+/* --- form row helpers -------------------------------------------------- */
+.form-grid {
+  display: grid;
+  gap: var(--sp-3);
+}
+.form-grid--2 { grid-template-columns: 1fr 1fr; }
+.form-grid--3 { grid-template-columns: 1fr 1fr 1fr; }
+/* --- meter.css --- */
+/* ==========================================================================
+   AEON COMPONENT UI KIT / components / meter + gauge + sparkline + kpi
+   ========================================================================== */
+
+/* --- flat meter -------------------------------------------------------- */
+.meter {
+  position: relative;
+  height: 3px;
+  background: var(--line);
+  overflow: hidden;
+  flex: 1 1 auto;
+}
+.meter > i {
+  display: block;
+  height: 100%;
+  width: var(--v, 0%);
+  background: var(--blue);
+  transition: width var(--dur-3) var(--ease-out);
+}
+.meter--up   > i { background: var(--green); }
+.meter--warn > i { background: var(--orange); }
+.meter--down > i { background: var(--red); }
+.meter--gold > i { background: var(--gold); }
+
+/* --- segmented gauge: 20 hard blocks, instrument style ----------------- */
+.seg-meter {
+  position: relative;
+  height: 7px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--line) 0 3px,
+    transparent 3px 5px
+  );
+  flex: 1 1 auto;
+}
+.seg-meter > i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--v, 0%);
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--c, var(--green)) 0 3px,
+    transparent 3px 5px
+  );
+  transition: width var(--dur-3) var(--ease-out);
+}
+
+/* --- meter row --------------------------------------------------------- */
+.meter-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-3);
+}
+.meter-row .lbl { grid-column: 1; }
+.meter-row .val {
+  grid-column: 2;
+  font-family: var(--font-mono);
+  font-size: var(--fs-10);
+  font-variant-numeric: tabular-nums;
+  color: var(--fg-1);
+  text-align: right;
+}
+.meter-row .seg-meter,
+.meter-row .meter { grid-column: 1 / -1; }
+
+/* --- sparkline --------------------------------------------------------- */
+.spark {
+  width: 100%;
+  height: 34px;
+  display: block;
+  overflow: visible;
+}
+.spark polyline {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 1.25;
+  vector-effect: non-scaling-stroke;
+}
+.spark .area { stroke: none; fill: var(--blue-dim); }
+.spark--up polyline { stroke: var(--green); }
+.spark--up .area { fill: var(--green-dim); }
+.spark--down polyline { stroke: var(--red); }
+.spark--down .area { fill: var(--red-dim); }
+.spark .base { stroke: var(--line); stroke-width: 1; }
+
+/* --- kpi block --------------------------------------------------------- */
+.kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--sp-2) var(--sp-3);
+  border-left: var(--bd) solid var(--line);
+  min-width: 0;
+}
+.kpi:first-child { border-left: 0; }
+.kpi-k {
+  font-family: var(--font-core);
+  font-size: var(--fs-9);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-4);
+  line-height: 1;
+  white-space: nowrap;
+}
+.kpi-v {
+  font-family: var(--font-mono);
+  font-size: var(--fs-18);
+  font-variant-numeric: tabular-nums slashed-zero;
+  line-height: 1.1;
+  color: var(--fg-1);
+  white-space: nowrap;
+}
+.kpi-v .u {
+  font-size: var(--fs-10);
+  color: var(--fg-3);
+  margin-left: 2px;
+}
+.kpi-d {
+  font-family: var(--font-mono);
+  font-size: var(--fs-9);
+  color: var(--fg-3);
+  white-space: nowrap;
+}
+.kpi-d--up   { color: var(--green); }
+.kpi-d--down { color: var(--red); }
+
+/* --- heat cell --------------------------------------------------------- */
+.heat {
+  display: block;
+  height: 100%;
+  min-height: 8px;
+  background: var(--navy);
+  opacity: var(--o, 0.2);
+}
+/* --- overlay.css --- */
+/* ==========================================================================
+   AEON COMPONENT UI KIT / components / overlay
+   Flat ink veil, no blur. A modal is a contract, not a decoration.
+   ========================================================================== */
+
+/* --- veil -------------------------------------------------------------- */
+.veil {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sp-8) var(--sp-4);
+  background: rgba(1, 1, 8, 0.74);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-3) var(--ease-out);
+}
+.veil.open { opacity: 1; pointer-events: auto; }
+
+/* palette anchors near the top, dialogs sit centred */
+.veil--top { align-items: flex-start; padding-top: 12vh; }
+
+/* --- modal ------------------------------------------------------------- */
+.modal {
+  width: 100%;
+  max-width: 460px;
+  background: var(--s-1);
+  border: var(--bd) solid var(--line-3);
+  display: flex;
+  flex-direction: column;
+  max-height: 76vh;
+  transform: translateY(4px);
+  transition: transform var(--dur-3) var(--ease-out), box-shadow var(--dur-3) var(--ease-out);
+}
+.veil.open .modal { transform: none; }
+
+.modal--armed {
+  border-color: var(--gold);
+  box-shadow: var(--glow-armed);
+}
+
+.modal-hd {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  height: var(--panel-hd);
+  padding: 0 var(--sp-3);
+  background: var(--s-2);
+  border-bottom: var(--bd) solid var(--line-2);
+  flex: 0 0 auto;
+}
+.modal-hd .panel-title { color: var(--fg-1); font-size: var(--fs-11); letter-spacing: 0.12em; }
+.modal-hd .x {
+  margin-left: auto;
+  color: var(--fg-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-11);
+  line-height: 1;
+}
+.modal-hd .x:hover { color: var(--fg-1); }
+
+.modal-bd {
+  padding: var(--sp-4);
+  font-size: var(--fs-12);
+  line-height: 1.55;
+  color: var(--fg-2);
+  overflow: auto;
+}
+.modal-bd b { color: var(--fg-1); font-weight: 600; }
+.modal-bd .num { color: var(--fg-1); }
+
+.modal-ft {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+  border-top: var(--bd) solid var(--line);
+  background: var(--s-0);
+  flex: 0 0 auto;
+}
+.modal-ft .u-spacer { flex: 1; }
+
+/* --- command palette --------------------------------------------------- */
+.palette {
+  width: 100%;
+  max-width: 560px;
+  background: var(--s-1);
+  border: var(--bd) solid var(--line-3);
+  display: flex;
+  flex-direction: column;
+  max-height: 60vh;
+  transform: translateY(-4px);
+  transition: transform var(--dur-3) var(--ease-out);
+}
+.veil.open .palette { transform: none; }
+
+.palette-input {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  height: 34px;
+  padding: 0 var(--sp-3);
+  border-bottom: var(--bd) solid var(--line-2);
+}
+.palette-input input {
+  flex: 1;
+  background: none;
+  border: 0;
+  color: var(--fg-1);
+  font-family: var(--font-mono);
+  font-size: var(--fs-12);
+  height: 100%;
+}
+.palette-input input::placeholder { color: var(--fg-4); }
+.palette-input .ic { color: var(--blue); display: flex; }
+
+.palette-list {
+  overflow: auto;
+  padding: var(--sp-1) 0;
+  flex: 1;
+}
+.palette-group {
+  padding: var(--sp-2) var(--sp-3) var(--sp-1);
+  font-family: var(--font-core);
+  font-size: var(--fs-9);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-4);
+}
+.palette-item {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  height: 26px;
+  padding: 0 var(--sp-3);
+  font-size: var(--fs-11);
+  color: var(--fg-2);
+  cursor: pointer;
+}
+.palette-item .ic { color: var(--fg-4); display: flex; width: 12px; }
+.palette-item .k {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: var(--fs-9);
+  color: var(--fg-4);
+}
+.palette-item[aria-selected="true"] {
+  background: var(--blue-dim);
+  color: var(--fg-1);
+  box-shadow: inset 2px 0 0 var(--blue);
+}
+.palette-item[aria-selected="true"] .ic { color: var(--blue); }
+
+.palette-ft {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  height: 20px;
+  padding: 0 var(--sp-3);
+  border-top: var(--bd) solid var(--line);
+  font-family: var(--font-mono);
+  font-size: var(--fs-9);
+  color: var(--fg-4);
+}
+
+/* --- dropdown menu ----------------------------------------------------- */
+.menu {
+  position: absolute;
+  top: calc(100% + 2px);
+  left: 0;
+  min-width: 168px;
+  z-index: 120;
+  background: var(--s-2);
+  border: var(--bd) solid var(--line-3);
+  padding: 2px;
+  animation: aeon-menu-in var(--dur-2) var(--ease-out);
+}
+@keyframes aeon-menu-in {
+  from { opacity: 0; transform: translateY(-3px); }
+  to   { opacity: 1; transform: none; }
+}
+.menu > button {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  width: 100%;
+  height: 22px;
+  padding: 0 var(--sp-2);
+  font-size: var(--fs-11);
+  color: var(--fg-2);
+  transition: background var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out);
+}
+.menu > button:hover { background: var(--s-3); color: var(--fg-1); }
+.menu > button .k {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: var(--fs-9);
+  color: var(--fg-4);
+}
+.menu > hr { margin: 2px 0; border-top-color: var(--line-2); }
+.menu .danger { color: var(--red); }
+.menu .danger:hover { background: var(--red-dim); color: var(--red-hi); }
+
+/* --- tooltip ----------------------------------------------------------- */
+[data-tip] { position: relative; }
+
+[data-tip]::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 5px);
+  left: 50%;
+  transform: translateX(-50%) translateY(2px);
+  z-index: 140;
+  padding: 2px 5px;
+  background: var(--s-4);
+  border: var(--bd) solid var(--line-3);
+  color: var(--fg-1);
+  font-family: var(--font-mono);
+  font-size: var(--fs-9);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-1) var(--ease-out), transform var(--dur-1) var(--ease-out);
+}
+[data-tip]:hover::after,
+[data-tip]:focus-visible::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+[data-tip-pos="bottom"]::after {
+  bottom: auto;
+  top: calc(100% + 5px);
+}
+/* --- panel.css --- */
+/* ==========================================================================
+   AEON COMPONENT UI KIT / components / panel
+   The frame. Ticks at top-left and bottom-right; gold ring on focus-within
+   because an active panel is under your control.
+   ========================================================================== */
+
+/* opt out of the scroll-container squeeze: the panel contributes its full
+   content height to the grid row instead of clipping and scrolling */
+.panel.panel--fit { min-height: min-content; }
+.panel.panel--fit > .panel-bd { overflow: visible; min-height: min-content; }
+
+.panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--s-0);
+  transition: box-shadow var(--dur-2) var(--ease-out);
+}
+
+/* corner ticks */
+.panel::before,
+.panel::after {
+  content: "";
+  position: absolute;
+  width: 7px; height: 7px;
+  border: 0 solid var(--fg-4);
+  opacity: 0.85;
+  pointer-events: none;
+  z-index: 3;
+  transition: border-color var(--dur-2) var(--ease-out), opacity var(--dur-2) var(--ease-out);
+}
+.panel::before { top: 0; left: 0; border-top-width: 1px; border-left-width: 1px; }
+.panel::after  { bottom: 0; right: 0; border-bottom-width: 1px; border-right-width: 1px; }
+
+/* the panel you are interacting with is marked gold */
+.panel:focus-within {
+  box-shadow: inset 0 0 0 1px var(--gold);
+  z-index: 4;
+}
+.panel:focus-within::before,
+.panel:focus-within::after {
+  border-color: var(--gold);
+  opacity: 1;
+}
+
+/* --- header ------------------------------------------------------------ */
+.panel-hd {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  height: var(--panel-hd);
+  flex: 0 0 auto;
+  padding: 0 var(--sp-3);
+  background: var(--s-1);
+  border-bottom: var(--bd) solid var(--line);
+  /* gradient #1 of 4: a 2% sheen, just enough to separate from the body */
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.022), transparent);
+}
+
+.panel-title {
+  font-family: var(--font-core);
+  font-size: var(--fs-9);
+  font-weight: 600;
+  letter-spacing: var(--tr-caps);
+  text-transform: uppercase;
+  color: var(--fg-2);
+  white-space: nowrap;
+}
+
+.panel-meta {
+  font-family: var(--font-mono);
+  font-size: var(--fs-9);
+  color: var(--fg-4);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.panel-hd .u-spacer { flex: 1; }
+
+.panel-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+  margin-right: -2px;
+}
+
+/* --- body -------------------------------------------------------------- */
+.panel-bd {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  position: relative;
+}
+
+/* a padded body that holds a spec block is a flex column, so the spec's
+   caption can sit on the floor of the panel instead of floating mid-air */
+.panel-bd--pad { padding: var(--sp-3); display: flex; flex-direction: column; }
+.panel-bd--pad > .spec { flex: 1 1 auto; min-height: 0; }
+.panel-bd--pad-lg { padding: var(--sp-4); }
+.panel-bd--flush { padding: 0; }
+
+/* --- footer ------------------------------------------------------------ */
+.panel-ft {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  height: var(--panel-ft);
+  flex: 0 0 auto;
+  padding: 0 var(--sp-3);
+  background: var(--s-1);
+  border-top: var(--bd) solid var(--line);
+  font-family: var(--font-mono);
+  font-size: var(--fs-9);
+  color: var(--fg-3);
+}
+
+/* --- states ------------------------------------------------------------ */
+.panel--armed {
+  box-shadow: inset 0 0 0 1px var(--gold), var(--glow-armed);
+}
+.panel--armed::before,
+.panel--armed::after { border-color: var(--gold); opacity: 1; }
+
+.panel--crit { box-shadow: inset 0 0 0 1px var(--red), var(--glow-crit); }
+.panel--crit::before,
+.panel--crit::after { border-color: var(--red); opacity: 1; }
+
+.panel--live .panel-hd { border-bottom-color: var(--green-dim); }
+
+/* header accent rail, used on the cockpit's primary panel */
+.panel--key .panel-hd {
+  box-shadow: inset 2px 0 0 var(--blue);
+}
+/* --- rail.css --- */
+/* ==========================================================================
+   AEON COMPONENT UI KIT / components / rail
+   The command rail: the three things an operator does before anything else
+   happens — close, harvest, execute. Plus the armed affordance that keeps
+   "close all" from being one careless click.
+   ========================================================================== */
+
+/* --- action grid ---------------------------------------------------------
+   A 2x2 matrix of destructive actions. One danger per row, maximum.
+   The seam between cells is the only line; the buttons carry no borders.
+   -------------------------------------------------------------------------- */
+
+.closegrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--line);
+}
+.closegrid .btn {
+  height: 28px;
+  justify-content: center;
+  font-size: var(--fs-10);
+  letter-spacing: 0.06em;
+}
+.closegrid .btn:not(.btn--solid-danger) {
+  background: var(--s-1);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+}
+.closegrid .btn:not(.btn--solid-danger):hover {
+  background: var(--s-2);
+  box-shadow: inset 0 0 0 1px var(--line-3);
+}
+
+/* --- numeric group -------------------------------------------------------
+   Four controls across. Never two across in a 360px panel — the stepper
+   stretches to 180px and the number floats away from its own buttons.
+   -------------------------------------------------------------------------- */
+
+.grid4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--sp-2);
+}
+.grid2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--sp-2);
+}
+
+/* --- armed ---------------------------------------------------------------
+   Two-step confirm for high-frequency danger. A modal is too slow for an
+   action you take ten times a session; an instant button is too fast to be
+   safe. 2.5s hold is the middle: long enough to notice, short enough to use.
+   -------------------------------------------------------------------------- */
+
+.btn.is-armed {
+  color: var(--gold);
+  box-shadow: inset 0 0 0 1px var(--gold), var(--glow-armed);
+  animation: armed-pulse 900ms steps(2) infinite;
+}
+@keyframes armed-pulse { 50% { opacity: 0.55; } }
+
+[data-skin="grayscale"] .btn.is-armed {
+  color: #000000;
+  background: #FFFFFF;
+  box-shadow: inset 0 0 0 2px #000000;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn.is-armed { animation: none; }
+}
+/* --- stat-row.css --- */
+/* ==========================================================================
+   AEON COMPONENT UI KIT / components / stat-row
+   Key/value rows for a numeric column: account, agent, any inspector.
+   24px per row, tabular numerals, hairline between. No zebra, no card,
+   no icon — the number is the interface.
+   ========================================================================== */
+
+.statrow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  height: 24px;
+  padding: 0 var(--sp-3);
+  border-bottom: var(--bd) solid var(--line);
+}
+.statrow:last-child { border-bottom: 0; }
+
+.statrow-k {
+  font-family: var(--font-mono);
+  font-size: var(--fs-9);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--fg-4);
+  white-space: nowrap;
+}
+.statrow-v {
+  font-family: var(--font-mono);
+  font-size: var(--fs-11);
+  font-variant-numeric: tabular-nums slashed-zero;
+  color: var(--fg-1);
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* flush variant for rows that sit inside an already-padded body */
+.statrow--flush { padding-left: 0; padding-right: 0; }
+/* --- strip.css --- */
+/* ==========================================================================
+   AEON COMPONENT UI KIT / components / strip
+   A single 30px row that carries the state you need before you act:
+   instrument, timeframe, session, confidence, feed. Not a panel — panels
+   are for things you look at, a strip is for things you glance at.
+   ========================================================================== */
+
+.strip {
+  display: flex;
+  align-items: stretch;
+  min-height: 30px;
+  background: var(--s-0);
+  overflow: hidden;
+}
+
+.strip-c {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 0 var(--sp-3);
+  border-right: var(--bd) solid var(--line);
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+.strip-c:last-child { border-right: 0; }
+.strip-c--end { margin-left: auto; border-left: var(--bd) solid var(--line); }
+
+.strip-k {
+  font-family: var(--font-mono);
+  font-size: var(--fs-9);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-4);
+}
+.strip-v {
+  font-family: var(--font-mono);
+  font-size: var(--fs-11);
+  color: var(--fg-1);
+  font-variant-numeric: tabular-nums;
+}
+.strip-v--sym {
+  font-family: var(--font-core);
+  font-weight: 600;
+  font-size: var(--fs-12);
+  letter-spacing: 0.04em;
+}
+
+.strip .badge {
+  height: 15px;
+  padding: 0 4px;
+  font-size: var(--fs-8);
+  line-height: 13px;
+}
+
+/* ==========================================================================
+   GAUGE
+   A 0-1 readout with a threshold notch. No needle, no arc, no gradient:
+   you read the count, not the angle. The notch is the only thing that
+   can be gold, because it is the only part that means "decision boundary".
+   ========================================================================== */
+
+.gauge { display: flex; gap: 2px; align-items: center; flex: 0 0 auto; }
+.gauge i {
+  display: block;
+  width: 4px;
+  height: 9px;
+  background: var(--s-3);
+}
+.gauge i.on    { background: var(--fg-2); }
+.gauge i.on--hi { background: var(--fg-1); }
+.gauge i.thr   { outline: var(--bd) solid var(--gold); outline-offset: 0; }
+
+.gauge--tall i { height: 14px; width: 6px; }
+/* --- table.css --- */
+/* ==========================================================================
+   AEON COMPONENT UI KIT / components / table
+   Right-aligned tabular figures, hairline rows, sticky head.
+   ========================================================================== */
+
+.tbl {
+  width: 100%;
+  font-size: var(--fs-11);
+  table-layout: fixed;
+}
+
+.tbl th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  height: var(--row-h);
+  padding: 0 var(--sp-3);
+  background: var(--s-0);
+  border-bottom: var(--bd) solid var(--line-2);
+  font-family: var(--font-core);
+  font-size: var(--fs-9);
+  font-weight: 500;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color: var(--fg-3);
+  text-align: left;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.tbl td {
+  height: var(--row-h);
+  padding: 0 var(--sp-3);
+  border-bottom: var(--bd) solid var(--line);
+  color: var(--fg-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tbl tbody tr {
+  transition: background var(--dur-1) var(--ease-out);
+}
+.tbl tbody tr:hover { background: var(--s-1); }
+.tbl tbody tr:hover td { color: var(--fg-1); }
+
+.tbl tbody tr[aria-selected="true"] {
+  background: var(--s-2);
+  box-shadow: inset 2px 0 0 var(--blue);
+}
+.tbl tbody tr[aria-selected="true"] td { color: var(--fg-1); }
+
+.tbl tbody tr:last-child td { border-bottom: 0; }
+
+/* --- cell variants ----------------------------------------------------- */
+.tbl .num,
+.tbl .c-num {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums slashed-zero;
+  letter-spacing: 0;
+}
+
+.tbl .c-id {
+  font-family: var(--font-mono);
+  font-size: var(--fs-9);
+  color: var(--fg-3);
+  letter-spacing: 0.02em;
+}
+
+.tbl .c-sym {
+  font-family: var(--font-core);
+  font-weight: 600;
+  font-size: var(--fs-11);
+  letter-spacing: 0.06em;
+  color: var(--fg-1);
+}
+
+.tbl .c-strong { color: var(--fg-1); }
+
+.tbl .c-mute { color: var(--fg-4); }
+
+/* --- numeric delta ----------------------------------------------------- */
+.delta {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+.delta .arw { font-size: 7px; line-height: 1; }
+.delta--up   { color: var(--green); }
+.delta--down { color: var(--red); }
+.delta--flat { color: var(--fg-3); }
+
+/* --- tick flash: background only, no glow ------------------------------ */
+@keyframes aeon-flash-up {
+  0%   { background-color: var(--flash-up); }
+  100% { background-color: transparent; }
+}
+@keyframes aeon-flash-down {
+  0%   { background-color: var(--flash-down); }
+  100% { background-color: transparent; }
+}
+.tbl td.flash-up   { animation: aeon-flash-up var(--dur-4) var(--ease-out); }
+.tbl td.flash-down { animation: aeon-flash-down var(--dur-4) var(--ease-out); }
+
+/* --- mini bar inside a cell (volume, weight) --------------------------- */
+.cell-bar {
+  position: relative;
+  z-index: 0;
+}
+.cell-bar::before {
+  content: "";
+  position: absolute;
+  inset: 3px 0 3px auto;
+  width: var(--w, 0%);
+  background: var(--navy);
+  opacity: 0.55;
+  z-index: -1;
+}
+
+/* --- table toolbar ----------------------------------------------------- */
+.tbl-tools {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+  border-bottom: var(--bd) solid var(--line);
+  background: var(--s-0);
+}
+/* --- tabs.css --- */
+/* ==========================================================================
+   AEON COMPONENT UI KIT / components / tabs + segmented control
+   ========================================================================== */
+
+.tabs {
+  display: flex;
+  align-items: stretch;
+  height: var(--panel-hd);
+  border-bottom: var(--bd) solid var(--line-2);
+  background: var(--s-0);
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 0 var(--sp-3);
+  font-family: var(--font-core);
+  font-size: var(--fs-9);
+  font-weight: 600;
+  letter-spacing: var(--tr-caps);
+  text-transform: uppercase;
+  color: var(--fg-3);
+  border-right: var(--bd) solid var(--line);
+  transition: color var(--dur-1) var(--ease-out), background var(--dur-1) var(--ease-out);
+  white-space: nowrap;
+}
+.tab:hover { color: var(--fg-1); background: var(--s-1); }
+.tab[aria-selected="true"] {
+  color: var(--fg-1);
+  background: var(--s-1);
+  box-shadow: inset 0 -2px 0 var(--blue);
+}
+.tab .cnt {
+  font-family: var(--font-mono);
+  font-size: var(--fs-9);
+  color: var(--fg-4);
+  letter-spacing: 0;
+}
+.tab[aria-selected="true"] .cnt { color: var(--blue); }
+
+/* --- segmented --------------------------------------------------------- */
+.seg {
+  display: inline-flex;
+  height: var(--ctl-h-sm);
+  border: var(--bd) solid var(--line-2);
+  background: var(--s-sunken);
+  flex: 0 0 auto;
+}
+.seg > button {
+  display: flex;
+  align-items: center;
+  padding: 0 var(--sp-2);
+  font-family: var(--font-core);
+  font-size: var(--fs-9);
+  font-weight: 600;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color: var(--fg-3);
+  border-right: var(--bd) solid var(--line);
+  transition: color var(--dur-1) var(--ease-out), background var(--dur-1) var(--ease-out);
+  white-space: nowrap;
+}
+.seg > button:last-child { border-right: 0; }
+.seg > button:hover { color: var(--fg-1); background: var(--s-2); }
+.seg > button[aria-pressed="true"] {
+  color: var(--blue-hi);
+  background: var(--blue-dim);
+  box-shadow: inset 0 -2px 0 var(--blue);
+}
+
+/* --- tab panel --------------------------------------------------------- */
+.tabpanel { padding: var(--sp-3); }
+.tabpanel[hidden] { display: none; }
+
+/* ===== patterns =================================================== */
+/* --- blotter.css --- */
+/* ==========================================================================
+   AEON COMPONENT UI KIT / patterns / blotter
+   The position table. This is the component the whole system exists for.
+   ========================================================================== */
+
+.blotter .tbl th { background: var(--s-0); }
+
+/* column contract */
+.blotter col.c-sym   { width: 74px; }
+.blotter col.c-side  { width: 46px; }
+.blotter col.c-qty   { width: 62px; }
+.blotter col.c-px    { width: 78px; }
+.blotter col.c-pnl   { width: 86px; }
+.blotter col.c-pct   { width: 62px; }
+.blotter col.c-exp   { width: 54px; }
+
+/* side marker: a 2px rail, no pill, no colour block */
+.side-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-core);
+  font-size: var(--fs-9);
+  font-weight: 600;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+}
+.side-tag::before {
+  content: "";
+  width: 2px;
+  height: 9px;
+  background: currentColor;
+}
+.side-tag--long  { color: var(--green); }
+.side-tag--short { color: var(--red); }
+
+/* summary strip under the blotter */
+.blotter-sum {
+  display: flex;
+  align-items: stretch;
+  height: var(--panel-ft);
+  border-top: var(--bd) solid var(--line-2);
+  background: var(--s-1);
+}
+.blotter-sum > div {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 0 var(--sp-3);
+  border-right: var(--bd) solid var(--line);
+  font-family: var(--font-mono);
+  font-size: var(--fs-9);
+  color: var(--fg-3);
+  white-space: nowrap;
+}
+.blotter-sum > div b {
+  color: var(--fg-1);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.blotter-sum > div:last-child { border-right: 0; margin-left: auto; }
+
+/* exposure cell with an inline mini meter */
+.exp-cell {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  justify-content: flex-end;
+}
+.exp-cell .meter { width: 26px; flex: 0 0 auto; }
+/* --- ladder.css --- */
+/* ==========================================================================
+   AEON COMPONENT UI KIT / patterns / depth ladder
+   ========================================================================== */
+
+.ladder { display: flex; flex-direction: column; }
+
+.ladder-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 54px;
+  align-items: center;
+  height: 18px;
+  padding: 0 var(--sp-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-10);
+  font-variant-numeric: tabular-nums slashed-zero;
+  cursor: default;
+  transition: background var(--dur-1) var(--ease-out);
+}
+.ladder-row > i {
+  position: absolute;
+  top: 1px; bottom: 1px; right: 0;
+  width: var(--w, 0%);
+  z-index: 0;
+  pointer-events: none;
+  transition: width var(--dur-3) var(--ease-out);
+}
+.ladder-row > span { position: relative; z-index: 1; }
+.ladder-row .q { text-align: right; color: var(--fg-3); }
+
+.ladder-row.ask .p { color: var(--red); }
+.ladder-row.ask > i { background: var(--red-dim); }
+.ladder-row.bid .p { color: var(--green); }
+.ladder-row.bid > i { background: var(--green-dim); }
+
+.ladder-row:hover { background: var(--s-2); }
+.ladder-row:hover .q { color: var(--fg-1); }
+
+/* mid / spread divider */
+.ladder-mid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  height: 20px;
+  padding: 0 var(--sp-3);
+  margin: 2px 0;
+  border-top: var(--bd) solid var(--line-2);
+  border-bottom: var(--bd) solid var(--line-2);
+  background: var(--s-1);
+  font-family: var(--font-mono);
+  font-size: var(--fs-10);
+  color: var(--fg-1);
+}
+.ladder-mid .lbl { color: var(--fg-4); }
+
+/* --- order ticket ------------------------------------------------------ */
+.ticket { display: flex; flex-direction: column; }
+
+.ticket-side {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--line);
+  border-bottom: var(--bd) solid var(--line-2);
+}
+.ticket-side button {
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  background: var(--s-1);
+  font-family: var(--font-core);
+  font-size: var(--fs-10);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-3);
+  transition: color var(--dur-1) var(--ease-out), background var(--dur-1) var(--ease-out);
+}
+.ticket-side button:hover { background: var(--s-2); color: var(--fg-1); }
+.ticket-side button[aria-pressed="true"]:nth-child(1) {
+  background: var(--green-dim);
+  color: var(--green);
+  box-shadow: inset 0 -2px 0 var(--green);
+}
+.ticket-side button[aria-pressed="true"]:nth-child(2) {
+  background: var(--red-dim);
+  color: var(--red);
+  box-shadow: inset 0 -2px 0 var(--red);
+}
+
+.ticket-body {
+  display: grid;
+  gap: var(--sp-2);
+  padding: var(--sp-3);
+}
+
+.ticket-preview {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px var(--sp-3);
+  padding: var(--sp-2) var(--sp-3);
+  border-top: var(--bd) solid var(--line);
+  background: var(--s-sunken);
+  font-family: var(--font-mono);
+  font-size: var(--fs-10);
+}
+.ticket-preview dt { color: var(--fg-4); }
+.ticket-preview dd {
+  margin: 0;
+  text-align: right;
+  color: var(--fg-1);
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+.ticket-preview dd.warn { color: var(--orange); }
+
+.ticket-ft {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+  border-top: var(--bd) solid var(--line-2);
+  background: var(--s-1);
+}
+/* --- shell.css --- */
+/* ==========================================================================
+   AEON COMPONENT UI KIT / patterns / shell
+   A 24-column welded grid. Panels share hairlines: gap 1px, container is the
+   line colour. No double borders, no gutters, no air.
+   ========================================================================== */
+
+.workspace {
+  display: grid;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  gap: var(--gutter);
+  background: var(--void);
+  padding: var(--frame);
+  padding-bottom: calc(var(--bar-h-3) + var(--frame) + var(--sp-1));
+  border-top: 0;
+
+}
+
+/* With a real gutter the seam is gone, so panels must draw their own edge.
+   Corner ticks then read as ticks on a void instead of artefacts on a line. */
+.workspace > .panel,
+.workspace > .strip {
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+/* Gutter 1 = the v0.1 welded look: the gap IS the line, panels carry no edge. */
+[data-gutter="1"] .workspace {
+  background: var(--line);
+  padding: 0;
+  padding-bottom: calc(var(--bar-h-3) + 1px);
+  border-top: var(--bd) solid var(--line-2);
+}
+[data-gutter="1"] .workspace > .panel,
+[data-gutter="1"] .workspace > .strip {
+  box-shadow: none;
+}
+
+/* the context strip is one row, sized by its content, never by the grid */
+.workspace > .strip { align-self: start; }
+
+/* --- views ---------------------------------------------------------------
+   One page, six views. Panels declare which views they belong to with
+   data-v="console" (or "console tokens" for shared). CSS does the switching
+   so the lab still works with JavaScript off.
+   -------------------------------------------------------------------------- */
+[data-v] { }
+
+body[data-view="console"]    [data-v]:not([data-v~="console"]),
+body[data-view="components"] [data-v]:not([data-v~="components"]),
+body[data-view="patterns"]   [data-v]:not([data-v~="patterns"]),
+body[data-view="tokens"]     [data-v]:not([data-v~="tokens"]),
+body[data-view="spec"]       [data-v]:not([data-v~="spec"]),
+body[data-view="redesign"]   [data-v]:not([data-v~="redesign"]) {
+  display: none !important;
+}
+
+/* span helpers */
+.c-3  { grid-column: span 3; }
+.c-4  { grid-column: span 4; }
+.c-5  { grid-column: span 5; }
+.c-6  { grid-column: span 6; }
+.c-7  { grid-column: span 7; }
+.c-8  { grid-column: span 8; }
+.c-9  { grid-column: span 9; }
+.c-10 { grid-column: span 10; }
+.c-12 { grid-column: span 12; }
+.c-14 { grid-column: span 14; }
+.c-15 { grid-column: span 15; }
+.c-16 { grid-column: span 16; }
+.c-24 { grid-column: 1 / -1; }
+
+/* --- lab block: a padded spec area inside a panel --------------------- */
+.spec {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding: var(--sp-3);
+  min-height: 100%;
+}
+.spec > .spec-note { margin-top: auto; }
+.spec-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+}
+.spec-note {
+  font-family: var(--font-mono);
+  font-size: var(--fs-9);
+  color: var(--fg-4);
+  line-height: 1.6;
+  max-width: 78ch;
+}
+.spec-hd {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+  padding-bottom: var(--sp-1);
+  border-bottom: var(--bd) solid var(--line);
+}
+.spec-hd .lbl { color: var(--fg-2); }
+.spec-hd .u-spacer { flex: 1; }
+
+/* --- swatch grid ------------------------------------------------------- */
+.sw-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: var(--bd) solid var(--line);
+}
+.sw {
+  display: flex;
+  flex-direction: column;
+  background: var(--s-0);
+  cursor: pointer;
+  transition: background var(--dur-1) var(--ease-out);
+}
+.sw:hover { background: var(--s-1); }
+.sw-chip {
+  height: 26px;
+  /* the darkest steps are almost the page colour; without a visible edge
+     they read as an empty cell instead of a swatch */
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+.sw-info {
+  padding: 3px var(--sp-2) 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.sw-n {
+  font-family: var(--font-core);
+  font-size: var(--fs-9);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-2);
+}
+.sw-h {
+  font-family: var(--font-mono);
+  font-size: var(--fs-9);
+  color: var(--fg-4);
+  letter-spacing: 0.02em;
+}
+
+/* --- type specimen row ------------------------------------------------- */
+.type-row {
+  display: grid;
+  grid-template-columns: 74px 1fr;
+  gap: var(--sp-3);
+  align-items: baseline;
+  padding: var(--sp-2) 0;
+  border-bottom: var(--bd) solid var(--line);
+}
+.type-row:last-child { border-bottom: 0; }
+.type-meta {
+  font-family: var(--font-mono);
+  font-size: var(--fs-9);
+  color: var(--fg-4);
+  line-height: 1.6;
+}
+.type-meta b { color: var(--blue); font-weight: 400; display: block; }
+
+/* --- keyboard map ------------------------------------------------------ */
+.kb-map {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0;
+  max-width: 400px;
+}
+.kb-map > div {
+  display: contents;
+}
+.kb-map dt,
+.kb-map dd {
+  padding: 3px 0;
+  border-bottom: var(--bd) solid var(--line);
+  font-size: var(--fs-11);
+  margin: 0;
+}
+.kb-map dt { color: var(--fg-3); }
+.kb-map dd { text-align: right; display: flex; gap: 3px; justify-content: flex-end; }
+
+/* --- accent spec table ------------------------------------------------ */
+.acc-strip {
+  display: flex;
+  height: 3px;
+  margin-bottom: var(--sp-3);
+}
+.acc-strip > i { flex: 1; }
+
+.acc-list { display: flex; flex-direction: column; }
+.acc-row {
+  display: grid;
+  grid-template-columns: 12px 70px 70px 56px 1fr;
+  align-items: center;
+  gap: var(--sp-4);
+  height: var(--row-h);
+  border-bottom: var(--bd) solid var(--line);
+  font-size: var(--fs-11);
+}
+.acc-row:last-child { border-bottom: 0; }
+.acc-chip { width: 12px; height: 12px; }
+.acc-name {
+  font-family: var(--font-core);
+  font-size: var(--fs-10);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-1);
+}
+.acc-hex {
+  font-family: var(--font-mono);
+  font-size: var(--fs-10);
+  color: var(--fg-3);
+}
+.acc-cr {
+  font-family: var(--font-mono);
+  font-size: var(--fs-10);
+  color: var(--fg-4);
+  text-align: right;
+  padding-right: var(--sp-2);
+}
+.acc-role {
+  font-family: var(--font-mono);
+  font-size: var(--fs-10);
+  color: var(--fg-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* --- end of view ---------------------------------------------------------
+   A page that simply stops reads as unfinished. One closing rule per view
+   gives the scroll an end, and the frame a floor.
+   ------------------------------------------------------------------------ */
+.view-end {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  height: 20px;
+  padding: 0 var(--sp-1);
+  border-top: var(--bd) solid var(--line);
+}
+
+/* --- screen views fill the monitor ---------------------------------------
+   A catalog page ends where its content ends. A trading screen does not: it
+   owns the whole window, and empty space belongs inside the panels, not under
+   them. So only the composed views stretch. The rail row and the context
+   strip are content-sized; the blotter, log and vault rows absorb the rest.
+   ------------------------------------------------------------------------ */
+body[data-view="redesign"] .workspace {
+  min-height: calc(100vh - var(--bar-h) - var(--bar-h-2) - 34px);
+  box-sizing: border-box;
+  grid-template-rows: min-content min-content;
+  /* auto, not 1fr: fr only resolves against a definite height, and this
+     container has a min-height. auto tracks still stretch to fill it. */
+  grid-auto-rows: auto;
+}

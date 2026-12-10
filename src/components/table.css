@@ -1,0 +1,131 @@
+/* ==========================================================================
+   AEON COMPONENT UI KIT / components / table
+   Right-aligned tabular figures, hairline rows, sticky head.
+   ========================================================================== */
+
+.tbl {
+  width: 100%;
+  font-size: var(--fs-11);
+  table-layout: fixed;
+}
+
+.tbl th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  height: var(--row-h);
+  padding: 0 var(--sp-3);
+  background: var(--s-0);
+  border-bottom: var(--bd) solid var(--line-2);
+  font-family: var(--font-core);
+  font-size: var(--fs-9);
+  font-weight: 500;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color: var(--fg-3);
+  text-align: left;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.tbl td {
+  height: var(--row-h);
+  padding: 0 var(--sp-3);
+  border-bottom: var(--bd) solid var(--line);
+  color: var(--fg-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tbl tbody tr {
+  transition: background var(--dur-1) var(--ease-out);
+}
+.tbl tbody tr:hover { background: var(--s-1); }
+.tbl tbody tr:hover td { color: var(--fg-1); }
+
+.tbl tbody tr[aria-selected="true"] {
+  background: var(--s-2);
+  box-shadow: inset 2px 0 0 var(--blue);
+}
+.tbl tbody tr[aria-selected="true"] td { color: var(--fg-1); }
+
+.tbl tbody tr:last-child td { border-bottom: 0; }
+
+/* --- cell variants ----------------------------------------------------- */
+.tbl .num,
+.tbl .c-num {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums slashed-zero;
+  letter-spacing: 0;
+}
+
+.tbl .c-id {
+  font-family: var(--font-mono);
+  font-size: var(--fs-9);
+  color: var(--fg-3);
+  letter-spacing: 0.02em;
+}
+
+.tbl .c-sym {
+  font-family: var(--font-core);
+  font-weight: 600;
+  font-size: var(--fs-11);
+  letter-spacing: 0.06em;
+  color: var(--fg-1);
+}
+
+.tbl .c-strong { color: var(--fg-1); }
+
+.tbl .c-mute { color: var(--fg-4); }
+
+/* --- numeric delta ----------------------------------------------------- */
+.delta {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+.delta .arw { font-size: 7px; line-height: 1; }
+.delta--up   { color: var(--green); }
+.delta--down { color: var(--red); }
+.delta--flat { color: var(--fg-3); }
+
+/* --- tick flash: background only, no glow ------------------------------ */
+@keyframes aeon-flash-up {
+  0%   { background-color: var(--flash-up); }
+  100% { background-color: transparent; }
+}
+@keyframes aeon-flash-down {
+  0%   { background-color: var(--flash-down); }
+  100% { background-color: transparent; }
+}
+.tbl td.flash-up   { animation: aeon-flash-up var(--dur-4) var(--ease-out); }
+.tbl td.flash-down { animation: aeon-flash-down var(--dur-4) var(--ease-out); }
+
+/* --- mini bar inside a cell (volume, weight) --------------------------- */
+.cell-bar {
+  position: relative;
+  z-index: 0;
+}
+.cell-bar::before {
+  content: "";
+  position: absolute;
+  inset: 3px 0 3px auto;
+  width: var(--w, 0%);
+  background: var(--navy);
+  opacity: 0.55;
+  z-index: -1;
+}
+
+/* --- table toolbar ----------------------------------------------------- */
+.tbl-tools {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+  border-bottom: var(--bd) solid var(--line);
+  background: var(--s-0);
+}

@@ -1,0 +1,221 @@
+/* ==========================================================================
+   AEON COMPONENT UI KIT / tokens / color
+   Dark only. High chroma on small areas only.
+   ========================================================================== */
+
+:root {
+  /* --- surfaces: a real luminance ladder, 1.5-2.6x per step ------------- */
+  --void:        #010108;   /* app backdrop, only behind panels           */
+  --s-sunken:    #02020A;   /* input wells, grid body                     */
+  --s-0:         #04040E;   /* panel base                                 */
+  --s-1:         #0A0A1E;   /* panel header, toolbar                      */
+  --s-2:         #10102B;   /* hover                                      */
+  --s-3:         #17173C;   /* active / pressed                           */
+  --s-4:         #1E1E4A;   /* overlay / popover                          */
+
+  /* --- lines: cool white, never black ---------------------------------- */
+  --line:        rgba(140, 150, 200, 0.14);
+  --line-2:      rgba(140, 150, 200, 0.26);
+  --line-3:      rgba(140, 150, 200, 0.42);
+
+  /* --- text: no pure white, it blooms on OLED --------------------------- */
+  --fg-1:        #E6E8F5;   /* 16.7:1 on --s-0 */
+  --fg-2:        #A2A9C7;   /*  8.8:1 */
+  --fg-3:        #7A81A6;   /*  5.4:1 */
+  --fg-4:        #4E5474;   /*  2.6:1 - decorative only */
+  --fg-inv:      #05050C;
+
+  /* --- accents: base / hi / dim, one hue one job ----------------------- */
+  --blue:        #2E7BFF;   /* 5.2:1  PRIMARY - interaction             */
+  --blue-hi:     #5A9BFF;
+  --blue-dim:    rgba(46, 123, 255, 0.14);
+  --blue-ghost:  rgba(46, 123, 255, 0.06);
+
+  --green:       #B8FF3D;   /* 16.9:1 SECONDARY - live / up             */
+  --green-hi:    #CDFF76;
+  --green-dim:   rgba(184, 255, 61, 0.12);
+
+  --red:         #FF3B4E;   /* 5.8:1  down / destructive / breach       */
+  --red-hi:      #FF6B78;
+  --red-dim:     rgba(255, 59, 78, 0.12);
+
+  --orange:      #FF8A1F;   /* 8.7:1  degraded / stale / partial        */
+  --orange-dim:  rgba(255, 138, 31, 0.12);
+
+  --gold:        #FFC53D;   /* 12.8:1 PRIVILEGED - focus / armed        */
+  --gold-hi:     #FFD673;
+  --gold-dim:    rgba(255, 197, 61, 0.10);
+
+  --navy:        #1B2A6B;   /* structure, not an accent                 */
+
+  /* --- semantic aliases ------------------------------------------------- */
+  --accent:      var(--blue);
+  --up:          var(--green);
+  --down:        var(--red);
+  --warn:        var(--orange);
+  --priv:        var(--gold);
+  --live:        var(--green);
+  --focus:       var(--gold);
+
+  /* --- glow: exactly three states are allowed to glow ------------------- */
+  --glow-focus:  0 0 10px -3px rgba(255, 197, 61, 0.42);
+  --glow-crit:   0 0 12px -3px rgba(255, 59, 78, 0.55);
+  --glow-armed:  0 0 14px -4px rgba(255, 197, 61, 0.50);
+
+  /* --- selection / caret ------------------------------------------------ */
+  --sel:         rgba(46, 123, 255, 0.30);
+}
+
+/* ==========================================================================
+   SKIN: REDSHIFT
+   Long-wavelength monochrome. Every hue collapses into a 580-650nm band so
+   rhodopsin is preserved in dark rooms. Luminance carries all meaning.
+   ========================================================================== */
+[data-skin="redshift"] {
+  --void:        #0A0103;
+  --s-sunken:    #0D0104;
+  --s-0:         #100205;
+  --s-1:         #170408;
+  --s-2:         #1F060B;
+  --s-3:         #290A0F;
+  --s-4:         #341016;
+
+  --line:        rgba(255, 120, 90, 0.16);
+  --line-2:      rgba(255, 120, 90, 0.28);
+  --line-3:      rgba(255, 120, 90, 0.44);
+
+  --fg-1:        #F6E4DC;
+  --fg-2:        #C6A69C;
+  --fg-3:        #95736A;
+  --fg-4:        #5E4640;
+  --fg-inv:      #120103;
+
+  --blue:        #FF6B3D;
+  --blue-hi:     #FF8F6A;
+  --blue-dim:    rgba(255, 107, 61, 0.16);
+  --blue-ghost:  rgba(255, 107, 61, 0.07);
+
+  --green:       #FFB347;
+  --green-hi:    #FFC978;
+  --green-dim:   rgba(255, 179, 71, 0.14);
+
+  --red:         #FF3B2F;
+  --red-hi:      #FF6B5F;
+  --red-dim:     rgba(255, 59, 47, 0.14);
+
+  --orange:      #FF8A4A;
+  --orange-dim:  rgba(255, 138, 74, 0.14);
+
+  --gold:        #FFD08A;
+  --gold-hi:     #FFE0B0;
+  --gold-dim:    rgba(255, 208, 138, 0.12);
+
+  --navy:        #3A1208;
+
+  --glow-focus:  0 0 10px -3px rgba(255, 208, 138, 0.40);
+  --glow-crit:   0 0 12px -3px rgba(255, 59, 47, 0.50);
+  --glow-armed:  0 0 14px -4px rgba(255, 208, 138, 0.45);
+
+  --sel:         rgba(255, 107, 61, 0.30);
+}
+
+/* ==========================================================================
+   SKIN: EXTREME GRAYSCALE
+   Not `filter: grayscale(1)`. A filter throws away control exactly where it
+   matters: red and green P&L land on similar luminance, and a monochrome
+   terminal you cannot read direction from is not a terminal.
+
+   So this is a token remap, and colour's job is handed to three channels:
+     glyph      + / -  (or up/down), mandatory, never optional
+     weight     600 significant, 400 noise
+     luminance  7-step ladder preserved; up = brighter, down = dimmer
+
+   Side effect, not a coincidence: this doubles as a deuteranopia-safe mode.
+   Same problem, solved once.
+   ========================================================================== */
+[data-skin="grayscale"] {
+  --void:      #000000;
+  --s-sunken:  #060606;
+  --s-0:       #0B0B0B;
+  --s-1:       #161616;
+  --s-2:       #212121;
+  --s-3:       #2C2C2C;
+  --s-4:       #383838;
+
+  --line:      rgba(255, 255, 255, 0.16);
+  --line-2:    rgba(255, 255, 255, 0.30);
+  --line-3:    rgba(255, 255, 255, 0.48);
+
+  --fg-1:      #DEDEDE;   /* deliberately below white so "up" can outrank it */
+  --fg-2:      #A6A6A6;
+  --fg-3:      #7C7C7C;
+  --fg-4:      #545454;
+  --fg-inv:    #000000;
+
+  --blue:      #C6C6C6;   /* interaction: mid-light                       */
+  --blue-hi:   #F0F0F0;
+  --blue-dim:  rgba(255, 255, 255, 0.13);
+  --blue-ghost:rgba(255, 255, 255, 0.05);
+
+  --green:     #FFFFFF;   /* up: max luminance                            */
+  --green-hi:  #FFFFFF;
+  --green-dim: rgba(255, 255, 255, 0.16);
+
+  --red:       #7A7A7A;   /* down: dim + glyph + weight                   */
+  --red-hi:    #969696;
+  --red-dim:   rgba(255, 255, 255, 0.05);
+
+  --orange:    #BEBEBE;
+  --orange-dim:rgba(255, 255, 255, 0.09);
+
+  --gold:      #FFFFFF;   /* focus: white, gold has no hue left to spend  */
+  --gold-hi:   #FFFFFF;
+  --gold-dim:  rgba(255, 255, 255, 0.10);
+
+  --navy:      #3A3A3A;
+
+  --glow-focus: 0 0 0 1px rgba(255, 255, 255, 0.9);
+  --glow-crit:  0 0 0 1px rgba(255, 255, 255, 0.9);
+  --glow-armed: 0 0 0 1px rgba(255, 255, 255, 0.9);
+
+  --sel: rgba(255, 255, 255, 0.28);
+}
+
+/* hazard cannot be a hue — it becomes the highest-contrast block on screen */
+[data-skin="grayscale"] .btn--solid-danger,
+[data-skin="grayscale"] .btn--danger {
+  background: #FFFFFF;
+  color: #000000;
+  box-shadow: inset 0 0 0 2px #000000;
+  font-weight: 700;
+}
+
+/* severity needs three lanes, not one: fill / dash / tint replaces hue */
+[data-skin="grayscale"] .badge--down {
+  background: #FFFFFF;
+  color: #000000;
+  border-color: #FFFFFF;
+  font-weight: 700;
+}
+[data-skin="grayscale"] .badge--warn {
+  background: transparent;
+  border-style: dashed;
+  color: #D8D8D8;
+}
+[data-skin="grayscale"] .badge--up,
+[data-skin="grayscale"] .badge--info {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.30);
+  color: #FFFFFF;
+}
+[data-skin="grayscale"] .badge--mute { background: transparent; color: #6E6E6E; }
+
+[data-skin="grayscale"] .side-tag--long  { border-color: #FFFFFF; color: #FFFFFF; }
+[data-skin="grayscale"] .side-tag--short { border-color: #6A6A6A; color: #A0A0A0; }
+[data-skin="grayscale"] .meter i         { background: #E8E8E8; }
+
+/* borders lift a step to replace the separation hue used to provide */
+[data-skin="grayscale"] .workspace > .panel,
+[data-skin="grayscale"] .workspace > .strip {
+  box-shadow: inset 0 0 0 1px var(--line-2);
+}

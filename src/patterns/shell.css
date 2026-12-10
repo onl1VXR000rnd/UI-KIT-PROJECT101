@@ -1,0 +1,260 @@
+/* ==========================================================================
+   AEON COMPONENT UI KIT / patterns / shell
+   A 24-column welded grid. Panels share hairlines: gap 1px, container is the
+   line colour. No double borders, no gutters, no air.
+   ========================================================================== */
+
+.workspace {
+  display: grid;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  gap: var(--gutter);
+  background: var(--void);
+  padding: var(--frame);
+  padding-bottom: calc(var(--bar-h-3) + var(--frame) + var(--sp-1));
+  border-top: 0;
+
+}
+
+/* With a real gutter the seam is gone, so panels must draw their own edge.
+   Corner ticks then read as ticks on a void instead of artefacts on a line. */
+.workspace > .panel,
+.workspace > .strip {
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+/* Gutter 1 = the v0.1 welded look: the gap IS the line, panels carry no edge. */
+[data-gutter="1"] .workspace {
+  background: var(--line);
+  padding: 0;
+  padding-bottom: calc(var(--bar-h-3) + 1px);
+  border-top: var(--bd) solid var(--line-2);
+}
+[data-gutter="1"] .workspace > .panel,
+[data-gutter="1"] .workspace > .strip {
+  box-shadow: none;
+}
+
+/* the context strip is one row, sized by its content, never by the grid */
+.workspace > .strip { align-self: start; }
+
+/* --- views ---------------------------------------------------------------
+   One page, six views. Panels declare which views they belong to with
+   data-v="console" (or "console tokens" for shared). CSS does the switching
+   so the lab still works with JavaScript off.
+   -------------------------------------------------------------------------- */
+[data-v] { }
+
+body[data-view="console"]    [data-v]:not([data-v~="console"]),
+body[data-view="components"] [data-v]:not([data-v~="components"]),
+body[data-view="patterns"]   [data-v]:not([data-v~="patterns"]),
+body[data-view="tokens"]     [data-v]:not([data-v~="tokens"]),
+body[data-view="spec"]       [data-v]:not([data-v~="spec"]),
+body[data-view="redesign"]   [data-v]:not([data-v~="redesign"]) {
+  display: none !important;
+}
+
+/* span helpers */
+.c-3  { grid-column: span 3; }
+.c-4  { grid-column: span 4; }
+.c-5  { grid-column: span 5; }
+.c-6  { grid-column: span 6; }
+.c-7  { grid-column: span 7; }
+.c-8  { grid-column: span 8; }
+.c-9  { grid-column: span 9; }
+.c-10 { grid-column: span 10; }
+.c-12 { grid-column: span 12; }
+.c-14 { grid-column: span 14; }
+.c-15 { grid-column: span 15; }
+.c-16 { grid-column: span 16; }
+.c-24 { grid-column: 1 / -1; }
+
+/* --- lab block: a padded spec area inside a panel --------------------- */
+.spec {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding: var(--sp-3);
+  min-height: 100%;
+}
+.spec > .spec-note { margin-top: auto; }
+.spec-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+}
+.spec-note {
+  font-family: var(--font-mono);
+  font-size: var(--fs-9);
+  color: var(--fg-4);
+  line-height: 1.6;
+  max-width: 78ch;
+}
+.spec-hd {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+  padding-bottom: var(--sp-1);
+  border-bottom: var(--bd) solid var(--line);
+}
+.spec-hd .lbl { color: var(--fg-2); }
+.spec-hd .u-spacer { flex: 1; }
+
+/* --- swatch grid ------------------------------------------------------- */
+.sw-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: var(--bd) solid var(--line);
+}
+.sw {
+  display: flex;
+  flex-direction: column;
+  background: var(--s-0);
+  cursor: pointer;
+  transition: background var(--dur-1) var(--ease-out);
+}
+.sw:hover { background: var(--s-1); }
+.sw-chip {
+  height: 26px;
+  /* the darkest steps are almost the page colour; without a visible edge
+     they read as an empty cell instead of a swatch */
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+.sw-info {
+  padding: 3px var(--sp-2) 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.sw-n {
+  font-family: var(--font-core);
+  font-size: var(--fs-9);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-2);
+}
+.sw-h {
+  font-family: var(--font-mono);
+  font-size: var(--fs-9);
+  color: var(--fg-4);
+  letter-spacing: 0.02em;
+}
+
+/* --- type specimen row ------------------------------------------------- */
+.type-row {
+  display: grid;
+  grid-template-columns: 74px 1fr;
+  gap: var(--sp-3);
+  align-items: baseline;
+  padding: var(--sp-2) 0;
+  border-bottom: var(--bd) solid var(--line);
+}
+.type-row:last-child { border-bottom: 0; }
+.type-meta {
+  font-family: var(--font-mono);
+  font-size: var(--fs-9);
+  color: var(--fg-4);
+  line-height: 1.6;
+}
+.type-meta b { color: var(--blue); font-weight: 400; display: block; }
+
+/* --- keyboard map ------------------------------------------------------ */
+.kb-map {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0;
+  max-width: 400px;
+}
+.kb-map > div {
+  display: contents;
+}
+.kb-map dt,
+.kb-map dd {
+  padding: 3px 0;
+  border-bottom: var(--bd) solid var(--line);
+  font-size: var(--fs-11);
+  margin: 0;
+}
+.kb-map dt { color: var(--fg-3); }
+.kb-map dd { text-align: right; display: flex; gap: 3px; justify-content: flex-end; }
+
+/* --- accent spec table ------------------------------------------------ */
+.acc-strip {
+  display: flex;
+  height: 3px;
+  margin-bottom: var(--sp-3);
+}
+.acc-strip > i { flex: 1; }
+
+.acc-list { display: flex; flex-direction: column; }
+.acc-row {
+  display: grid;
+  grid-template-columns: 12px 70px 70px 56px 1fr;
+  align-items: center;
+  gap: var(--sp-4);
+  height: var(--row-h);
+  border-bottom: var(--bd) solid var(--line);
+  font-size: var(--fs-11);
+}
+.acc-row:last-child { border-bottom: 0; }
+.acc-chip { width: 12px; height: 12px; }
+.acc-name {
+  font-family: var(--font-core);
+  font-size: var(--fs-10);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-1);
+}
+.acc-hex {
+  font-family: var(--font-mono);
+  font-size: var(--fs-10);
+  color: var(--fg-3);
+}
+.acc-cr {
+  font-family: var(--font-mono);
+  font-size: var(--fs-10);
+  color: var(--fg-4);
+  text-align: right;
+  padding-right: var(--sp-2);
+}
+.acc-role {
+  font-family: var(--font-mono);
+  font-size: var(--fs-10);
+  color: var(--fg-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* --- end of view ---------------------------------------------------------
+   A page that simply stops reads as unfinished. One closing rule per view
+   gives the scroll an end, and the frame a floor.
+   ------------------------------------------------------------------------ */
+.view-end {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  height: 20px;
+  padding: 0 var(--sp-1);
+  border-top: var(--bd) solid var(--line);
+}
+
+/* --- screen views fill the monitor ---------------------------------------
+   A catalog page ends where its content ends. A trading screen does not: it
+   owns the whole window, and empty space belongs inside the panels, not under
+   them. So only the composed views stretch. The rail row and the context
+   strip are content-sized; the blotter, log and vault rows absorb the rest.
+   ------------------------------------------------------------------------ */
+body[data-view="redesign"] .workspace {
+  min-height: calc(100vh - var(--bar-h) - var(--bar-h-2) - 34px);
+  box-sizing: border-box;
+  grid-template-rows: min-content min-content;
+  /* auto, not 1fr: fr only resolves against a definite height, and this
+     container has a min-height. auto tracks still stretch to fill it. */
+  grid-auto-rows: auto;
+}

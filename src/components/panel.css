@@ -1,0 +1,135 @@
+/* ==========================================================================
+   AEON COMPONENT UI KIT / components / panel
+   The frame. Ticks at top-left and bottom-right; gold ring on focus-within
+   because an active panel is under your control.
+   ========================================================================== */
+
+/* opt out of the scroll-container squeeze: the panel contributes its full
+   content height to the grid row instead of clipping and scrolling */
+.panel.panel--fit { min-height: min-content; }
+.panel.panel--fit > .panel-bd { overflow: visible; min-height: min-content; }
+
+.panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--s-0);
+  transition: box-shadow var(--dur-2) var(--ease-out);
+}
+
+/* corner ticks */
+.panel::before,
+.panel::after {
+  content: "";
+  position: absolute;
+  width: 7px; height: 7px;
+  border: 0 solid var(--fg-4);
+  opacity: 0.85;
+  pointer-events: none;
+  z-index: 3;
+  transition: border-color var(--dur-2) var(--ease-out), opacity var(--dur-2) var(--ease-out);
+}
+.panel::before { top: 0; left: 0; border-top-width: 1px; border-left-width: 1px; }
+.panel::after  { bottom: 0; right: 0; border-bottom-width: 1px; border-right-width: 1px; }
+
+/* the panel you are interacting with is marked gold */
+.panel:focus-within {
+  box-shadow: inset 0 0 0 1px var(--gold);
+  z-index: 4;
+}
+.panel:focus-within::before,
+.panel:focus-within::after {
+  border-color: var(--gold);
+  opacity: 1;
+}
+
+/* --- header ------------------------------------------------------------ */
+.panel-hd {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  height: var(--panel-hd);
+  flex: 0 0 auto;
+  padding: 0 var(--sp-3);
+  background: var(--s-1);
+  border-bottom: var(--bd) solid var(--line);
+  /* gradient #1 of 4: a 2% sheen, just enough to separate from the body */
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.022), transparent);
+}
+
+.panel-title {
+  font-family: var(--font-core);
+  font-size: var(--fs-9);
+  font-weight: 600;
+  letter-spacing: var(--tr-caps);
+  text-transform: uppercase;
+  color: var(--fg-2);
+  white-space: nowrap;
+}
+
+.panel-meta {
+  font-family: var(--font-mono);
+  font-size: var(--fs-9);
+  color: var(--fg-4);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.panel-hd .u-spacer { flex: 1; }
+
+.panel-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+  margin-right: -2px;
+}
+
+/* --- body -------------------------------------------------------------- */
+.panel-bd {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  position: relative;
+}
+
+/* a padded body that holds a spec block is a flex column, so the spec's
+   caption can sit on the floor of the panel instead of floating mid-air */
+.panel-bd--pad { padding: var(--sp-3); display: flex; flex-direction: column; }
+.panel-bd--pad > .spec { flex: 1 1 auto; min-height: 0; }
+.panel-bd--pad-lg { padding: var(--sp-4); }
+.panel-bd--flush { padding: 0; }
+
+/* --- footer ------------------------------------------------------------ */
+.panel-ft {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  height: var(--panel-ft);
+  flex: 0 0 auto;
+  padding: 0 var(--sp-3);
+  background: var(--s-1);
+  border-top: var(--bd) solid var(--line);
+  font-family: var(--font-mono);
+  font-size: var(--fs-9);
+  color: var(--fg-3);
+}
+
+/* --- states ------------------------------------------------------------ */
+.panel--armed {
+  box-shadow: inset 0 0 0 1px var(--gold), var(--glow-armed);
+}
+.panel--armed::before,
+.panel--armed::after { border-color: var(--gold); opacity: 1; }
+
+.panel--crit { box-shadow: inset 0 0 0 1px var(--red), var(--glow-crit); }
+.panel--crit::before,
+.panel--crit::after { border-color: var(--red); opacity: 1; }
+
+.panel--live .panel-hd { border-bottom-color: var(--green-dim); }
+
+/* header accent rail, used on the cockpit's primary panel */
+.panel--key .panel-hd {
+  box-shadow: inset 2px 0 0 var(--blue);
+}

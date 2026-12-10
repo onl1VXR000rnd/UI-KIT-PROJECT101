@@ -1,0 +1,25 @@
+/* ==========================================================================
+   AEON COMPONENT UI KIT / tokens / motion
+   Mechanical, never bouncy. Motion explains origin; it never performs.
+   ========================================================================== */
+
+:root {
+  --dur-1: 80ms;    /* state colour flips          */
+  --dur-2: 120ms;   /* hover, press                */
+  --dur-3: 180ms;   /* panel / overlay enter       */
+  --dur-4: 300ms;   /* cell flash decay            */
+
+  --ease-out:   cubic-bezier(0.2, 0, 0, 1);
+  --ease-inout: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --flash-up:   rgba(184, 255, 61, 0.10);
+  --flash-down: rgba(255, 59, 78, 0.11);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

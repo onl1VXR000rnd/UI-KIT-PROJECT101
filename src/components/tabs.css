@@ -1,0 +1,74 @@
+/* ==========================================================================
+   AEON COMPONENT UI KIT / components / tabs + segmented control
+   ========================================================================== */
+
+.tabs {
+  display: flex;
+  align-items: stretch;
+  height: var(--panel-hd);
+  border-bottom: var(--bd) solid var(--line-2);
+  background: var(--s-0);
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 0 var(--sp-3);
+  font-family: var(--font-core);
+  font-size: var(--fs-9);
+  font-weight: 600;
+  letter-spacing: var(--tr-caps);
+  text-transform: uppercase;
+  color: var(--fg-3);
+  border-right: var(--bd) solid var(--line);
+  transition: color var(--dur-1) var(--ease-out), background var(--dur-1) var(--ease-out);
+  white-space: nowrap;
+}
+.tab:hover { color: var(--fg-1); background: var(--s-1); }
+.tab[aria-selected="true"] {
+  color: var(--fg-1);
+  background: var(--s-1);
+  box-shadow: inset 0 -2px 0 var(--blue);
+}
+.tab .cnt {
+  font-family: var(--font-mono);
+  font-size: var(--fs-9);
+  color: var(--fg-4);
+  letter-spacing: 0;
+}
+.tab[aria-selected="true"] .cnt { color: var(--blue); }
+
+/* --- segmented --------------------------------------------------------- */
+.seg {
+  display: inline-flex;
+  height: var(--ctl-h-sm);
+  border: var(--bd) solid var(--line-2);
+  background: var(--s-sunken);
+  flex: 0 0 auto;
+}
+.seg > button {
+  display: flex;
+  align-items: center;
+  padding: 0 var(--sp-2);
+  font-family: var(--font-core);
+  font-size: var(--fs-9);
+  font-weight: 600;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color: var(--fg-3);
+  border-right: var(--bd) solid var(--line);
+  transition: color var(--dur-1) var(--ease-out), background var(--dur-1) var(--ease-out);
+  white-space: nowrap;
+}
+.seg > button:last-child { border-right: 0; }
+.seg > button:hover { color: var(--fg-1); background: var(--s-2); }
+.seg > button[aria-pressed="true"] {
+  color: var(--blue-hi);
+  background: var(--blue-dim);
+  box-shadow: inset 0 -2px 0 var(--blue);
+}
+
+/* --- tab panel --------------------------------------------------------- */
+.tabpanel { padding: var(--sp-3); }
+.tabpanel[hidden] { display: none; }

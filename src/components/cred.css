@@ -1,0 +1,71 @@
+/* ==========================================================================
+   AEON COMPONENT UI KIT / components / cred
+   Credential and configuration rows. Secrets are masked by default, revealed
+   on intent, and wiped only through an armed action. A trading terminal that
+   prints an API key in a text input is a terminal that leaks one.
+   ========================================================================== */
+
+.cred {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--sp-2);
+  height: 26px;
+  padding: 0 var(--sp-3);
+  border-bottom: var(--bd) solid var(--line);
+}
+.cred:last-child { border-bottom: 0; }
+
+.cred-k {
+  font-family: var(--font-mono);
+  font-size: var(--fs-9);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--fg-4);
+  white-space: nowrap;
+}
+.cred-v {
+  font-family: var(--font-mono);
+  font-size: var(--fs-10);
+  color: var(--fg-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cred-v--masked { color: var(--fg-4); letter-spacing: 0.12em; }
+.cred-v--key    { color: var(--fg-3); letter-spacing: 0.06em; }
+
+/* two credential columns: uses the width of a wide panel without stretching
+   a single value across 900px of nothing */
+.cred2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.cred2 .cred { grid-template-columns: 92px minmax(0, 1fr) auto; padding-right: var(--sp-3); }
+.cred2 .cred:nth-child(odd) { border-right: var(--bd) solid var(--line); }
+.cred2 .cred:nth-last-child(-n + 2) { border-bottom: 0; }
+
+/* ==========================================================================
+   SPLIT BAR
+   4px. Two segments, no label inside, no legend — the numbers above it
+   already say what it is. Any thicker and it becomes a chart, which it is not.
+   ========================================================================== */
+
+.splitbar {
+  display: flex;
+  height: 4px;
+  background: var(--s-sunken);
+  border: var(--bd) solid var(--line);
+}
+.splitbar i { display: block; height: 100%; }
+.splitbar i.a { background: var(--fg-3); }
+.splitbar i.b { background: var(--line-3); }
+
+/* long prose values: let the row grow instead of ellipsing the meaning away */
+.cred--wrap {
+  height: auto;
+  min-height: 26px;
+  padding-top: var(--sp-2);
+  padding-bottom: var(--sp-2);
+}
+.cred--wrap .cred-v { white-space: normal; overflow: visible; line-height: 1.5; }

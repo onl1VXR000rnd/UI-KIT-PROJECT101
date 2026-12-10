@@ -1,0 +1,73 @@
+/* ==========================================================================
+   AEON COMPONENT UI KIT / components / strip
+   A single 30px row that carries the state you need before you act:
+   instrument, timeframe, session, confidence, feed. Not a panel — panels
+   are for things you look at, a strip is for things you glance at.
+   ========================================================================== */
+
+.strip {
+  display: flex;
+  align-items: stretch;
+  min-height: 30px;
+  background: var(--s-0);
+  overflow: hidden;
+}
+
+.strip-c {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 0 var(--sp-3);
+  border-right: var(--bd) solid var(--line);
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+.strip-c:last-child { border-right: 0; }
+.strip-c--end { margin-left: auto; border-left: var(--bd) solid var(--line); }
+
+.strip-k {
+  font-family: var(--font-mono);
+  font-size: var(--fs-9);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-4);
+}
+.strip-v {
+  font-family: var(--font-mono);
+  font-size: var(--fs-11);
+  color: var(--fg-1);
+  font-variant-numeric: tabular-nums;
+}
+.strip-v--sym {
+  font-family: var(--font-core);
+  font-weight: 600;
+  font-size: var(--fs-12);
+  letter-spacing: 0.04em;
+}
+
+.strip .badge {
+  height: 15px;
+  padding: 0 4px;
+  font-size: var(--fs-8);
+  line-height: 13px;
+}
+
+/* ==========================================================================
+   GAUGE
+   A 0-1 readout with a threshold notch. No needle, no arc, no gradient:
+   you read the count, not the angle. The notch is the only thing that
+   can be gold, because it is the only part that means "decision boundary".
+   ========================================================================== */
+
+.gauge { display: flex; gap: 2px; align-items: center; flex: 0 0 auto; }
+.gauge i {
+  display: block;
+  width: 4px;
+  height: 9px;
+  background: var(--s-3);
+}
+.gauge i.on    { background: var(--fg-2); }
+.gauge i.on--hi { background: var(--fg-1); }
+.gauge i.thr   { outline: var(--bd) solid var(--gold); outline-offset: 0; }
+
+.gauge--tall i { height: 14px; width: 6px; }

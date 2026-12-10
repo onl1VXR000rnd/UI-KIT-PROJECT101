@@ -1,0 +1,190 @@
+/* ==========================================================================
+   AEON COMPONENT UI KIT / components / button
+   No candy fills. A primary button is a blue outline, not a blue slab.
+   The single commit action is gold, and gold is never used twice.
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  height: var(--ctl-h);
+  padding: 0 var(--sp-3);
+  flex: 0 0 auto;
+  background: var(--s-1);
+  border: var(--bd) solid var(--line-2);
+  color: var(--fg-1);
+  font-family: var(--font-core);
+  font-size: var(--fs-10);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
+  user-select: none;
+  transition:
+    background var(--dur-1) var(--ease-out),
+    border-color var(--dur-1) var(--ease-out),
+    color var(--dur-1) var(--ease-out),
+    box-shadow var(--dur-1) var(--ease-out);
+}
+
+.btn:hover {
+  background: var(--s-2);
+  border-color: var(--line-3);
+}
+.btn:active {
+  background: var(--s-3);
+}
+
+/* --- variants ---------------------------------------------------------- */
+.btn--primary {
+  background: transparent;
+  border-color: var(--blue);
+  color: var(--blue);
+}
+.btn--primary:hover {
+  background: var(--blue-dim);
+  border-color: var(--blue-hi);
+  color: var(--blue-hi);
+}
+.btn--primary:active { background: rgba(46, 123, 255, 0.22); }
+
+.btn--ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--fg-2);
+}
+.btn--ghost:hover {
+  background: var(--s-2);
+  border-color: transparent;
+  color: var(--fg-1);
+}
+
+.btn--quiet {
+  background: transparent;
+  border-color: transparent;
+  color: var(--fg-3);
+  letter-spacing: 0.06em;
+}
+.btn--quiet:hover {
+  background: var(--s-1);
+  color: var(--fg-1);
+}
+
+.btn--danger {
+  background: transparent;
+  border-color: var(--red);
+  color: var(--red);
+}
+.btn--danger:hover {
+  background: var(--red-dim);
+  border-color: var(--red-hi);
+  color: var(--red-hi);
+}
+
+/* the commit action: one per screen, gold, and it glows when armed */
+.btn--exec {
+  background: transparent;
+  border-color: var(--gold);
+  color: var(--gold);
+  letter-spacing: 0.12em;
+}
+.btn--exec:hover {
+  background: var(--gold-dim);
+  border-color: var(--gold-hi);
+  color: var(--gold-hi);
+  box-shadow: var(--glow-armed);
+}
+.btn--exec[data-armed="true"] {
+  background: var(--gold-dim);
+  box-shadow: var(--glow-armed);
+}
+
+/* solid: reserved for destructive confirmation only */
+.btn--solid-danger {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--fg-inv);
+}
+.btn--solid-danger:hover {
+  background: var(--red-hi);
+  border-color: var(--red-hi);
+  color: var(--fg-inv);
+}
+
+/* --- sizes ------------------------------------------------------------- */
+.btn--sm {
+  height: var(--ctl-h-sm);
+  padding: 0 var(--sp-2);
+  font-size: var(--fs-9);
+  letter-spacing: 0.08em;
+}
+.btn--lg {
+  height: var(--ctl-h-lg);
+  padding: 0 var(--sp-4);
+  font-size: var(--fs-11);
+}
+.btn--block { width: 100%; }
+
+.btn--icon {
+  width: var(--ctl-h);
+  padding: 0;
+}
+.btn--icon.btn--sm { width: var(--ctl-h-sm); }
+.btn--icon.btn--lg { width: var(--ctl-h-lg); }
+
+/* --- states ------------------------------------------------------------ */
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.34;
+  pointer-events: none;
+}
+
+.btn[aria-busy="true"] { pointer-events: none; }
+
+/* --- spinner ----------------------------------------------------------- */
+.spin {
+  width: 9px; height: 9px;
+  border: 1.5px solid currentColor;
+  border-top-color: transparent;
+  animation: aeon-spin 0.65s linear infinite;
+  flex: 0 0 auto;
+}
+@keyframes aeon-spin { to { transform: rotate(360deg); } }
+
+/* --- keyboard hint ----------------------------------------------------- */
+.kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 13px;
+  height: 13px;
+  padding: 0 3px;
+  border: var(--bd) solid var(--line-3);
+  background: var(--s-2);
+  color: var(--fg-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-9);
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1;
+}
+.btn .kbd {
+  border-color: currentColor;
+  background: transparent;
+  opacity: 0.5;
+  height: 12px;
+  min-width: 12px;
+}
+
+/* --- button group ------------------------------------------------------ */
+.btn-group {
+  display: inline-flex;
+}
+.btn-group > .btn {
+  border-right-width: 0;
+}
+.btn-group > .btn:last-child { border-right-width: var(--bd); }
+.btn-group > .btn:hover { position: relative; z-index: 1; }

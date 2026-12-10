@@ -1,0 +1,74 @@
+/* ==========================================================================
+   AEON COMPONENT UI KIT / base / typography
+   ========================================================================== */
+
+/* --- headings: Chakra Petch, uppercase, tracked, never large --------- */
+.h1, .h2, .h3, .h4 {
+  font-family: var(--font-core);
+  font-weight: 600;
+  line-height: var(--lh-tight);
+  letter-spacing: 0.02em;
+  color: var(--fg-1);
+}
+
+.h1 { font-size: var(--fs-24); letter-spacing: var(--tr-wide); text-transform: uppercase; }
+.h2 { font-size: var(--fs-18); letter-spacing: 0.10em; text-transform: uppercase; }
+.h3 { font-size: var(--fs-13); letter-spacing: 0.08em; text-transform: uppercase; }
+.h4 { font-size: var(--fs-11); letter-spacing: var(--tr-caps); text-transform: uppercase; color: var(--fg-2); }
+
+/* --- body copy -------------------------------------------------------- */
+.p {
+  font-family: var(--font-ui);
+  font-size: var(--fs-12);
+  line-height: var(--lh-prose);
+  color: var(--fg-2);
+  max-width: 62ch;
+}
+.p + .p { margin-top: var(--sp-3); }
+.p strong { color: var(--fg-1); font-weight: 600; }
+.p em { color: var(--fg-1); font-style: normal; border-bottom: 1px solid var(--line-3); }
+.p code {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  color: var(--blue-hi);
+  background: var(--blue-ghost);
+  padding: 0 3px;
+}
+
+/* --- page header: one section identity per view -----------------------
+   Sits above the panel grid, never inside it. A header that owns a grid row
+   takes a share of the free height when a view fills the window, which opens
+   a gap between the label and the thing it labels.
+   ---------------------------------------------------------------------- */
+.page-hd { padding: var(--sp-2) var(--frame) 0; background: var(--void); }
+[data-gutter="1"] .page-hd { padding-left: 0; padding-right: 0; }
+
+.sec {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-3);
+  padding: var(--sp-4) var(--sp-4) var(--sp-3);
+  border-bottom: var(--bd) solid var(--line);
+  background: var(--void);
+}
+.sec-id {
+  font-family: var(--font-mono);
+  font-size: var(--fs-10);
+  color: var(--blue);
+  letter-spacing: 0.06em;
+}
+.sec-name {
+  font-family: var(--font-core);
+  font-size: var(--fs-11);
+  font-weight: 600;
+  letter-spacing: var(--tr-wide);
+  text-transform: uppercase;
+  color: var(--fg-1);
+}
+.sec-note {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: var(--fs-9);
+  color: var(--fg-4);
+  letter-spacing: 0.04em;
+}

@@ -1,0 +1,75 @@
+/* ==========================================================================
+   AEON COMPONENT UI KIT / components / badge + tag + status
+   ========================================================================== */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 14px;
+  padding: 0 4px;
+  border: var(--bd) solid var(--line-2);
+  background: transparent;
+  font-family: var(--font-core);
+  font-size: var(--fs-9);
+  font-weight: 600;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  line-height: 1;
+  color: var(--fg-2);
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+.badge .dot { width: 4px; height: 4px; }
+
+.badge--up    { color: var(--green);  border-color: rgba(184, 255, 61, 0.40);  background: var(--green-dim); }
+.badge--down  { color: var(--red);    border-color: rgba(255, 59, 78, 0.40);   background: var(--red-dim); }
+.badge--warn  { color: var(--orange); border-color: rgba(255, 138, 31, 0.40);  background: var(--orange-dim); }
+.badge--info  { color: var(--blue);   border-color: rgba(46, 123, 255, 0.40);  background: var(--blue-dim); }
+.badge--priv  { color: var(--gold);   border-color: rgba(255, 197, 61, 0.40);  background: var(--gold-dim); }
+.badge--mute  { color: var(--fg-3);   border-color: var(--line); }
+.badge--solid { color: var(--fg-inv); background: var(--fg-1); border-color: var(--fg-1); }
+
+/* square swatch used for severity, no text */
+.sev {
+  width: 3px;
+  align-self: stretch;
+  flex: 0 0 auto;
+  background: var(--fg-4);
+}
+.sev--up   { background: var(--green); }
+.sev--down { background: var(--red); }
+.sev--warn { background: var(--orange); }
+.sev--info { background: var(--blue); }
+
+/* --- inline status pill ------------------------------------------------ */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-9);
+  letter-spacing: 0.04em;
+  color: var(--fg-2);
+  white-space: nowrap;
+}
+.status .dot { width: 5px; height: 5px; }
+.status--live  { color: var(--green); }
+.status--warn  { color: var(--orange); }
+.status--dead  { color: var(--red); }
+
+/* --- counter / kpi chip ------------------------------------------------ */
+.chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--sp-1);
+  height: 16px;
+  padding: 0 var(--sp-2);
+  border: var(--bd) solid var(--line);
+  font-family: var(--font-mono);
+  font-size: var(--fs-9);
+  color: var(--fg-3);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.chip b { color: var(--fg-1); font-weight: 500; }

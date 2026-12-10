@@ -1,0 +1,37 @@
+/* ==========================================================================
+   AEON COMPONENT UI KIT / components / stat-row
+   Key/value rows for a numeric column: account, agent, any inspector.
+   24px per row, tabular numerals, hairline between. No zebra, no card,
+   no icon — the number is the interface.
+   ========================================================================== */
+
+.statrow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  height: 24px;
+  padding: 0 var(--sp-3);
+  border-bottom: var(--bd) solid var(--line);
+}
+.statrow:last-child { border-bottom: 0; }
+
+.statrow-k {
+  font-family: var(--font-mono);
+  font-size: var(--fs-9);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--fg-4);
+  white-space: nowrap;
+}
+.statrow-v {
+  font-family: var(--font-mono);
+  font-size: var(--fs-11);
+  font-variant-numeric: tabular-nums slashed-zero;
+  color: var(--fg-1);
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* flush variant for rows that sit inside an already-padded body */
+.statrow--flush { padding-left: 0; padding-right: 0; }

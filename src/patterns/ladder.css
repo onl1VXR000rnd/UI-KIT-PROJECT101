@@ -1,0 +1,126 @@
+/* ==========================================================================
+   AEON COMPONENT UI KIT / patterns / depth ladder
+   ========================================================================== */
+
+.ladder { display: flex; flex-direction: column; }
+
+.ladder-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 54px;
+  align-items: center;
+  height: 18px;
+  padding: 0 var(--sp-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-10);
+  font-variant-numeric: tabular-nums slashed-zero;
+  cursor: default;
+  transition: background var(--dur-1) var(--ease-out);
+}
+.ladder-row > i {
+  position: absolute;
+  top: 1px; bottom: 1px; right: 0;
+  width: var(--w, 0%);
+  z-index: 0;
+  pointer-events: none;
+  transition: width var(--dur-3) var(--ease-out);
+}
+.ladder-row > span { position: relative; z-index: 1; }
+.ladder-row .q { text-align: right; color: var(--fg-3); }
+
+.ladder-row.ask .p { color: var(--red); }
+.ladder-row.ask > i { background: var(--red-dim); }
+.ladder-row.bid .p { color: var(--green); }
+.ladder-row.bid > i { background: var(--green-dim); }
+
+.ladder-row:hover { background: var(--s-2); }
+.ladder-row:hover .q { color: var(--fg-1); }
+
+/* mid / spread divider */
+.ladder-mid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  height: 20px;
+  padding: 0 var(--sp-3);
+  margin: 2px 0;
+  border-top: var(--bd) solid var(--line-2);
+  border-bottom: var(--bd) solid var(--line-2);
+  background: var(--s-1);
+  font-family: var(--font-mono);
+  font-size: var(--fs-10);
+  color: var(--fg-1);
+}
+.ladder-mid .lbl { color: var(--fg-4); }
+
+/* --- order ticket ------------------------------------------------------ */
+.ticket { display: flex; flex-direction: column; }
+
+.ticket-side {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--line);
+  border-bottom: var(--bd) solid var(--line-2);
+}
+.ticket-side button {
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  background: var(--s-1);
+  font-family: var(--font-core);
+  font-size: var(--fs-10);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-3);
+  transition: color var(--dur-1) var(--ease-out), background var(--dur-1) var(--ease-out);
+}
+.ticket-side button:hover { background: var(--s-2); color: var(--fg-1); }
+.ticket-side button[aria-pressed="true"]:nth-child(1) {
+  background: var(--green-dim);
+  color: var(--green);
+  box-shadow: inset 0 -2px 0 var(--green);
+}
+.ticket-side button[aria-pressed="true"]:nth-child(2) {
+  background: var(--red-dim);
+  color: var(--red);
+  box-shadow: inset 0 -2px 0 var(--red);
+}
+
+.ticket-body {
+  display: grid;
+  gap: var(--sp-2);
+  padding: var(--sp-3);
+}
+
+.ticket-preview {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px var(--sp-3);
+  padding: var(--sp-2) var(--sp-3);
+  border-top: var(--bd) solid var(--line);
+  background: var(--s-sunken);
+  font-family: var(--font-mono);
+  font-size: var(--fs-10);
+}
+.ticket-preview dt { color: var(--fg-4); }
+.ticket-preview dd {
+  margin: 0;
+  text-align: right;
+  color: var(--fg-1);
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+.ticket-preview dd.warn { color: var(--orange); }
+
+.ticket-ft {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+  border-top: var(--bd) solid var(--line-2);
+  background: var(--s-1);
+}

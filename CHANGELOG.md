@@ -1,0 +1,72 @@
+# Changelog
+
+## 0.3.0 — "OPERATOR"
+
+`blueprint.html` was the prototype. This release promotes it into the kit and merges it
+into `index.html`. One page, six views, one writer per piece of state.
+
+### Added
+- **Six views in one page.** `01 Console`, `02 Components`, `03 Patterns`, `04 Tokens`,
+  `05 Spec`, `06 Trading OS`. `Ctrl+1`…`Ctrl+6`, hash-linkable (`#redesign`), CSS-driven
+  via `body[data-view]` so it degrades without JS.
+- **New primitives:** `strip` (context bar), `gauge`, `statrow`, `cred` / `cred2`,
+  `splitbar`, `closegrid`, `grid4`, `bd-col`, and the `is-armed` button state.
+- **Third skin: EXTREME GRAYSCALE** — token remap, not `filter: grayscale(1)`. Hazard
+  becomes an inverted block; severity gets three lanes (fill / dash / tint).
+- **Gutter axis** (`data-gutter` 1 / 8 / 12 / 16) separate from density. `1` reproduces the
+  v0.1 welded seam exactly.
+- **Self-hosted fonts** — Barlow, Chakra Petch, JetBrains Mono as local woff2. No CDN.
+- `docs/PLAN-v0.2.md` — panel mapping, primitive contracts, phase order.
+
+- **`page-hd`** — section identity lives above the panel grid, not in it.
+- **`view-end`** — one closing rule per view so the scroll has an end.
+- **`06 Trading OS` fills the monitor.** Catalog views end with their content; a screen
+  view owns the window and puts spare height inside the panels.
+- **Patterns view** gained *Armed action* (live two-step demo) and *Panel anatomy*.
+
+### Fixed
+- **Header nav 02–05 were dead buttons.** No handler, no destination, no content. All six
+  now resolve.
+- **Panels had no negative space.** `.workspace` used `gap: 1px` as the hairline seam, so
+  panels were designed to touch. Gutter is now its own token; `--seam` stays inside panels.
+- **Skin toggle was binary.** `core.js` flipped `aeon ↔ redshift`, which silently deleted
+  any third skin. Replaced with a three-way writer.
+- **Duplicate clock.** `core.js` and the blueprint each ran their own interval. One now.
+- **`AEON.*` referenced before assignment** during synchronous boot. Methods attach to a
+  local `api` object that is returned, so the namespace is safe at boot time.
+- Docs and keycaps led with `⌘`; the reference platform is Windows 11, so `Ctrl`.
+- **Keyboard panel was silently clipping.** `.panel-bd` is a scroll container, so its
+  min-content height is 0 and the row never grew to fit nine shortcuts. `panel--fit`
+  opts a panel out of that squeeze.
+- **Section headers stole height from panels** when a view filled the window; they are
+  page chrome now.
+- Surface swatch edges lifted to 14% white — the darkest steps read as empty cells.
+
+### Still outstanding
+- **The grid is not virtualized.** `06 Trading OS` uses a plain `<table>` with 6 dummy
+  rows. The contract is written (fixed 22px rows, ~70 DOM nodes, 10k @60fps) but not built.
+- `log` sticky filter and follow-tail are UI-only.
+- `command-input` (the slash-command textarea) is deliberately unbuilt — it needs a
+  behaviour spec, not styling.
+
+---
+
+## 0.1.0 — initial
+
+### Added
+- Token layer: colour (7 surfaces, 4 text, 6 accents × 3 stops), type, space/density, motion.
+- Two skins: **AEON** (standard) and **REDSHIFT** (long-wavelength monochrome).
+- Base: reset, chrome (scrollbars, selection, focus), typography utilities.
+- Components: panel, app bar, context bar, status bar, button, form (input, select,
+  textarea, stepper, checkbox, radio, switch, range), badge, chip, status, tabs, segmented,
+  table, delta, meter, segmented gauge, sparkline, KPI, alert, event log, toast,
+  modal, command palette, dropdown menu, tooltip, keyboard map.
+- Patterns: 24-column welded workspace shell, positions blotter, depth ladder, order ticket.
+- JS: `core.js` (toast, overlay + focus trap, palette with filter and arrow keys, tabs,
+  segmented, density/scale/skin switchers, UTC + UTC+3 clock, row selection, copy).
+- Docs: DECISIONS, COLOR, TYPE, DENSITY, KEYBOARD.
+
+### Known limits
+- Lab demo only. The blotter simulator is fake data on a 1.1s timer.
+- No virtualised grid yet — the table is fine to ~200 rows, not 5,000.
+- Palette icons are text glyphs, not an icon set.
