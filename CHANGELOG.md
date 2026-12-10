@@ -1,5 +1,47 @@
 # Changelog
 
+## Unreleased — v0.5.0 "SOUL"
+
+Planned. Nothing below is built yet: `docs/PLAN-v0.5.0.md` is the scope,
+`docs/INTAKE-panels-v18.md` is the intake worksheet, `docs/SOUL.md` is the design
+constitution. All three are awaiting sign-off.
+
+### Added
+- **Scope: five panels** from `tradingos-ui-kit-panels-v18.html` — balance readout,
+  P&L matrix, order ticket, timeframe strip, telemetry log. The log is promoted from
+  the mock's `PREVIEW ONLY` aid to a component with a contract.
+- `docs/SOUL.md` — the design constitution. Military structure, modern-CRM rhythm,
+  cyber as data accent only.
+- `docs/VERSIONING.md` — what counts as breaking for a library whose API is pixels.
+- `docs/PARKED-chart.md` — the price chart, scoped and parked. Not in this release.
+
+### Changed
+- Composition expressed as `fr` ratios from the mock's measured widths, replacing
+  fixed `calc()` widths. Type stays token-fixed; the grid is fluid.
+- Token intake normalized at `k = 1.0864`, anchored on data text (`13.5u → --fs-11`).
+
+### Removed
+- Two export artifacts from the mock: `calc(u*21.4896 + 3.696px + 0.4mm)` and
+  `calc(u*329.5072 + 56.672px)`.
+
+---
+
+## 0.4.0 – 0.4.2 — RETIRED, never released
+
+Three releases built from an Illustrator export, each correcting the previous.
+Rejected wholesale: the mock's export pixels were used as CSS pixels, and four
+blocks swallowed the page. No tag exists in this repository. These numbers are
+never reissued. See `docs/JURISDICTION.md` §1.
+
+---
+
+## 0.3.1 — build integrity
+
+- `dist/aeon.css` is now linked with a content hash, so the page cannot claim a
+  stylesheet it is not loading. Build stamp is the real commit, not a placeholder.
+
+---
+
 ## 0.3.0 — "OPERATOR"
 
 `blueprint.html` was the prototype. This release promotes it into the kit and merges it
