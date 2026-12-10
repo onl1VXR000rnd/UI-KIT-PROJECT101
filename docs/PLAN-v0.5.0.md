@@ -1,0 +1,377 @@
+# PLAN — v0.5.0 "SOUL"
+
+Implementation plan for adopting `panels-v18` into the kit. Written against
+`INTAKE-panels-v18.md` (the `k` sheet) and `SOUL.md` (the constitution).
+
+**Status: plan only. No CSS written. Blocked on D1–D5 in the intake.**
+**Scope: five panels, no chart.** The chart is parked (`PARKED-chart.md`).
+
+---
+
+## 0. Shape of the release
+
+Six phases, each independently revertable, each ending in a working `./build.sh`.
+Order is not preference — it is dependency:
+
+```
+P0  decisions + amendments         docs only, no pixels
+P1  tokens                         colour, type, space, motion   ← everything depends on this
+P2  surfaces + panel chrome        the frame everything sits in
+P3  new components                 matrix, hero readout, order ticket
+P4  log                            the fifth panel, promoted from preview aid
+P5  composition                    fr ratios replace fixed widths
+P6  hardening                      a11y, destructive arming, verification
+```
+
+No phase depends on a chart, and no phase leaves room for one to be bolted on later.
+The chart, when it exists, gets its own phase and its own release.
+
+If P1 is wrong, P2–P5 are wasted. That is why the intake gates it.
+
+---
+
+## P1 — Tokens
+
+### 1.1 Colour (`src/tokens/color.css`)
+
+**Neutralise the ladder.** Navy-tinted surfaces are cyber in the structural layer.
+
+| Token | now | proposed | note |
+|---|---|---|---|
+| `--void` | `#010108` | `#050506` | page |
+| `--s-sunken` | `#02020A` | `#000000` | input wells — true black is correct on OLED |
+| `--s-0` | `#04040E` | `#0A0A0C` | panel |
+| `--s-1` | `#0A0A1E` | `#101012` | header |
+| `--s-2` | `#10102B` | `#17171A` | hover |
+| `--s-3` | `#17173C` | `#1F1F23` | active |
+| `--s-4` | `#1E1E4A` | `#28282D` | overlay |
+| `--line` | `rgba(140,150,200,.14)` | `rgba(200,205,215,.13)` | cool grey, not cool blue |
+| `--fg-1` | `#E6E8F5` | `#EDEDF0` | still not white |
+| `--fg-2` | `#A2A9C7` | `#A8A8B0` | |
+| `--fg-3` | `#7A81A6` | `#7E7E88` | |
+| `--fg-4` | `#4E5474` | `#4E4E57` | decorative only |
+
+Accents unchanged except one decision (D2): `--green` stays `#B8FF3D` or becomes
+`#1EE600`. Nothing else moves. Six accents, six jobs.
+
+**Redshift and grayscale must be re-derived**, not patched. Both are token remaps of
+the ladder, so both inherit the neutralisation. Grayscale's `--green: #FFFFFF` /
+`--red: #7A7A7A` luminance split still holds against a neutral ladder — verify with
+the contrast script before committing.
+
+Add: `--sel` moves from `rgba(46,123,255,.30)` to `rgba(255,255,255,.14)` — on a
+neutral ladder a blue selection tint reintroduces hue where it is not a signal.
+
+### 1.2 Type (`src/tokens/type.css`)
+
+The intake sheet proves every size in the mock lands on the existing ladder within
+5%. **No new sizes.** The ladder does not change. What changes:
+
+- Add `--fs-13` to the documented ladder table in `TYPE.md` (it exists, it is just
+  undocumented).
+- Add `--fs-32` to the anchor table in `JURISDICTION.md` §5 as the *readout* ceiling
+  (currently only `--fs-44` account hero and `--fs-18` panel hero are listed, which
+  is why 32.6px looked like an overflow).
+- `.num` gains `font-feature-settings: "tnum" 1, "zero" 1, "ss01" 1` only if the
+  chosen mono has `ss01`; JetBrains Mono does not need it. Leave alone.
+
+**Families (D3).** The mock loads three families from Google Fonts: Chakra Petch
+(already ours), Orbitron, Share Tech Mono. `DECISIONS.md` #16 requires self-hosted
+woff2; a CDN link also breaks offline. Recommendation: **retire Orbitron and Share
+Tech Mono.**
+
+| Family | Verdict | Reason |
+|---|---|---|
+| Chakra Petch | keep | already the kit's core + display |
+| Barlow | keep | UI prose |
+| JetBrains Mono | keep | data numerals, tabular, 3 weights |
+| Orbitron | **retire** | geometric display face, no tabular figures, designed for ≥24px; the mock uses it at 11px where its wide caps collapse. `Chakra Petch 600` does the same job at every size |
+| Share Tech Mono | **retire** | single weight (400) — hierarchy impossible; the mock uses it for the BUY/SELL price line where weight is the only way to separate price from lot |
+
+If you want Orbitron kept for exactly one role — the `BUY`/`SELL` word at `--fs-18` —
+that is defensible and cheap: one subset, `latin`, 600 only, ~8KB. It must not touch
+a numeral. Say the word and I will self-host it as `--font-display-alt`.
+
+### 1.3 Space (`src/tokens/space.css`)
+
+`k` quantizes cleanly. Two changes:
+
+- `--gutter` default `8px → 8px`. **No change.** The mock's 9px gutter maps to 8 and
+  SOUL §4 says air belongs between blocks — the mock has 9px, which is 8. Keep 8.
+  Offer `[data-gutter="16"]` as the "separate instruments" preset and use it in the
+  cockpit composition.
+- Add `--panel-pad: var(--sp-6)` as a named token. The mock's panel padding is 14u
+  and 18u — two values for one role, which is how drift starts.
+
+### 1.4 Motion (`src/tokens/motion.css`)
+
+| mock | → token |
+|---|---|
+| `.15s` ×10 | `--dur-2` 120ms |
+| `.12s` ×5 | `--dur-1` 80ms |
+| `.08s` ×1 | `--dur-1` 80ms |
+| `.5s` flash ×2 | `--dur-4` 300ms |
+
+No new durations. The flash medium changes (§P3.2), not the timing.
+
+---
+
+## P2 — Surfaces and panel chrome
+
+### 2.1 Panel (`src/components/panel.css`)
+
+The mock draws no chrome. Per `JURISDICTION.md` §4 that is silence, so the contract
+stands — with one named variant:
+
+```css
+/* Named variant, JURISDICTION §8. Applies to: balance readout only.
+   Reason: a single figure under a 32px hero. A 24px header above it would be a
+   second title for the same word. */
+.panel--chromeless > .panel-bd { padding: var(--sp-6); }
+.panel--chromeless::before,
+.panel--chromeless::after { display: none; }
+```
+
+Everything else keeps header, ticks, footer, `:focus-within` gold ring.
+
+### 2.2 Elevation, without shadow
+
+Three carriers, already in the kit, now used deliberately:
+
+1. ladder step between `--void` and `--s-0` — raise the gap from 1.03:1 to ~1.5:1
+   by darkening `--void` to `#050506` while `--s-0` stays `#0A0A0C`. Measured, not
+   eyeballed: run the contrast script, target 1.4–1.6:1 between adjacent surfaces.
+2. `--line` hairline on every panel edge. Non-negotiable — it is what makes a panel
+   a frame instead of a region.
+3. header sheen, 2.2% white, unchanged.
+
+No `box-shadow` outside the three glow states. No blur anywhere.
+
+---
+
+## P3 — New components
+
+Three, in dependency order. Each is its own commit (`JURISDICTION.md` §9).
+
+### 3.1 `src/components/matrix.css` — the P&L matrix
+
+Not a table, not a card grid: a **fixed-ratio matrix of label/value pairs** with
+hairline rules, designed to be scanned, not read.
+
+```
+.matrix            grid, rows separated by --line, no outer border
+.matrix__cell      label (--fs-9, --fg-3, 500) over value (--fs-13, --fg-1, 600)
+.matrix__cell--up  value takes --green + ▲
+.matrix__cell--down value takes --red + ▼
+.matrix__strip     the footer row of icon+label+value items
+```
+
+Three rules that are not optional:
+
+- **Value outranks label.** Always. `--fs-13` vs `--fs-9`, `--fg-1` vs `--fg-3`.
+  This is the fix for §4.3 of the intake.
+- Sign glyph and arrow are **always** present alongside colour. `DECISIONS.md` #5.
+- Cells are `min-width: 0` and values are `.num`. A matrix that reflows its columns
+  when a number gains a digit is not a matrix.
+
+Empty state: `—`, not `0`. A zero is a measurement; a dash is an absence.
+
+### 3.2 `src/components/readout.css` — the hero figure
+
+```
+.readout          --fs-32, --font-mono, .num, --fg-1
+.readout__label   --fs-9, --fg-3, uppercase, --tr-caps
+.readout__row     3-up sub-readouts, --fs-15
+.readout--accent  value takes --blue (balance only — it is the account, not a delta)
+```
+
+Flash on change: `background-color: var(--flash-up)` for `--dur-4`, then decay.
+**Not** `text-shadow`. `DECISIONS.md` #9 amended per `SOUL.md` §9 — the amendment
+narrows the rule (no glow on text ≤ `--fs-13`) rather than widening it.
+
+`data-len` is deleted. One size. If the string overflows, `money()` compacts at 1e4.
+
+### 3.3 `src/patterns/order-ticket.css` — the command pad
+
+The largest new surface, and the one with the most to lose.
+
+```
+.ticket                grid: header / size / side / presets / commit
+.ticket__mode          .badge (MTD)
+.ticket__size          label + log-scale range + value
+.ticket__side          BUY / SELL — --ctl-h-lg × 2, price line in --fs-10 mono
+.ticket__presets       three selects, kit form contract
+.ticket__commit        CLOSE BUY · CLOSE ALL · CLOSE SELL — armed
+```
+
+Four specifics from the mock worth keeping, because they are genuinely good:
+
+1. **Logarithmic lot slider**, 0.01 → 10 over 1000 positions, snapping to 0.01 below
+   1 lot and 0.1 above. Keep exactly. It is the right interaction for position size.
+2. **Arrow keys step one lot, not one slider position.** Keep. This is the detail
+   that separates a trading control from a web slider.
+3. **Margin rejection before the order is placed**, with an emitted event. Keep, and
+   make it a first-class state: `aria-invalid` on the size field, `.ticket--reject`.
+4. **Prices on the BUY/SELL buttons** including the lot. Keep — the operator should
+   never have to look away from the button they are about to press.
+
+Three that must change:
+
+| mock | problem | fix |
+|---|---|---|
+| Filter row (`ALL PNL / PROFIT / LOSS`) inside the ticket | a view filter silently changes what `CLOSE ALL` closes | remove from the ticket (D4). If kept, it belongs to a positions table |
+| `CLOSE ALL` fires on one click | `DECISIONS.md` #15 | two-step arm with count + P&L on the button, 3s timeout |
+| `#821800` range fill, `#FF3000` thumb | orange and red-orange doing interaction | `--blue-dim` fill, `--blue-hi` thumb |
+
+The armed state uses the existing contract: `.panel--armed` box-shadow plus the
+button's own `--glow-armed`. One glow, one element, one moment.
+
+---
+
+## P4 — The log, as a fifth component
+
+In the mock the telemetry log is a preview aid with a comment saying a developer may
+delete it. It is now a component, so it gets a contract instead of a comment.
+
+`src/components/log.css`:
+
+```
+.log              flex column, height locked to --log-rows × --log-row-h
+.log__row         grid: time (mono, --fs-10, --fg-4) | text (--fs-11, --fg-3)
+.log__row--warn   text --orange
+.log__row--crit   text --red
+.log__row--ok     text --green
+```
+
+Five rules, each earned from the mock's own bugs:
+
+1. **The log never sizes its container.** The mock gets this right with
+   `flex: 0 0 calc(6.4em + 18px)` and a `@media (max-width:1910px)` patch to stop it
+   stretching the ticket. Express the height as `--log-rows: 4` × `--log-row-h`, and
+   delete the media query. A log that grows is a log that pushes the ticket around.
+2. **Newest first, and drop the tail.** Already correct in the mock
+   (`prepend` + `lastElementChild.remove()`). Keep.
+3. **`role="log"`, `aria-live="polite"`, `aria-relevant="additions"`.** The mock has
+   `role="log"` and `aria-live="polite"` — good. Add `aria-relevant` so removing a
+   row does not re-announce the whole region.
+4. **Timestamps are `--font-mono`, tabular, and never localised into a wider string.**
+   `toLocaleTimeString("en-GB")` gives `HH:MM:SS`; keep it, and cache the formatter.
+5. **Severity is a class, not a colour string.** The mock builds messages by string
+   concatenation and colours them not at all — every line is `--fg-3`, so a rejected
+   order looks like a filled order. `emit()` already carries the event name; map it
+   to a severity class at the call site.
+
+The event bus becomes the log's only input: `tos:*` → `aeon:*`, and the log subscribes
+to the bus rather than being called directly. That is what makes it a component rather
+than a debug window.
+
+### Parked: the chart
+
+Not in this plan. `PARKED-chart.md` holds the scope (100 candles, looping, seeded),
+the SVG-vs-canvas reasoning, and the reason the first draft of this plan was wrong:
+**a UI kit ships specimens, not engines.** Revisit only when asked.
+
+## P5 — Composition
+
+The measured proportions become `fr`. `JURISDICTION.md` §3 gives the grid to the kit,
+but the *ratio* between blocks is composition and belongs to the mock — and you have
+already measured it.
+
+```css
+.cockpit-row {
+  display: grid;
+  grid-template-columns:
+    minmax(280px, 1.60fr)   /* balance  */
+    minmax(520px, 3.10fr)   /* pnl      */
+    minmax(520px, 3.08fr)   /* ticket   */
+    minmax(320px, 1.97fr);  /* tf + log */
+  gap: var(--gutter);
+  padding: var(--frame);
+}
+```
+
+The `fr` numbers are the mock's own widths divided by 190 — nothing invented:
+
+```
+balance 303.8 → 1.60    pnl 590.6 → 3.11
+cmd     585.0 → 3.08    side 375.0 → 1.97
+```
+
+**Why `fr` and not 12-column spans.** Spans quantize: 2/4/4/2 makes the balance panel
+38% too wide and the side column 12% too narrow at 2560. `fr` scales the row uniformly
+(+7% at 2048, +35% at 2560), so no block gains relative to another and the hierarchy
+you designed survives the wider screen. Spans are right for the catalog view, where
+blocks are independent; they are wrong for a composed cockpit, where the ratio *is*
+the design.
+
+Type does not scale with the row. `--fs-*`, `--ctl-h`, `--row-h` are fixed, so a
+wider panel shows **more cells, not bigger text**. That is the rule that lets the
+grid be fluid without breaking `JURISDICTION.md` §7 check 4.
+
+**Delete the `@media (max-width:1910px)` block.** `DECISIONS.md` #7 — desktop only,
+no breakpoints. The `minmax` floors are a floor, not a breakpoint. Verify at four
+widths (1280 / 1440 / 1920 / 2560): horizontal overflow 0, no `flex-wrap` anywhere.
+
+---
+
+## P6 — Hardening
+
+| Item | Where | Check |
+|---|---|---|
+| `user-select: none` removed from panels | `reset.css` | prices copyable |
+| Dropdown rebuilt on the form contract | `form.css` | `aria-expanded`, arrows, Escape returns focus |
+| Timeframe strip: `role="group"` + `aria-pressed` | `tabs.css` | no orphan `tablist` |
+| Focus ring gold everywhere | `chrome.css` | `--focus: var(--gold)` |
+| `aria-live` off on ticking values | `js/core.js` | screen reader does not announce a price 75×/min |
+| Destructive arming | `order-ticket` | two-step, 3s, count on button |
+| One rAF scheduler for all renders | `js/core.js` | replaces `setInterval` per panel |
+| Cached `Intl.NumberFormat` | `js/core.js` | no per-tick formatter allocation |
+| Event bus renamed `tos:*` → `aeon:*` | `js/core.js` | one namespace |
+| Cloudflare beacon stripped | — | the mock carries two; they are artefacts of saving the page |
+
+### Verification (all four must pass, `JURISDICTION.md` §7)
+
+1. no overflow — 4 widths × 6 views, overflow 0, JS errors 0
+2. type assertions — computed `font-size` matches the `k` sheet, measured
+3. **neighbour test** — the P&L matrix sits next to the kit's own table; its type
+   must be within one step. This is the check that would have caught v0.4.2
+4. zoom invariance — 75/100/125 must not move type
+
+Plus one the intake adds: **contrast assertions** on every text/surface pair, target
+4.5:1 for data, 3:1 for labels ≥ 18px. The mock has three failures (§3.2).
+
+---
+
+## Order of work, if you say go
+
+| # | Phase | Deliverable | Gate |
+|---|---|---|---|
+| 1 | P0 | amendments to #3, #9, #10, #13 + `SOUL.md` ratified | your sign-off |
+| 2 | P1.1 | neutral ladder + 2 skins re-derived | contrast script green |
+| 3 | P1.2–1.4 | type/space/motion quantized | `k` sheet committed as the test fixture |
+| 4 | P2 | panel + `.panel--chromeless` | neighbour test on the balance panel |
+| 5 | P3.1 | matrix | its own commit |
+| 6 | P3.2 | readout | its own commit |
+| 7 | P3.3 | order ticket | its own commit, armed state tested |
+| 8 | P4 | log component | height-lock holds; bus is its only input |
+| 9 | P5 | cockpit row, `fr` ratios | 4 widths, 0 overflow, ratios within 1% |
+| 10 | P6 | hardening | all four verification checks |
+| 11 | — | `./build.sh` three `ok`, tag `v0.5.0` | annotated, with hash |
+
+No long pole. **P1 is one sitting; P2–P3 are three; P4–P5–P6 are half a day each.**
+The release is roughly a week of work, and every phase ends in something you can look
+at. That is the practical dividend of parking the chart: no phase is a research
+project.
+
+---
+
+## What I will not do without an explicit yes
+
+- Write a line of CSS before D1–D5 are answered
+- Build a chart, in any version, unless asked in that version
+- Add a seventh accent
+- Add a font size to the ladder
+- Add a dependency
+- Ship `CLOSE ALL` as a single click
+- Reissue `0.4.0`
+- Replace your measured composition with a span quantization that changes the ratios
