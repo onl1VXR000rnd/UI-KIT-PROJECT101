@@ -63,7 +63,7 @@ aeon-ui-kit/
 │   ├── components/         button · form · table · panel · strip · cred · rail · …
 │   ├── patterns/           shell · blotter · ladder
 │   └── js/                 core.js (library) · lab.js (demo only)
-├── docs/                   DECISIONS · COLOR · TYPE · DENSITY · KEYBOARD · PLAN-v0.2
+├── docs/                   DECISIONS · JURISDICTION · COLOR · TYPE · DENSITY · KEYBOARD · PLAN-v0.2
 └── CHANGELOG.md
 ```
 
@@ -96,6 +96,10 @@ All four persist to `localStorage` when the page is served over http(s). On `fil
 browser blocks storage, so they reset on reload — the controls still work, they just forget.
 
 Scope, panel mapping and phase order: [`docs/PLAN-v0.2.md`](docs/PLAN-v0.2.md).
+
+Who owns what when a mock and this kit disagree — including the normalization procedure
+that turns a drawing into dimensions, and the verification that replaces "it matches the
+crop": [`docs/JURISDICTION.md`](docs/JURISDICTION.md).
 
 Edit `src/`, then:
 
