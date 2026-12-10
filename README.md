@@ -7,6 +7,12 @@ A UI kit for interfaces that are used, not demoed. Built for AEON‑LTX Trading 
 
 > Zero radius. Zero shadow. One accent per job. Nothing decorative.
 
+## Live preview
+
+| Project | Description | Live Preview |
+|---|---|---|
+| AEON Component UI Kit | Interactive component lab with six views and three skins. | <a href="https://onl1vxr000rnd.github.io/UI-KIT-PROJECT101/" target="_blank" rel="noopener noreferrer">▶ Open Live Preview</a> |
+
 ---
 
 ## Why this exists
