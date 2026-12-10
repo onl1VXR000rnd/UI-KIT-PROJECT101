@@ -2,9 +2,9 @@
 
 ## Unreleased — v0.5.0 "SOUL"
 
-Planned. Nothing below is built yet: `docs/PLAN-v0.5.0.md` is the scope,
-`docs/INTAKE-panels-v18.md` is the intake worksheet, `docs/SOUL.md` is the design
-constitution. All three are awaiting sign-off.
+Scope signed off 2026-12-11. **Nothing below is built yet** — implementation starts
+at P0 (`docs/PLAN-v0.5.0.md`). Signed: `k = 1.0864`, `SOUL.md`, C1–C11.
+Record: `docs/INTAKE-panels-v18.md` §9.
 
 ### Added
 - **Scope: five panels** from `tradingos-ui-kit-panels-v18.html` — balance readout,
@@ -13,18 +13,24 @@ constitution. All three are awaiting sign-off.
 - `docs/SOUL.md` — the design constitution. Military structure, modern-CRM rhythm,
   cyber as data accent only.
 - `docs/VERSIONING.md` — what counts as breaking for a library whose API is pixels.
-- `docs/PARKED-chart.md` — the price chart, scoped and parked. Not in this release.
+- `docs/PARKED.md` — two parked components: the price chart (§1) and the advanced
+  log (§2). Neither is in this release, neither has a date.
 - `docs/PANEL-FRAME.md` — the frame contract for all five panels. Every panel gets
   header, ticks, footer and focus ring; `.panel--chromeless` does not exist.
 - `.panel-ft--cells` + `--panel-ft-lg` (44px) — a footer that holds standing facts.
 - `--font-command` — Orbitron, self-hosted, bounded to imperative words. Never a
   numeral: its digits differ 2.1× in advance width and it carries no `tnum`.
+- `src/components/log.css` — telemetry, promoted from the mock's `PREVIEW ONLY` aid.
+  Depth is **locked at 4 rows × 18px = 72px**; a hundred events produce four rows and
+  the fifth evicts the first. One line per row, ellipsis, no buffer, no scroll.
 
 ### Changed
 - Composition expressed as `fr` ratios from the mock's measured widths, replacing
   fixed `calc()` widths. Type stays token-fixed; the grid is fluid.
 - Token intake normalized at `k = 1.0864`, anchored on data text (`13.5u → --fs-11`).
 - `--green` `#B8FF3D` → `#6AFF00`; the surface ladder neutralised (navy cast removed).
+- Telemetry header meta `4 / 200` → `4 ROWS` (there is no 200-line buffer), footer
+  `AUTOSCROLL ON` → `NEWEST FIRST` (nothing scrolls when the newest row is on top).
 
 ### Removed
 - Two export artifacts from the mock: `calc(u*21.4896 + 3.696px + 0.4mm)` and

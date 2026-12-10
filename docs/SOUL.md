@@ -5,8 +5,8 @@ The design constitution for AEON Component UI Kit. This file answers **why**.
 wins until it is formally amended — SOUL does not get to override a numbered lock
 by being more eloquent.
 
-Status: **draft, awaiting ratification.** Nothing in `src/` may cite this file
-before it is signed.
+Status: **RATIFIED 2026-12-11.** Signed before the first line of v0.5.0 CSS, so it
+binds the release rather than describing it afterwards. Amendments follow §9.
 
 ---
 

@@ -2,7 +2,8 @@
 
 Worksheet and verdicts for the four-panel mock. One mock, one sheet, one `k`.
 
-**Status: scope and decisions final. `k` proposed, not signed. No CSS written.**
+**Status: FINAL — signed 2026-12-11. `k = 1.0864` signed. No CSS written.**
+Sign-off record: §9. This worksheet is closed; implementation starts at P0.
 Source: 34.462 byte, 408 baris, 4 panel + 1 log (promoted to a fifth component).
 Target release: **v0.5.0**.
 Owner of composition: **mock**. Owner of scale, chrome, state: **kit** (`JURISDICTION.md` §3).
@@ -36,7 +37,7 @@ The mock is four panels and no price chart, and that is the scope.
 | 4 | Timeframe strip | yes |
 | 5 | Telemetry log | yes — **promoted** from `PREVIEW ONLY` to a real component |
 
-The chart is a **future plan, parked** (`docs/PARKED-chart.md`). It is not a gap in
+The chart is a **future plan, parked** (`docs/PARKED.md` §1). It is not a gap in
 this composition and it is not a missing sixth column. It is a component that will
 be built when it is asked for, and until then the kit is complete without it.
 
@@ -113,6 +114,10 @@ k        = 11 ÷ 10.125 = 1.0864
 ```
 
 `k = 1.0864`. One value, whole sheet.
+
+> **Signed 2026-12-11.** Every conversion in `PLAN` P1.2 uses this factor. If a later
+> measurement disagrees with it, the measurement is wrong until the sheet is re-derived
+> in public — a silent second `k` is how v0.4.1 happened.
 
 ### 2.1 Ceiling and floor check (step 5)
 
@@ -461,7 +466,7 @@ of elevation.
 
 | # | Decision | Outcome | Date |
 |---|---|---|---|
-| C1 | Chart in v0.5.0? | **No.** Parked to `docs/PARKED-chart.md`. Scope is five panels, no chart | fixed |
+| C1 | Chart in v0.5.0? | **No.** Parked to `docs/PARKED.md` §1. Scope is five panels, no chart | fixed |
 | C2 | Version number | **`0.5.0`.** `0.4.0`–`0.4.2` retired, never reissued. `VERSIONING.md` | fixed |
 | C3 | Telemetry log status | **Promoted** from `PREVIEW ONLY` to the fifth component | fixed |
 | C4 | 661px at 2560 CSS px | **Not a hole.** 149px margin at 2048 (the tuned width); at 2560 the row scales uniformly by 35%. §1.2, §4.5 | fixed |
@@ -476,6 +481,7 @@ of elevation.
 | C8 | Filter row | **deleted from the ticket** | `CLOSE ALL` no longer has a hidden scope. §5.1 |
 | C9 | `CLOSE ALL` | **armed** | two-step, 3s, count and P&L on the button |
 | C10 | Panel frame | **every panel gets a house** — header, ticks, footer, focus ring | `.panel--chromeless` withdrawn; `docs/PANEL-FRAME.md` is now the spec |
+| C11 | Telemetry depth | **exactly 4 rows.** Newest first, oldest dropped | `--log-rows: 4` is a lock, not a knob. No buffer, no scroll, no growth. §7.4 |
 
 ### 7.3 Orbitron: words, never numbers
 
@@ -515,7 +521,54 @@ This is better than retiring Orbitron: you keep the military voice exactly where
 does work — the imperative verbs — and the tabular rule protects itself, because the
 whitelist is defined by grammatical role rather than by size.
 
----
+### 7.4 The log is four rows, and that is a lock
+
+The mock shows four rows because four fitted the frame it was drawn in. That is an
+accident of composition, and an accident is the one thing a component may not inherit.
+So the accident is promoted to a fact:
+
+```
+--log-rows:   4          locked
+--log-row-h:  18px       11px text, 1.63 leading
+body          72px       4 × 18 — divisible by the 2px grid, no fractional row
+```
+
+**Depth is a property of the panel, not of the data.** A hundred events produce four
+rows. The fifth evicts the first, and the DOM never holds more than four.
+
+Credit where it is due: the mock already gets the behaviour right. `LOG_VISIBLE_LINES
+= 4`, `prepend`, then `while (children.length > 4) lastElementChild.remove()` — the
+eviction is correct, and `.tos-log__line` already carries `nowrap` + `text-overflow:
+ellipsis`, so a long message cannot grow a row. Eighteen versions of that file bought
+something real.
+
+What it does not do is connect the number to the box. **"4" is written twice**, in two
+languages that cannot see each other:
+
+```
+JS    LOG_VISIBLE_LINES = 4
+CSS   height: calc(6.4em + 18px)     ← 4 × 1.6em + padding, done by hand
+```
+
+Change one and the other does not follow. Five lines in a four-line box and the fifth
+is clipped with no scrollbar to reveal it; three lines in a four-line box and there is
+a gap above the padding that reads as a rendering bug. The kit's job is not to invent
+the rule, it is to make the rule **single-sourced**: `--log-rows` drives the height,
+and the renderer reads the same number.
+
+Three consequences, all of them in `PANEL-FRAME.md` §3:
+
+| | before (mock) | after |
+|---|---|---|
+| where "4" lives | a JS constant and an em calculation, unlinked | `--log-rows: 4`, one source, height derived |
+| header meta | `4 / 200` — claims a 200-line buffer that does not exist | `4 ROWS` — states the scope, like `USD` and `10 TRADES` do |
+| footer | `AUTOSCROLL ON` — nothing scrolls when the newest row is pinned to the top | `NEWEST FIRST` — the actual standing fact |
+| truncated message | ellipsis, full string unreachable | ellipsis + `title`, so the text is still there on hover |
+
+The row height is the load-bearing part. Four rows of one line each is what makes the
+height statically knowable before any data arrives — and a statically knowable height
+is what lets the side column set the row height for the other three panels
+(`PANEL-FRAME.md` §3).
 
 ---
 
@@ -528,8 +581,28 @@ whitelist is defined by grammatical role rather than by size.
 - [x] Export artifacts identified and scheduled for deletion
 - [x] A11y and destructive-action gaps listed with fixes
 - [x] Scope fixed: five panels, chart parked
-- [x] All ten decisions closed (C1–C10)
+- [x] All eleven decisions closed (C1–C11)
 - [x] Panel frame specified for all five panels (`PANEL-FRAME.md`)
-- [ ] **`k` signed off by you**
-- [ ] `DECISIONS.md` amendments written for #3, #9, #10, #13 (if SOUL is ratified)
-- [ ] `docs/SOUL.md` ratified
+- [x] **`k` signed off** — 2026-12-11
+- [x] `docs/SOUL.md` ratified — 2026-12-11
+- [ ] `DECISIONS.md` amendments written for #3, #9, #10, #13 — P0, first task of implementation
+
+---
+
+## 9. Sign-off
+
+Recorded 2026-12-11, before any CSS. Everything below is a precondition that has been
+met, not a plan that has been approved in principle.
+
+| Signed | What it means | Where it binds |
+|---|---|---|
+| **`k = 1.0864`** | every `u` measurement in the mock converts at this factor | §2, `PLAN` P1.2 |
+| **`SOUL.md`** | military structure, CRM rhythm, cyber as data accent — as a division of labour, not a blend | `PLAN` P0, all phases after |
+| **C1–C11** | scope, version, colour, fonts, ticket, arming, frame, log depth | §7 |
+| **Chart parked** | not in v0.5.0, no date, 100 candles when asked | `PARKED.md` §1 |
+| **Advanced log parked** | the real log panel is a later release; this one is the specimen | `PARKED.md` §2 |
+
+Implementation begins at P0 and moves through P1–P6 in the order given in
+`PLAN-v0.5.0.md`. No decision in this document is reopened by an implementation
+difficulty; if one becomes impossible, the phase stops and the document is amended
+first.

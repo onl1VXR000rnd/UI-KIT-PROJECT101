@@ -6,6 +6,10 @@ re-invented at the next release.
 
 ---
 
+Status: **ratified 2026-12-11.** Governs v0.5.0 and every release after it.
+
+---
+
 ## 1. Why a CSS library needs its own rule
 
 Semver was designed for APIs. A CSS library has no API in the ordinary sense — it

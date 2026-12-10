@@ -63,7 +63,7 @@ aeon-ui-kit/
 │   ├── components/         button · form · table · panel · strip · cred · rail · …
 │   ├── patterns/           shell · blotter · ladder
 │   └── js/                 core.js (library) · lab.js (demo only)
-├── docs/                   DECISIONS · JURISDICTION · COLOR · TYPE · DENSITY · KEYBOARD · PLAN-v0.2
+├── docs/                   INDEX · SOUL · DECISIONS · JURISDICTION · INTAKE · PANEL-FRAME · PLAN · …
 └── CHANGELOG.md
 ```
 
@@ -100,6 +100,13 @@ Scope, panel mapping and phase order: [`docs/PLAN-v0.2.md`](docs/PLAN-v0.2.md).
 Who owns what when a mock and this kit disagree — including the normalization procedure
 that turns a drawing into dimensions, and the verification that replaces "it matches the
 crop": [`docs/JURISDICTION.md`](docs/JURISDICTION.md).
+
+Every document, with its status and a reading order for a cold start:
+[`docs/INDEX.md`](docs/INDEX.md).
+
+**v0.5.0 "SOUL" is signed and not yet built** — five panels from `panels-v18`, a frame
+for each, `#6AFF00`, Orbitron bounded to commands. Scope: [`docs/INTAKE-panels-v18.md`](docs/INTAKE-panels-v18.md)
+§7–§9. Phase order: [`docs/PLAN-v0.5.0.md`](docs/PLAN-v0.5.0.md).
 
 Edit `src/`, then:
 

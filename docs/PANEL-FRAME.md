@@ -98,7 +98,7 @@ the only condition under which a token may be added (`SOUL.md` §8).
 | 2 | `02` | `P&L SUMMARY` | `10 TRADES` | — | matrix | **cells ×5** |
 | 3 | `03` | `COMMAND PAD` | `MANUAL EXEC` | `.badge--info` `MTD` | size · side · presets · commit | `SPREAD 33.3 · SWAP −1.08` |
 | 4 | `04` | `TIMEFRAME` | `10 INTERVALS` | — | button row, flush | `H1 · 60 MIN` |
-| 5 | `05` | `TELEMETRY` | `4 / 200` | — | log rows, flush | `AUTOSCROLL ON` |
+| 5 | `05` | `TELEMETRY` | `4 ROWS` | — | 4 log rows, flush | `NEWEST FIRST` |
 
 ### Why the timeframe strip becomes a panel
 
@@ -112,18 +112,75 @@ scrolled or dimmed.
 Cost: 76px instead of 30px, at the top of the side column. Paid for by the log panel
 below it, which has room.
 
-### Column heights
+### Column heights — measured, not estimated
 
-The side column is two panels stacked:
+Rendered the mock in Chromium at 2048×1152 with `align-items: flex-start`, so each
+block reports its natural content height instead of the stretched one:
+
+| Block | natural | + frame (24 + 22) |
+|---|---|---|
+| Balance | 96.4 | 142.4 |
+| P&L | **140.5** | **186.5** |
+| Command pad | 137.6 | 183.6 |
+| Side column | 131.9 | — |
+
+In the mock the row is **140.5px**, set by P&L; the other three stretch to it. After
+the frame is added the side column becomes the tallest, because it is two panels with
+two headers and two footers:
 
 ```
-TIMEFRAME   24 + 30 + 22  =  76px   fixed
-TELEMETRY   24 + flex + 22 = rest   flexible
+TIMEFRAME   24 + 30 + 22  =   76px
+gutter                        8px
+TELEMETRY   24 + 72 + 22  =  118px
+                             ─────
+row                          202px
 ```
 
-Both stretch to the row height set by the three main panels, so the side column's
-seam lands on the same baseline as the others' seams. That alignment is the reason
-the frame exists.
+**So the side column sets the row height and the three main panels stretch to 202px.**
+That is the opposite of what the mock does, and it is fine — but it is only fine if the
+extra height is absorbed correctly:
+
+- The balance, P&L and command bodies all use `justify-content: space-between`, so 16px
+  of stretch becomes leading **between** blocks, never a void at the bottom.
+- A panel whose content is pinned to the top would show a 16px hole above its footer.
+  That is the failure mode to check for, and it is why the verification list has a
+  "no panel shows a void" item.
+
+If 202px turns out too tall on a 1440p screen, the fix is the log's depth — but 4 → 3
+rows is a **decision**, not a tweak, because it changes the composition. `--log-rows`
+is a token so that the decision is one edit instead of five; it is not a knob to be
+turned while tuning. That distinction is the whole of `INTAKE` §7.4.
+
+### The log is four rows, and the height is therefore known
+
+```
+--log-rows:   4          locked — a property of the panel, not of the data
+--log-row-h:  18px       11px text at 1.63 leading
+body          72px       4 × 18, on the 2px grid
+```
+
+A hundred events produce four rows. The fifth evicts the first. The DOM never holds
+more than four: no buffer, no scroll region, no `max-height` that becomes a
+`min-height` the first time someone appends a row.
+
+Three rules follow. The first is a guard the mock already keeps and the kit must not
+lose; the other two are corrections:
+
+1. **One line per row.** `white-space: nowrap` + `text-overflow: ellipsis`, full
+   string in `title`. The mock already ellipsises — it does not expose the full text,
+   so a truncated order ID is simply gone. A wrapped row would resize its parent, and
+   a panel that resizes its parent breaks the seam alignment of the entire row of
+   five, which is the one thing the frame exists to provide.
+2. **`4 ROWS` in the meta, not `4 / 200`.** The mock's header claimed a 200-line
+   buffer that was never written. A meta slot states the panel's scope, the way `USD`
+   and `10 TRADES` do.
+3. **`NEWEST FIRST` in the footer, not `AUTOSCROLL ON`.** Nothing scrolls when the
+   newest row is pinned to the top. The footer carries the standing fact instead of a
+   feature the component does not have.
+
+The advanced log — filterable, pausable, with a real buffer — is a later release.
+`PARKED.md` §2. What ships in v0.5.0 is the specimen: four rows, correct behaviour,
+no growth.
 
 ---
 
@@ -158,6 +215,7 @@ panels that were drawn without one.
 | A panel-local `border-radius` | `DECISIONS.md` #3, and the `!important` in `reset.css` would win anyway |
 | A panel-local shadow | Elevation is ladder + hairline. `SOUL.md` §2 |
 | A bespoke badge in the header | `.badge` exists in five variants |
+| A log that sizes itself to its content | The panel stops being a fixed place in the row, and the seam moves |
 
 ---
 
@@ -187,3 +245,8 @@ costs money.
 5. Tab order runs left to right through the five panels, then top to bottom inside
    each — never jumping between panels mid-panel.
 6. Focus gold appears on exactly one panel at a time.
+7. The telemetry body is 72px at every viewport, with 4 rows of exactly 18px, and no
+   row wraps — measured with a 200-character message in the fixture.
+8. No panel shows a void: every stretched body distributes its extra height between
+   blocks. Check the balance panel at 2560, where the row is 202px against 96px of
+   content.

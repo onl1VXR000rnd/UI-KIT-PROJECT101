@@ -3,8 +3,9 @@
 Implementation plan for adopting `panels-v18` into the kit. Written against
 `INTAKE-panels-v18.md` (the `k` sheet) and `SOUL.md` (the constitution).
 
-**Status: plan only. No CSS written. Blocked on D1–D5 in the intake.**
-**Scope: five panels, no chart.** The chart is parked (`PARKED-chart.md`).
+**Status: APPROVED 2026-12-11. No CSS written yet — implementation starts at P0.**
+`k = 1.0864` signed, `SOUL.md` ratified, C1–C11 closed (`INTAKE` §7, §9).
+**Scope: five panels, no chart.** Chart and advanced log parked (`PARKED.md`).
 
 ---
 
@@ -254,7 +255,7 @@ Three that must change:
 
 | mock | problem | fix |
 |---|---|---|
-| Filter row (`ALL PNL / PROFIT / LOSS`) inside the ticket | a view filter silently changes what `CLOSE ALL` closes | remove from the ticket (D4). If kept, it belongs to a positions table |
+| Filter row (`ALL PNL / PROFIT / LOSS`) inside the ticket | a view filter silently changes what `CLOSE ALL` closes | remove from the ticket (C8). If kept, it belongs to a positions table |
 | `CLOSE ALL` fires on one click | `DECISIONS.md` #15 | two-step arm with count + P&L on the button, 3s timeout |
 | `#821800` range fill, `#FF3000` thumb | orange and red-orange doing interaction | `--blue-dim` fill, `--blue-hi` thumb |
 
@@ -276,21 +277,44 @@ delete it. It is now a component, so it gets a contract instead of a comment.
 `src/components/log.css`:
 
 ```
-.log              flex column, height locked to --log-rows × --log-row-h
-.log__row         grid: time (mono, --fs-10, --fg-4) | text (--fs-11, --fg-3)
-.log__row--warn   text --orange
-.log__row--crit   text --red
-.log__row--ok     text --green
+--log-rows       4         locked, not a knob
+--log-row-h      18px
+.log             flex column, height: calc(4 * 18px) = 72px
+.log__row        grid: time (mono, --fs-10, --fg-4) | text (--fs-11, --fg-3)
+.log__row        white-space: nowrap; text-overflow: ellipsis
+.log__row--warn  text --orange
+.log__row--crit  text --red
+.log__row--ok    text --green
 ```
 
-Five rules, each earned from the mock's own bugs:
+Two tokens are introduced here rather than in P1: `--log-rows: 4` and `--log-row-h:
+18px`. A token with one consumer is usually a constant, and these earn the promotion
+because the depth is a composition decision (`INTAKE` §7.4) and the row height has to
+stay on the 2px grid.
+
+Five rules — two are corrections to the mock, three are things it gets right that the
+kit must not lose:
 
 1. **The log never sizes its container.** The mock gets this right with
    `flex: 0 0 calc(6.4em + 18px)` and a `@media (max-width:1910px)` patch to stop it
-   stretching the ticket. Express the height as `--log-rows: 4` × `--log-row-h`, and
-   delete the media query. A log that grows is a log that pushes the ticket around.
+   stretching the ticket. Express the height as `--log-rows: 4` × `--log-row-h: 18px`,
+   and delete the media query. A log that grows is a log that pushes the ticket around.
 2. **Newest first, and drop the tail.** Already correct in the mock
-   (`prepend` + `lastElementChild.remove()`). Keep.
+   (`prepend` + `lastElementChild.remove()`). Keep. **Depth is 4, permanently**
+   (`INTAKE` §7.4): a hundred events produce four rows, the DOM never holds more than
+   four, and there is no buffer to keep — a buffer nobody can see is a feature that
+   exists only in the changelog.
+
+   The number is read, not repeated. In the mock `LOG_VISIBLE_LINES = 4` sits in JS
+   while the height sits in CSS as `calc(6.4em + 18px)`, and nothing connects them.
+   Here the token is the source and the renderer asks for it:
+
+   ```js
+   const rows = parseInt(getComputedStyle(el).getPropertyValue('--log-rows'), 10) || 4;
+   ```
+
+   CSS: `height: calc(var(--log-rows) * var(--log-row-h))`. One edit changes the box
+   and the eviction together, which is the only way the two can stay honest.
 3. **`role="log"`, `aria-live="polite"`, `aria-relevant="additions"`.** The mock has
    `role="log"` and `aria-live="polite"` — good. Add `aria-relevant` so removing a
    row does not re-announce the whole region.
@@ -305,11 +329,21 @@ The event bus becomes the log's only input: `tos:*` → `aeon:*`, and the log su
 to the bus rather than being called directly. That is what makes it a component rather
 than a debug window.
 
-### Parked: the chart
+### Parked, and where it lives
 
-Not in this plan. `PARKED-chart.md` holds the scope (100 candles, looping, seeded),
-the SVG-vs-canvas reasoning, and the reason the first draft of this plan was wrong:
-**a UI kit ships specimens, not engines.** Revisit only when asked.
+Two things are deliberately outside this release, both recorded in `PARKED.md`:
+
+- **The chart** (§1) — 100 candles, looping, seeded, with the SVG-vs-canvas reasoning
+  and the reason the first draft of this plan was wrong: **a UI kit ships specimens,
+  not engines.** A renderer sized for 8,640 bars is a product.
+- **The advanced log** (§2) — filterable, pausable, with a real buffer and a real
+  retention policy. That is a component with an opinion about time; the four-row strip
+  in P4 is a specimen that proves the typography, the severity mapping and the height
+  lock. Building the real one now would mean designing it before the kit has a single
+  panel it fits inside.
+
+Neither is a gap. A gap is something the release needs and lacks; these are things the
+release does not need and would be worse for carrying.
 
 ## P5 — Composition
 
@@ -347,6 +381,12 @@ the design.
 Type does not scale with the row. `--fs-*`, `--ctl-h`, `--row-h` are fixed, so a
 wider panel shows **more cells, not bigger text**. That is the rule that lets the
 grid be fluid without breaking `JURISDICTION.md` §7 check 4.
+
+Height is intrinsic, not set: the side column (76 + 8 + 118) makes the row **202px**
+and the other three panels stretch to it (`PANEL-FRAME.md` §3). `align-items: stretch`
+is therefore part of the gate — if any panel ends 16px short of the others, its body is
+pinning content to the top instead of distributing it, and that is a defect the seam
+makes visible.
 
 **Delete the `@media (max-width:1910px)` block.** `DECISIONS.md` #7 — desktop only,
 no breakpoints. The `minmax` floors are a floor, not a breakpoint. Verify at four
@@ -389,7 +429,7 @@ Plus one the intake adds: **contrast assertions** on every text/surface pair, ta
 | 1 | P0 | amendments to #3, #9, #10, #13 + `SOUL.md` ratified | your sign-off |
 | 2 | P1.1 | neutral ladder + 2 skins re-derived | contrast script green |
 | 3 | P1.2–1.4 | type/space/motion quantized | `k` sheet committed as the test fixture |
-| 4 | P2 | panel + `.panel--chromeless` | neighbour test on the balance panel |
+| 4 | P2 | panel frame + `.panel-ft--cells` | neighbour test on the balance panel |
 | 5 | P3.1 | matrix | its own commit |
 | 6 | P3.2 | readout | its own commit |
 | 7 | P3.3 | order ticket | its own commit, armed state tested |
@@ -405,10 +445,14 @@ project.
 
 ---
 
-## What I will not do without an explicit yes
+## Invariants during implementation
 
-- Write a line of CSS before D1–D5 are answered
-- Build a chart, in any version, unless asked in that version
+These were preconditions; they are now constraints. They do not expire when the
+release ships.
+
+- Do not reopen a decision in `INTAKE` §7 to get past an implementation problem — stop
+  the phase and amend the document first
+- Build a chart, in any version, only when asked in that version
 - Add a seventh accent
 - Add a font size to the ladder
 - Add a dependency
