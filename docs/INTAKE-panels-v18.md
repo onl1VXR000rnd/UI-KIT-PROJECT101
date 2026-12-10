@@ -2,7 +2,7 @@
 
 Worksheet and verdicts for the four-panel mock. One mock, one sheet, one `k`.
 
-**Status: scope fixed. `k` proposed, not signed. No CSS written.**
+**Status: scope and decisions final. `k` proposed, not signed. No CSS written.**
 Source: 34.462 byte, 408 baris, 4 panel + 1 log (promoted to a fifth component).
 Target release: **v0.5.0**.
 Owner of composition: **mock**. Owner of scale, chrome, state: **kit** (`JURISDICTION.md` §3).
@@ -140,7 +140,7 @@ the floor, not by taste.
 | Element | mock (u) | mock px | result | token | Δ | verdict |
 |---|---|---|---|---|---|---|
 | Data cell text | 13.5u | 10.13 | 11.0 | `--fs-11` | 0% | ✅ anchor |
-| Section label (BALANCE) | 16u | 12.00 | 13.0 | `--fs-13` | 0% | ⚠️ see §4.1 |
+| Section label (BALANCE) | 16u | 12.00 | 13.0 | — | — | ❌ **deleted**, becomes the header, §4.1 |
 | Hero, balance | 40u | 30.00 | 32.6 | `--fs-32` | −2% | ✅ |
 | Hero, long value | 36u | 27.00 | 29.3 | `--fs-24` | −18% | ❌ drop the step, see §4.2 |
 | Equity / margin value | 18u | 13.50 | 14.7 | `--fs-15` | +2% | ✅ |
@@ -236,12 +236,31 @@ operator reads. At 2.25:1 that number is unreadable. It must move to `--fg-3`.
 | range fill | `#821800` | `--blue-dim` | ❌ orange doing interaction |
 | thumb | `#FF3000` `#FF5500` | `--blue-hi` | ❌ third accent on a control |
 
-**The green question.** `#1ee600` is matrix green. `#B8FF3D` is lemon. This is the
-single largest character change in the whole intake — bigger than radius, bigger
-than spacing. Lemon reads as *instrument*; matrix green reads as *terminal cosplay*.
-Recommendation: **keep lemon**. If you overrule it, say so explicitly, because every
-screenshot in `preview/` becomes wrong and the grayscale skin's luminance mapping
-(`--green: #FFFFFF`, max luminance) has to be re-derived.
+**The green question — answered.** You chose `#6aff00`, which is neither of the two
+options I offered, and it is the better answer. Measured:
+
+| | hue | sat | L | on `--s-0` |
+|---|---|---|---|---|
+| `#1ee600` matrix | 112° | 100% | 0.569 | 11.7:1 |
+| `#B8FF3D` lemon | 82° | 76% | 0.821 | 16.9:1 |
+| **`#6aff00` chosen** | **95°** | **100%** | **0.746** | **15.0:1** |
+
+95° sits between the two — green enough to read *up* without the yellow cast that
+makes lemon look like a warning, and without the 112° that reads as terminal cosplay.
+Fully saturated, which is legitimate here: `DECISIONS.md` #8 allows high saturation
+**bounded by area and role**, and this only ever appears on a value in a data layer.
+
+Two conditions come with it:
+
+1. **Never a fill behind white text.** White on `#6aff00` is **1.32:1**. If a filled
+   up-state is ever needed, the text is black: **15.9:1**.
+2. **The sign glyph stays mandatory.** `#6aff00` against `--red` `#FF3B4E` is the
+   classic red/green pair; it survives only because every delta already carries `+`/`−`
+   and `▲`/`▼`. `DECISIONS.md` #5.
+
+Contrast across the whole neutral ladder holds: 15.4:1 on `--void` down to 11.1:1 on
+`--s-4`. Both other skins are unaffected — `redshift` and `grayscale` are token
+remaps, not derived from the green.
 
 ### 3.4 Red doing two jobs
 
@@ -265,7 +284,7 @@ Resolution per panel, not per composition:
 
 | Panel | Verdict |
 |---|---|
-| Balance | `.panel--chromeless` — a named variant, §8-compliant. Reason: one readout under a 32px hero; a 24px header would be a second title above the same word |
+| Balance | **gets a header.** `.panel--chromeless` is withdrawn: you asked for every panel to have a house, and the variant existed only to save 24px on one panel. The body label `BALANCE` is deleted instead — it was the second title for the same word (`PANEL-FRAME.md` §2.2) |
 | P&L | gets a header. `PNL SUMMARY` is currently a 13px body label; promote to `.panel-hd` |
 | Command pad | gets a header. Its `MTD` + `COMMAND PAD / MANUAL EXECUTION ORDER` row **is** a header drawn inside the body — move it up, map `MTD` to `.badge`, the orange 1px bar to `.panel--key`'s accent rail |
 | Timeframe | no header. It is a strip, and `strip.css` already owns that |
@@ -447,19 +466,56 @@ of elevation.
 | C3 | Telemetry log status | **Promoted** from `PREVIEW ONLY` to the fifth component | fixed |
 | C4 | 661px at 2560 CSS px | **Not a hole.** 149px margin at 2048 (the tuned width); at 2560 the row scales uniformly by 35%. §1.2, §4.5 | fixed |
 
-### 7.2 Open — five left, and none of them blocks the file map
+### 7.2 Closed by you
 
-| # | Decision | Options | My recommendation |
+| # | Decision | Your answer | Consequence |
 |---|---|---|---|
-| **D1** | Neutralise the surface ladder? | neutral / keep navy | **neutral.** Navy on every surface is cyber in the wrong layer. Touches both skins |
-| **D2** | Green: lemon `#B8FF3D` or matrix `#1ee600`? | lemon / matrix | **lemon.** Biggest single change to the kit's character |
-| **D3** | Orbitron and Share Tech Mono? | retire both / keep Orbitron for BUY-SELL only / self-host all | **retire both.** `PLAN` §1.2 |
-| **D4** | Filter row in the command pad? | keep / move to a blotter / delete | **delete from the ticket.** §5.1 |
-| **D5** | `CLOSE ALL` armed? | yes / no | **yes.** `DECISIONS.md` #15 is not advisory |
+| C5 | Surface ladder | **neutralised** | 12 surface/line/text tokens change; both skins re-derived. `PANEL-FRAME` unaffected |
+| C6 | Green | **`#6aff00`** — a third option, better than either I offered | 15.0:1 on `--s-0`; never a fill behind white (1.32:1). §3.3 |
+| C7 | Fonts | **Share Tech Mono retired; Orbitron kept** as an accent face | Orbitron is now `--font-command`, bounded to words, never numbers. §7.3 |
+| C8 | Filter row | **deleted from the ticket** | `CLOSE ALL` no longer has a hidden scope. §5.1 |
+| C9 | `CLOSE ALL` | **armed** | two-step, 3s, count and P&L on the button |
+| C10 | Panel frame | **every panel gets a house** — header, ticks, footer, focus ring | `.panel--chromeless` withdrawn; `docs/PANEL-FRAME.md` is now the spec |
 
-None of D1–D5 changes the file map, so the order of work in `PLAN-v0.5.0.md` holds
-whichever way they go. D1 and D2 are the two that change what every screenshot looks
-like, so they should be answered before P1 runs, not after.
+### 7.3 Orbitron: words, never numbers
+
+Measured from the shipped `Orbitron 700` binary (`unitsPerEm 1000`):
+
+| glyph | advance |
+|---|---|
+| `1` | **391** |
+| `8` | **834** |
+| `$` | 788 |
+| `.` | 227 |
+
+Digit widths differ by **2.1×**, and the font carries **no `tnum` feature at all**
+(`GSUB` feature list is empty). So a number rendered in Orbitron changes width when
+its digits change:
+
+```
+"$10,542.50"  6521 units  →  208.7px at --fs-32
+"$11,111.11"  3979 units  →  127.3px at --fs-32
+                            ────────────────
+                            jitter 81.3px = 25% of a 326px panel
+```
+
+A hero balance that re-renders every 800ms would swing a quarter of its panel on
+every tick. That is not a style preference, it is a defect.
+
+**The rule, and it is the whole rule:**
+
+> **Orbitron appears on commands, never on measurements.**
+
+`BUY` `SELL` `CLOSE ALL` `ARMED` — words that are instructions, set at `--fs-18` or
+larger, where a display face earns its keep. Never a price, a P&L, a balance, a lot
+size, a timestamp, or anything in a column. Numbers are `--font-mono`, always,
+because tabular figures are the reason the kit exists.
+
+This is better than retiring Orbitron: you keep the military voice exactly where it
+does work — the imperative verbs — and the tabular rule protects itself, because the
+whitelist is defined by grammatical role rather than by size.
+
+---
 
 ---
 
@@ -472,6 +528,8 @@ like, so they should be answered before P1 runs, not after.
 - [x] Export artifacts identified and scheduled for deletion
 - [x] A11y and destructive-action gaps listed with fixes
 - [x] Scope fixed: five panels, chart parked
+- [x] All ten decisions closed (C1–C10)
+- [x] Panel frame specified for all five panels (`PANEL-FRAME.md`)
 - [ ] **`k` signed off by you**
-- [ ] D1–D5 answered
 - [ ] `DECISIONS.md` amendments written for #3, #9, #10, #13 (if SOUL is ratified)
+- [ ] `docs/SOUL.md` ratified

@@ -14,11 +14,17 @@ constitution. All three are awaiting sign-off.
   cyber as data accent only.
 - `docs/VERSIONING.md` — what counts as breaking for a library whose API is pixels.
 - `docs/PARKED-chart.md` — the price chart, scoped and parked. Not in this release.
+- `docs/PANEL-FRAME.md` — the frame contract for all five panels. Every panel gets
+  header, ticks, footer and focus ring; `.panel--chromeless` does not exist.
+- `.panel-ft--cells` + `--panel-ft-lg` (44px) — a footer that holds standing facts.
+- `--font-command` — Orbitron, self-hosted, bounded to imperative words. Never a
+  numeral: its digits differ 2.1× in advance width and it carries no `tnum`.
 
 ### Changed
 - Composition expressed as `fr` ratios from the mock's measured widths, replacing
   fixed `calc()` widths. Type stays token-fixed; the grid is fluid.
 - Token intake normalized at `k = 1.0864`, anchored on data text (`13.5u → --fs-11`).
+- `--green` `#B8FF3D` → `#6AFF00`; the surface ladder neutralised (navy cast removed).
 
 ### Removed
 - Two export artifacts from the mock: `calc(u*21.4896 + 3.696px + 0.4mm)` and

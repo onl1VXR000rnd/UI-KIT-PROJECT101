@@ -54,10 +54,10 @@ Colour is a data channel, not a brand. Six tokens, six jobs, no seventh.
 
 | Token | Owns | Never |
 |---|---|---|
-| Blue | interaction: focus-adjacent borders, active tab, selected row, link | direction, status |
+| Blue | interaction: focus-adjacent borders, active tab, selected row, link, **mode** | direction, status |
 | Green | up, live, connected, positive | interaction |
 | Red | down, destructive, breach | **selection** |
-| Orange | degraded, stale, partial fill | positive or negative |
+| Orange | degraded, stale, partial fill | positive or negative; **mode** — a normal state in orange makes normal look warned |
 | Gold | focus ring, armed, privileged | anything at rest |
 | Navy | structure: chart grid, cell bands, heatmap low | any signal |
 
@@ -100,6 +100,10 @@ The operator reads this for eight hours. Legibility is not a preference.
   number, never at the caption. (The mock inverts this in the P&L matrix: a white
   700-weight caption above a grey 700-weight value.)
 - Focus is always visible, always gold, always at least 1px, never removed.
+- **Commands are set differently from measurements.** A verb may use a display face;
+  a number never does. The line is grammatical because grammar is enforceable — a
+  rule about "big enough to be safe" never survives contact with a mock, and a rule
+  about "words vs numerals" survives everything.
 - Nothing that ticks is announced to a screen reader. `aria-live` belongs on the
   order result, not on a price that moves every 800ms.
 

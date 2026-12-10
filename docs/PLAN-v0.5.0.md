@@ -51,8 +51,12 @@ If P1 is wrong, P2–P5 are wasted. That is why the intake gates it.
 | `--fg-3` | `#7A81A6` | `#7E7E88` | |
 | `--fg-4` | `#4E5474` | `#4E4E57` | decorative only |
 
-Accents unchanged except one decision (D2): `--green` stays `#B8FF3D` or becomes
-`#1EE600`. Nothing else moves. Six accents, six jobs.
+One accent changes: `--green` `#B8FF3D` → **`#6AFF00`** (your choice, C6). Measured
+15.0:1 on `--s-0`, hue 95° — between lemon's 82° and matrix green's 112°, so it reads
+as *up* without the yellow that makes lemon look like a warning. Two constraints come
+with it: never a fill behind white text (1.32:1 — use black, 15.9:1), and the sign
+glyph stays mandatory because it is now the classic red/green pair. Nothing else
+moves. Six accents, six jobs.
 
 **Redshift and grayscale must be re-derived**, not patched. Both are token remaps of
 the ladder, so both inherit the neutralisation. Grayscale's `--green: #FFFFFF` /
@@ -75,22 +79,41 @@ The intake sheet proves every size in the mock lands on the existing ladder with
 - `.num` gains `font-feature-settings: "tnum" 1, "zero" 1, "ss01" 1` only if the
   chosen mono has `ss01`; JetBrains Mono does not need it. Leave alone.
 
-**Families (D3).** The mock loads three families from Google Fonts: Chakra Petch
+**Families (C7).** The mock loads three families from Google Fonts: Chakra Petch
 (already ours), Orbitron, Share Tech Mono. `DECISIONS.md` #16 requires self-hosted
-woff2; a CDN link also breaks offline. Recommendation: **retire Orbitron and Share
-Tech Mono.**
+woff2; a CDN link also breaks offline.
 
 | Family | Verdict | Reason |
 |---|---|---|
-| Chakra Petch | keep | already the kit's core + display |
+| Chakra Petch | keep | the kit's core + display |
 | Barlow | keep | UI prose |
 | JetBrains Mono | keep | data numerals, tabular, 3 weights |
-| Orbitron | **retire** | geometric display face, no tabular figures, designed for ≥24px; the mock uses it at 11px where its wide caps collapse. `Chakra Petch 600` does the same job at every size |
-| Share Tech Mono | **retire** | single weight (400) — hierarchy impossible; the mock uses it for the BUY/SELL price line where weight is the only way to separate price from lot |
+| **Orbitron** | **keep as `--font-command`** | bounded to imperative words. See the rule below |
+| Share Tech Mono | **retire** | single weight (400) — hierarchy is impossible; the mock uses it for the BUY/SELL price line where weight is the only way to separate price from lot |
 
-If you want Orbitron kept for exactly one role — the `BUY`/`SELL` word at `--fs-18` —
-that is defensible and cheap: one subset, `latin`, 600 only, ~8KB. It must not touch
-a numeral. Say the word and I will self-host it as `--font-display-alt`.
+`--font-command: "Orbitron", "Chakra Petch", system-ui, sans-serif`, self-hosted,
+`latin` subset, weights 700 + 800 only (≈9KB total).
+
+**The rule, and it is the whole rule:**
+
+> Orbitron appears on commands, never on measurements.
+
+Why it must be grammatical rather than numeric: measured from the shipped binary,
+Orbitron's `1` advances 391 units and its `8` advances 834 — a **2.1× difference**,
+and the font has **no `tnum` feature at all**. `"$10,542.50"` is 6521 units;
+`"$11,111.11"` is 3979. At `--fs-32` that is an **81px swing, 25% of a 326px panel**,
+on every tick. A number in Orbitron is not a style choice, it is a defect.
+
+So the whitelist is defined by what the string *does*:
+
+| Allowed | Forbidden |
+|---|---|
+| `BUY` `SELL` `CLOSE ALL` `ARMED` `CONFIRM` | any price, P&L, balance, lot size |
+| the `MTD` mode badge | any timestamp |
+| an action button's verb | any value in a column |
+
+At `--fs-18` and above. Below that Orbitron's wide caps collapse and it stops being
+legible, which is the second reason it never touches an 11px cell.
 
 ### 1.3 Space (`src/tokens/space.css`)
 
@@ -120,19 +143,26 @@ No new durations. The flash medium changes (§P3.2), not the timing.
 
 ### 2.1 Panel (`src/components/panel.css`)
 
-The mock draws no chrome. Per `JURISDICTION.md` §4 that is silence, so the contract
-stands — with one named variant:
+The mock draws no chrome at all — no header, no ticks, no footer. Per
+`JURISDICTION.md` §4 that is silence, and the contract stands in full.
 
-```css
-/* Named variant, JURISDICTION §8. Applies to: balance readout only.
-   Reason: a single figure under a 32px hero. A 24px header above it would be a
-   second title for the same word. */
-.panel--chromeless > .panel-bd { padding: var(--sp-6); }
-.panel--chromeless::before,
-.panel--chromeless::after { display: none; }
-```
+**`.panel--chromeless` is withdrawn.** It was my proposal to save 24px on the balance
+readout; you asked for every panel to have a house, and the variant was the weaker
+option anyway — an exception that exists to dodge one header. The duplicate
+`BALANCE` label in the body is deleted instead, which is the real fix.
 
-Everything else keeps header, ticks, footer, `:focus-within` gold ring.
+The full specification is `docs/PANEL-FRAME.md`. What P2 implements from it:
+
+- `.panel-id` — optional 2-char index in the header, mono `--fs-9` `--fg-4`
+- `.panel-ft--cells` — the footer divided into equal cells by 1px `--line` verticals
+- `--panel-ft-lg: 44px` — the only new height token in this release
+- fixed header order: `id · title · spacer · meta · actions`
+- `--key` goes on the command pad, the one panel where a misfire costs money
+
+Everything else carries over unchanged: 7px ticks at `--fg-4`, gold
+`:focus-within` inset plus gold ticks, the 2.2% header sheen, the 1px seam, and the
+armed / crit / live states. The frame is not redesigned; it is applied, for the first
+time, to panels that were drawn without one.
 
 ### 2.2 Elevation, without shadow
 
@@ -191,6 +221,11 @@ narrows the rule (no glow on text ≤ `--fs-13`) rather than widening it.
 
 `data-len` is deleted. One size. If the string overflows, `money()` compacts at 1e4.
 
+**The value is `--font-mono`, never `--font-command`.** Orbitron's digits differ 2.1×
+in advance width, so the hero would swing 81px on a single tick (see §1.2). The
+military voice in this panel comes from the header and the tracking, not from the
+number.
+
 ### 3.3 `src/patterns/order-ticket.css` — the command pad
 
 The largest new surface, and the one with the most to lose.
@@ -225,6 +260,11 @@ Three that must change:
 
 The armed state uses the existing contract: `.panel--armed` box-shadow plus the
 button's own `--glow-armed`. One glow, one element, one moment.
+
+This is the one place `--font-command` earns its keep: `BUY`, `SELL`, `CLOSE ALL`,
+`CONFIRM` at `--fs-18`, 700. Words that are instructions, at the size where Orbitron
+is legible. The price line under them stays `--font-mono` at `--fs-10` — the verb is
+loud, the number is exact.
 
 ---
 
@@ -375,3 +415,4 @@ project.
 - Ship `CLOSE ALL` as a single click
 - Reissue `0.4.0`
 - Replace your measured composition with a span quantization that changes the ratios
+- Set a number in `--font-command`, at any size, for any reason
