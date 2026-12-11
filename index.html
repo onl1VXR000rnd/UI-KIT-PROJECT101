@@ -10,7 +10,7 @@
 <!-- ?v= is the content hash of src/, written by hand, checked by build.sh.
      It binds this markup to the stylesheet it was drawn against: if this
      document is new, the CSS it loads is new. Do not remove it. -->
-<link rel="stylesheet" href="dist/aeon.css?v=193fa8de">
+<link rel="stylesheet" href="dist/aeon.css?v=5379b90f">
 </head>
 
 <body data-view="console">
@@ -928,6 +928,13 @@
     </div>
   </section>
 
+  <!-- ==================== v0.5.0 · P3 SPECIMENS ====================
+       Three new components, in the catalog rather than in view 06: view 06 is
+       the frame's acceptance target, not a home for new work. Each panel is
+       the component at its real size with real fixtures, so the specimen and
+       the composition cannot drift apart.
+       ============================================================== -->
+
   <!-- ---------------- READOUT ---------------- -->
   <section data-v="components" class="panel c-6" aria-label="Readout">
     <div class="panel-hd">
@@ -981,13 +988,6 @@
       <span>SYNC 14:32:07</span><span class="u-spacer"></span><span>OANDA</span>
     </div>
   </section>
-
-  <!-- ==================== v0.5.0 · P3 SPECIMENS ====================
-       Three new components, in the catalog rather than in view 06: view 06 is
-       the frame's acceptance target, not a home for new work. Each panel is
-       the component at its real size with real fixtures, so the specimen and
-       the composition cannot drift apart.
-       ============================================================== -->
 
   <!-- ---------------- MATRIX ---------------- -->
   <section data-v="components" class="panel c-10" aria-label="P&amp;L matrix">
@@ -1084,6 +1084,78 @@
         <span class="cell__k">R:R</span>
         <span class="cell__v num">1.8</span>
       </div>
+    </div>
+  </section>
+
+  <!-- ---------------- COMMAND PAD ---------------- -->
+  <section data-v="components" class="panel c-8" aria-label="Command pad">
+    <div class="panel-hd">
+      <span class="panel-title">Command pad</span>
+      <span class="u-spacer"></span>
+      <span class="panel-meta">MANUAL EXEC</span>
+      <div class="panel-actions">
+        <span class="badge badge--info">MTD</span>
+      </div>
+    </div>
+    <div class="panel-bd panel-bd--flush">
+      <div class="cmdpad" data-cmdpad data-lots="0.50"
+           data-price="0.65920" data-spread="0.00050" data-contract="100000"
+           data-leverage="30" data-cap="250000" data-free="100394.46" data-fee="0.0001">
+
+        <div class="cmdpad__size">
+          <div class="cmdpad__size-hd">
+            <span class="field-lbl">Size</span>
+            <span class="u-spacer"></span>
+            <span class="cmdpad__lots"><b class="num" data-cmdpad-lots>0.50</b><i>LOT</i></span>
+          </div>
+          <div class="cmdpad__scale">
+            <span class="cmdpad__fill" data-cmdpad-fill></span>
+            <input class="range cmdpad__range" type="range" min="0" max="1000" value="566"
+                   data-cmdpad-range aria-label="Position size in lots" aria-describedby="tk-err">
+          </div>
+          <div class="cmdpad__ticks"><span>0.01</span><span>0.1</span><span>1</span><span>10</span></div>
+          <p class="cmdpad__err" id="tk-err" role="status" aria-live="polite" hidden></p>
+        </div>
+
+        <div class="cmdpad__side" role="group" aria-label="Side">
+          <button class="cmdpad__b cmdpad__b--buy" aria-pressed="true" data-side="buy">
+            <span class="t-cmd">BUY</span>
+            <span class="cmdpad__px num" data-cmdpad-px data-side="buy">0.65920 &middot; 0.50 LOT</span>
+          </button>
+          <button class="cmdpad__b cmdpad__b--sell" aria-pressed="false" data-side="sell">
+            <span class="t-cmd">SELL</span>
+            <span class="cmdpad__px num" data-cmdpad-px data-side="sell">0.65870 &middot; 0.50 LOT</span>
+          </button>
+        </div>
+
+        <div class="cmdpad__presets form-grid form-grid--3">
+          <label class="field">
+            <span class="field-lbl">Type</span>
+            <select class="select"><option>MARKET</option><option>LIMIT</option><option>STOP</option></select>
+          </label>
+          <label class="field">
+            <span class="field-lbl">TIF</span>
+            <select class="select"><option>GTC</option><option>IOC</option><option>FOK</option></select>
+          </label>
+          <label class="field">
+            <span class="field-lbl">Slippage</span>
+            <select class="select"><option>0.10%</option><option>0.25%</option><option>0.50%</option></select>
+          </label>
+        </div>
+
+        <div class="cmdpad__commit btn-group">
+          <button class="btn" data-close="buy">CLOSE BUY</button>
+          <button class="btn btn--danger" data-arm-close data-count="3" data-pnl="&minus;182.40">CLOSE ALL</button>
+          <button class="btn" data-close="sell">CLOSE SELL</button>
+        </div>
+      </div>
+    </div>
+    <div class="panel-ft" style="gap:var(--sp-6)">
+      <span class="mono-9">NOTIONAL <b class="num u-hi" data-cmdpad-notional>32,960.00</b></span>
+      <span class="mono-9">MARGIN <b class="num u-hi" data-cmdpad-margin>1,098.67</b></span>
+      <span class="mono-9">FEE <b class="num u-hi" data-cmdpad-fee>3.30</b></span>
+      <span class="u-spacer"></span>
+      <span class="mono-9">CAP 250,000</span>
     </div>
   </section>
 
@@ -1831,7 +1903,7 @@
   <span class="u-spacer"></span>
   <span class="sb-hint"><span class="kbd">CTRL</span><span class="kbd">K</span> COMMAND</span>
   <span class="sb-hint"><span class="kbd">?</span> KEYS</span>
-  <span>AEON 0.5.0 &middot; BUILD 193fa8de</span>
+  <span>AEON 0.5.0 &middot; BUILD 5379b90f</span>
 </footer>
 
 <!-- ======================================================================
@@ -1885,6 +1957,7 @@
 <div class="toast-zone" aria-live="polite"></div>
 
 <script src="src/js/core.js"></script>
+<script src="src/js/cmdpad.js"></script>
 <script src="src/js/lab.js"></script>
 </body>
 </html>

@@ -246,8 +246,11 @@
 [data-skin="grayscale"] .side-tag--short { border-color: #6A6A6A; color: #A0A0A0; }
 [data-skin="grayscale"] .meter i         { background: #E8E8E8; }
 
-/* borders lift a step to replace the separation hue used to provide */
-[data-skin="grayscale"] .workspace > .panel,
+/* borders lift a step to replace the separation hue used to provide.
+   The state exclusions are load-bearing: without them this two-class-plus-skin
+   selector paints over --armed, --crit and focus, and a grayscale operator
+   loses the one signal the skin still has. */
+[data-skin="grayscale"] .workspace > .panel:not(.panel--armed):not(.panel--crit):not(:focus-within),
 [data-skin="grayscale"] .workspace > .strip {
   box-shadow: inset 0 0 0 1px var(--line-2);
 }

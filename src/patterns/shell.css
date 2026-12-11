@@ -16,8 +16,11 @@
 }
 
 /* With a real gutter the seam is gone, so panels must draw their own edge.
-   Corner ticks then read as ticks on a void instead of artefacts on a line. */
-.workspace > .panel,
+   Corner ticks then read as ticks on a void instead of artefacts on a line.
+   The panel's edge is declared in panel.css, not here: a container selector
+   outranks a state selector, and this one silently disabled --armed, --crit
+   and :focus-within on every panel in the grid. A strip has no states, so
+   its edge can live here. */
 .workspace > .strip {
   box-shadow: inset 0 0 0 1px var(--line);
 }

@@ -1,7 +1,7 @@
 /*!
  * AEON Component UI Kit v0.5.0
  * Dark-only control surface. Zero radius, zero shadow, zero decoration.
- * build 193fa8de
+ * build 5379b90f
  * Generated file - edit src/ and run ./build.sh
  */
 
@@ -254,8 +254,11 @@
 [data-skin="grayscale"] .side-tag--short { border-color: #6A6A6A; color: #A0A0A0; }
 [data-skin="grayscale"] .meter i         { background: #E8E8E8; }
 
-/* borders lift a step to replace the separation hue used to provide */
-[data-skin="grayscale"] .workspace > .panel,
+/* borders lift a step to replace the separation hue used to provide.
+   The state exclusions are load-bearing: without them this two-class-plus-skin
+   selector paints over --armed, --crit and focus, and a grayscale operator
+   loses the one signal the skin still has. */
+[data-skin="grayscale"] .workspace > .panel:not(.panel--armed):not(.panel--crit):not(:focus-within),
 [data-skin="grayscale"] .workspace > .strip {
   box-shadow: inset 0 0 0 1px var(--line-2);
 }
@@ -2475,6 +2478,12 @@ hr { border: 0; border-top: var(--bd) solid var(--line); margin: 0; }
   min-width: 0;
   min-height: 0;
   background: var(--s-0);
+  /* The panel's own edge. It used to live on `.workspace > .panel`, which is
+     two classes and therefore beat every one-class state rule below: --armed,
+     --crit and :focus-within were all being painted and then overpainted by a
+     13% hairline. A state that never renders is worse than a missing state,
+     because the markup says it works. */
+  box-shadow: inset 0 0 0 1px var(--line);
   transition: box-shadow var(--dur-2) var(--ease-out);
 }
 
@@ -2493,9 +2502,16 @@ hr { border: 0; border-top: var(--bd) solid var(--line); margin: 0; }
 .panel::before { top: 0; left: 0; border-top-width: 1px; border-left-width: 1px; }
 .panel::after  { bottom: 0; right: 0; border-bottom-width: 1px; border-right-width: 1px; }
 
-/* the panel you are interacting with is marked gold */
+/* The panel you are interacting with is marked gold.
+   The ring is an outline, not an inset shadow, for one reason: an inset shadow
+   is painted under the panel's own children, and the header is an opaque
+   --s-1 band across the top - so the ring would arrive with its top edge
+   missing. Outlines are painted last, over descendants, which is what a focus
+   indicator has to be. The glow stays a box-shadow, because it is outside. */
 .panel:focus-within {
-  box-shadow: inset 0 0 0 1px var(--gold);
+  outline: var(--bd) solid var(--gold);
+  outline-offset: -1px;
+  box-shadow: var(--glow-focus);
   z-index: 4;
 }
 .panel:focus-within::before,
@@ -2660,12 +2676,18 @@ hr { border: 0; border-top: var(--bd) solid var(--line); margin: 0; }
 
 /* --- states ------------------------------------------------------------ */
 .panel--armed {
-  box-shadow: inset 0 0 0 1px var(--gold), var(--glow-armed);
+  outline: var(--bd) solid var(--gold);
+  outline-offset: -1px;
+  box-shadow: var(--glow-armed);
 }
 .panel--armed::before,
 .panel--armed::after { border-color: var(--gold); opacity: 1; }
 
-.panel--crit { box-shadow: inset 0 0 0 1px var(--red), var(--glow-crit); }
+.panel--crit {
+  outline: var(--bd) solid var(--red);
+  outline-offset: -1px;
+  box-shadow: var(--glow-crit);
+}
 .panel--crit::before,
 .panel--crit::after { border-color: var(--red); opacity: 1; }
 
@@ -3270,6 +3292,290 @@ hr { border: 0; border-top: var(--bd) solid var(--line); margin: 0; }
   justify-content: flex-end;
 }
 .exp-cell .meter { width: 26px; flex: 0 0 auto; }
+/* --- cmdpad.css --- */
+/* ==========================================================================
+   AEON COMPONENT UI KIT / patterns / cmdpad
+   The command pad: the one surface in this kit where a mis-click costs money.
+   Everything else is read; this is the part you press.
+
+   Grid: size / side / presets / commit. Four bands, top to bottom, in the
+   order the hand moves - choose how much, choose which way, constrain it,
+   then commit. No band may be reordered, and none of them scrolls.
+
+   What the mock gets right and is kept verbatim:
+
+   1. A LOGARITHMIC lot slider. 0.01 to 10 over 1000 positions, snapping to
+      0.01 below one lot and 0.1 above. Linear would spend 90% of the travel
+      between 1 and 10 and give 0.05 lots a single pixel; position size is
+      perceived in ratios, so the control is built in ratios.
+
+   2. Arrow keys step ONE LOT, not one slider position. One position is
+      0.0009 lots at the bottom of the scale - a key that does nothing. The
+      handler is in cmdpad.js, because this cannot be expressed in CSS.
+
+   3. A pre-trade rejection, not a post-trade error. The size is checked
+      against the notional cap and the free margin before the button is
+      armed, the field goes aria-invalid, and the reason is printed where
+      the number is. An order that will be refused should not be pressable.
+
+   4. Prices on the side buttons, with the lot. The operator must never have
+      to look away from the button they are about to press to check what it
+      will send.
+
+   THE BLOCK IS .cmdpad, NOT .ticket. `.ticket` is already a component - the
+   manual order ticket in views 01 and 06, defined in ladder.css - and a second
+   block with the same name is not a variant, it is a collision: the first
+   draft of this file restyled that ticket from 201px to 231px in a view it was
+   never meant to touch. The pattern is an order ticket; the block is the
+   command pad, which is what the panel is called.
+
+   Three things changed from the mock, all of them documented decisions:
+
+   - The P&L filter row (ALL / PROFIT / LOSS) is gone (C8). A view filter
+     silently changed what CLOSE ALL closed; a filter is not an order
+     parameter, and a destructive button whose scope depends on a control
+     two rows above it is the exact failure DECISIONS 15 was written for.
+   - CLOSE ALL is armed: two steps, three seconds, and the count and P&L of
+     the affected set printed on the button itself.
+   - The range fill is --blue-dim and the thumb --blue-hi. The mock used
+     #821800 and #FF3000: orange and red-orange doing interaction, which is
+     a third accent on a control and a hue that already means "degraded".
+   ========================================================================== */
+
+.cmdpad {
+  display: grid;
+  gap: var(--sp-3);
+  padding: var(--sp-3);
+  min-width: 0;
+}
+
+/* --- size --------------------------------------------------------------- */
+.cmdpad__size {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+
+.cmdpad__size-hd {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+}
+
+/* the figure the whole band exists for: 18px, tabular, mono. Not command
+   type - a lot size is a measurement, and Orbitron's digits would move it
+   by 2.1x per character. */
+.cmdpad__lots {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+}
+.cmdpad__lots b {
+  font-family: var(--font-mono);
+  font-size: var(--fs-18);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums slashed-zero;
+  letter-spacing: 0;
+  color: var(--fg-1);
+  line-height: 1;
+}
+.cmdpad__lots i {
+  font-style: normal;
+  font-family: var(--font-core);
+  font-size: var(--fs-9);
+  font-weight: 500;
+  letter-spacing: var(--tr-caps);
+  text-transform: uppercase;
+  color: var(--fg-3);
+}
+
+/* --- the scale ----------------------------------------------------------
+   The fill is a separate 2px element behind the input, not a gradient on the
+   track: DECISIONS 10 permits a gradient in exactly four places and a
+   progress bar is not one of them. A solid --blue-dim rule with a --blue
+   leading edge is also simply more legible at 2px.
+   ---------------------------------------------------------------------- */
+.cmdpad__scale {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 14px;
+}
+
+.cmdpad__fill {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: var(--p, 0%);
+  height: 2px;
+  margin-top: -1px;
+  /* --blue-dim is 14% alpha: correct as a wash behind text, invisible as a
+     2px rule. The fill is the same hue at a strength that can be seen. */
+  background: var(--blue);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.cmdpad__range {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  margin: 0;
+}
+/* the kit's .range paints its own track; here the fill is the track */
+.cmdpad__range::-webkit-slider-runnable-track { height: 2px; background: transparent; }
+.cmdpad__range::-webkit-slider-thumb {
+  width: 8px; height: 12px;
+  margin-top: -5px;
+  background: var(--blue-hi);
+}
+.cmdpad__range::-moz-range-track { height: 2px; background: transparent; }
+.cmdpad__range::-moz-range-thumb {
+  width: 8px; height: 12px;
+  border: 0;
+  background: var(--blue-hi);
+}
+.cmdpad__range:focus-visible {
+  outline: var(--bd) solid var(--gold);
+  outline-offset: 3px;
+  box-shadow: var(--glow-focus);
+}
+
+/* 0.01 · 0.1 · 1 · 10 are evenly spaced because the scale is exactly three
+   decades. If the range ever changes, these labels move with it or they lie. */
+.cmdpad__ticks {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: var(--fs-9);
+  color: var(--fg-4);
+  letter-spacing: 0.04em;
+}
+
+/* --- side ---------------------------------------------------------------
+   Two targets, each holding a verb and the exact order it will send. The
+   divider is the container showing through a 1px gap, so there is one line
+   between them and none anywhere else.
+   ---------------------------------------------------------------------- */
+.cmdpad__side {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--bd);
+  background: var(--line);
+  border: var(--bd) solid var(--line-2);
+}
+
+.cmdpad__b {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  height: calc(var(--ctl-h-lg) * 2);
+  padding: 0 var(--sp-2);
+  background: var(--s-1);
+  border: 0;
+  color: var(--fg-2);
+  transition:
+    background var(--dur-2) var(--ease-out),
+    color var(--dur-2) var(--ease-out),
+    box-shadow var(--dur-2) var(--ease-out);
+}
+.cmdpad__b:hover { background: var(--s-2); color: var(--fg-1); }
+
+.cmdpad__b .t-cmd { line-height: 1; }
+
+.cmdpad__px {
+  font-family: var(--font-mono);
+  font-size: var(--fs-10);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  color: var(--fg-2);
+  white-space: nowrap;
+}
+
+/* selected: the fill says which side is live, the 2px underline repeats it
+   without hue (the .seg idiom), and the verb takes the side colour. */
+.cmdpad__b[aria-pressed="true"] {
+  background: var(--s-2);
+  box-shadow: inset 0 -2px 0 var(--fg-3);
+}
+.cmdpad__b--buy[aria-pressed="true"] {
+  background: var(--green-dim);
+  box-shadow: inset 0 -2px 0 var(--green);
+}
+.cmdpad__b--buy[aria-pressed="true"] .t-cmd { color: var(--green); }
+.cmdpad__b--sell[aria-pressed="true"] {
+  background: var(--red-dim);
+  box-shadow: inset 0 -2px 0 var(--red);
+}
+.cmdpad__b--sell[aria-pressed="true"] .t-cmd { color: var(--red); }
+
+.cmdpad__b:disabled {
+  opacity: 0.34;
+  pointer-events: none;
+}
+
+/* --- presets ------------------------------------------------------------
+   Three selects, on the kit's form contract. Nothing bespoke: a select that
+   looks different here than in a settings panel is a second vocabulary for
+   the same control.
+   ---------------------------------------------------------------------- */
+
+/* --- rejection ----------------------------------------------------------
+   The reason replaces the scale labels rather than pushing the layout down:
+   one line out, one line in, and the ticket does not resize when an order is
+   refused. It is a live region, so a screen reader hears the refusal once
+   instead of on every tick of the slider.
+   ---------------------------------------------------------------------- */
+.cmdpad--reject .cmdpad__ticks { display: none; }
+
+.cmdpad__err {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-2);
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-9);
+  line-height: 1.35;
+  color: var(--red);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* display:flex would otherwise beat the [hidden] attribute */
+.cmdpad__err[hidden] { display: none; }
+
+.cmdpad--reject .cmdpad__fill {
+  background: var(--red);
+  opacity: 0.55;
+}
+
+/* --- commit -------------------------------------------------------------
+   Three actions, one of them destructive, sharing hairlines as a group. The
+   row is the last thing in the panel because it is the last thing you do.
+   ---------------------------------------------------------------------- */
+.cmdpad__commit .btn { height: var(--ctl-h-lg); }
+
+/* Armed: the row collapses to the single confirmation. CLOSE BUY and CLOSE
+   SELL step out of the way so the only target left on screen is the one you
+   meant, carrying the count and the P&L of what it will close. The glow is
+   the panel's (.panel--armed) - one halo per armed moment, not two 20px
+   apart, which is what happens when a button and its container both glow. */
+.cmdpad__commit.is-arming > .btn:not(.is-armed) { display: none; }
+.cmdpad__commit.is-arming > .btn.is-armed {
+  flex: 1 1 auto;
+  border-right-width: var(--bd);
+}
+
+.cmdpad__commit .btn.is-armed {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--fg-inv);
+  font-weight: 700;
+  letter-spacing: 0.10em;
+}
 /* --- ladder.css --- */
 /* ==========================================================================
    AEON COMPONENT UI KIT / patterns / depth ladder
@@ -3416,8 +3722,11 @@ hr { border: 0; border-top: var(--bd) solid var(--line); margin: 0; }
 }
 
 /* With a real gutter the seam is gone, so panels must draw their own edge.
-   Corner ticks then read as ticks on a void instead of artefacts on a line. */
-.workspace > .panel,
+   Corner ticks then read as ticks on a void instead of artefacts on a line.
+   The panel's edge is declared in panel.css, not here: a container selector
+   outranks a state selector, and this one silently disabled --armed, --crit
+   and :focus-within on every panel in the grid. A strip has no states, so
+   its edge can live here. */
 .workspace > .strip {
   box-shadow: inset 0 0 0 1px var(--line);
 }
