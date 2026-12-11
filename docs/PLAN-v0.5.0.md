@@ -11,23 +11,42 @@ Implementation plan for adopting `panels-v18` into the kit. Written against
 
 ## 0. Shape of the release
 
-Six phases, each independently revertable, each ending in a working `./build.sh`.
-Order is not preference — it is dependency:
+Nine phases in four batches, each phase independently revertable, each ending in a
+working `./build.sh`. Order is not preference — it is dependency.
 
 ```
+BATCH A — foundations, no visible layout change
 P0  decisions + amendments         docs only, no pixels
-P1  tokens                         colour, type, space, motion   ← everything depends on this
-P2  surfaces + panel chrome        the frame everything sits in
-P3  new components                 matrix, hero readout, order ticket
-P4  log                            the fifth panel, promoted from preview aid
-P5  composition                    fr ratios replace fixed widths
-P6  hardening                      a11y, destructive arming, verification
+P1  tokens                         colour, type, motion — global by nature
+
+BATCH B — the trial, one view
+P2  frame primitives + view 06     nine panels, markup-scoped
+    ── GATE: your approval, on screenshots ──
+
+BATCH C — the new components
+P3  matrix · readout · order ticket
+P4  log                            the fifth component
+P5  catalog wiring                 views 01 + 02
+P6  composition specimen           the measured row, one place, labelled
+P7  views 03 / 04 / 05             patterns · tokens · spec
+P8  hardening                      a11y, arming, the four verification checks
+
+BATCH D — full rollout, only after you have seen and approved the result
+P9  all six views, three skins, every panel
 ```
 
-No phase depends on a chart, and no phase leaves room for one to be bolted on later.
-The chart, when it exists, gets its own phase and its own release.
+**Why the split.** The kit is one stylesheet and six views; there is no such thing as
+"change one view's CSS". So the trial is scoped by **markup**, not by selector: view 06's
+nine panels get the new header slots and footers, and the rules that only match
+`.panel-id` / `.panel-ft--cells` cannot reach a panel that does not have them. Batch A
+is global and stays global — tokens are the identity, and a per-view token override
+would make the trial measure a lie.
 
-If P1 is wrong, P2–P5 are wasted. That is why the intake gates it.
+**What the trial proves.** That the frame survives nine real panels with real content —
+not that the new components work, which is Batch C. If the frame fails, it fails after
+P2, when the cost is one commit.
+
+If P1 is wrong, P2–P6 are wasted. That is why the intake gates it.
 
 ---
 
@@ -162,8 +181,18 @@ The full specification is `docs/PANEL-FRAME.md`. What P2 implements from it:
 
 Everything else carries over unchanged: 7px ticks at `--fg-4`, gold
 `:focus-within` inset plus gold ticks, the 2.2% header sheen, the 1px seam, and the
-armed / crit / live states. The frame is not redesigned; it is applied, for the first
-time, to panels that were drawn without one.
+armed / crit / live states. The frame is not redesigned; it is completed.
+
+Note what view 06 already has: all nine panels carry a `.panel-hd`, five of nine carry
+a `.panel-ft`, and none carries a `.panel-id`. So P2 is not "add a header to panels
+that lack one" — it is four smaller jobs:
+
+| Job | Panels | Effort |
+|---|---|---|
+| `.panel-id` in every header | 9 | one span each |
+| footer where a standing fact exists | 4 missing | content decisions, not CSS |
+| `.panel-ft--cells` where the fact is a set | the P&L-shaped footers | new footer form |
+| one title per panel, orange not mode | audit | deletions, not additions |
 
 ### 2.2 Elevation, without shadow
 
@@ -179,6 +208,25 @@ Three carriers, already in the kit, now used deliberately:
 No `box-shadow` outside the three glow states. No blur anywhere.
 
 ---
+
+### 2.3 Scope of the trial — markup, not selector
+
+The trial is "view 06 only" and that has to be true in CSS, not just in intent. The
+mechanism is the markup:
+
+- new rules match `.panel-id`, `.panel-ft--cells`, `.panel-hd > .panel-meta` — elements
+  that exist only in the nine panels of view 06 after this phase;
+- `.panel` base rules (padding, seam, ticks, focus) are **unchanged**, because changing
+  them would move all six views at once and the trial would be unreadable;
+- no `body[data-view="redesign"] .panel { … }` overrides. A view-scoped selector is how
+  a temporary trial becomes permanent archaeology.
+
+Batch A still moves every view, because tokens are global. That is expected and it is
+the point: the trial judges structure against the final colour, not against the old one.
+
+**Gate.** Nine panels, screenshots at 1440 / 1920 / 2560, three checks: header heights
+identical, footer seams on one baseline, no panel shows a void. Your approval here
+decides whether Batch C is built on this frame or the frame is revised first.
 
 ## P3 — New components
 
@@ -345,14 +393,47 @@ Two things are deliberately outside this release, both recorded in `PARKED.md`:
 Neither is a gap. A gap is something the release needs and lacks; these are things the
 release does not need and would be worse for carrying.
 
-## P5 — Composition
+## P5 — Catalog wiring: views 01 and 02
+
+The five new components are specimens, and a specimen has to be findable. They land in
+the two views that exist for that purpose, and **not** in view 06:
+
+| Component | Goes to | Alongside |
+|---|---|---|
+| Balance readout | 02 Components → new "Readouts" panel | Status, Tabs |
+| P&L matrix | 02 Components → new "Matrix" panel | Table, Stat row |
+| Order ticket | 02 Components → new "Order ticket" panel, and a worked example in 01 Console | Order ticket (existing) |
+| Timeframe strip | 02 Components → inside "Choice controls" | Seg, Tabs |
+| Telemetry log | 02 Components → new "Log" panel | Alerts |
+
+**View 06 keeps its nine panels and gains none of them.** It is the acceptance target
+for the *frame*, not a home for new components. Two consequences worth stating before
+anyone builds:
+
+1. The kit will briefly contain two order tickets — `order-ticket` (new, specimen) and
+   the manual ticket panel in view 06 (old, in a composition). That is deliberate: the
+   specimen is judged on its own, and the composition keeps working. Which one survives
+   is a v0.6 question, not this one.
+2. A component that appears only in a catalog is a component nobody has used. That is
+   why the ticket also gets one worked example in view 01 — the smallest place where it
+   has neighbours and a real state.
+
+---
+
+## P6 — Composition, as a specimen
 
 The measured proportions become `fr`. `JURISDICTION.md` §3 gives the grid to the kit,
 but the *ratio* between blocks is composition and belongs to the mock — and you have
 already measured it.
 
+**Where it lives: one labelled row in view 01 Console, not in view 06.** The frame's
+entire claim is that panels align across a row — seams, header heights, footer
+baselines — and that claim cannot be verified on isolated catalog cards. So the five
+are assembled once, in one place, under a caption that says what it is: a specimen,
+not a product screen.
+
 ```css
-.cockpit-row {
+.specimen-row {
   display: grid;
   grid-template-columns:
     minmax(280px, 1.60fr)   /* balance  */
@@ -394,7 +475,30 @@ widths (1280 / 1440 / 1920 / 2560): horizontal overflow 0, no `flex-wrap` anywhe
 
 ---
 
-## P6 — Hardening
+## P7 — Views 03 / 04 / 05
+
+Three views describe the kit, and two of them are about to be wrong.
+
+**04 Tokens.** It prints the surface ladder, the six accents and the type ladder as
+literal swatches. Batch A changes the ladder and `--green`, so this view is the one that
+must be regenerated or it will document the old identity with the new colours around it.
+Add: `--font-command` with its rule, `--panel-ft-lg`, and the two log tokens.
+
+**03 Patterns.** The panel-anatomy panel currently shows the frame as it was. It becomes
+the **live spec of `PANEL-FRAME.md`** — the slots in order, the two footer forms, the
+five states, and the forbidden list as visible counter-examples. A pattern view that
+disagrees with the frame is worse than no pattern view.
+
+**05 Spec.** Five rules, focus contract, spacing ladder, locked decisions. Amend the
+locked-decisions list with the P0 changes, and add the one new rule this release
+introduces: **commands are set differently from measurements** (`SOUL.md` §5).
+
+Cheap phase, high value: it is the difference between a kit that has a constitution and
+a kit that has a stylesheet.
+
+---
+
+## P8 — Hardening
 
 | Item | Where | Check |
 |---|---|---|
@@ -422,26 +526,52 @@ Plus one the intake adds: **contrast assertions** on every text/surface pair, ta
 
 ---
 
+## P9 — Full rollout
+
+Only after Batch B's gate **and** a look at Batch C's result. This is the phase that
+turns the trial into the identity:
+
+| Target | Change |
+|---|---|
+| 01 Console | seven panels get the frame: ids, footers, one title each |
+| 02 Components | eight panels, same |
+| 03 / 04 / 05 | already done in P7; verify against the new frame |
+| 06 Trading OS | already done in P2; verify nothing drifted |
+| Three skins | AEON, REDSHIFT, GRAYSCALE re-checked against the neutral ladder |
+| Six views × four widths | overflow 0, header heights identical, footer seams aligned |
+
+The rollout is one commit per view, not one commit for the lot — so a regression can be
+reverted without losing the other four.
+
+---
+
 ## Order of work, if you say go
 
 | # | Phase | Deliverable | Gate |
 |---|---|---|---|
-| 1 | P0 | amendments to #3, #9, #10, #13 + `SOUL.md` ratified | your sign-off |
-| 2 | P1.1 | neutral ladder + 2 skins re-derived | contrast script green |
-| 3 | P1.2–1.4 | type/space/motion quantized | `k` sheet committed as the test fixture |
-| 4 | P2 | panel frame + `.panel-ft--cells` | neighbour test on the balance panel |
-| 5 | P3.1 | matrix | its own commit |
-| 6 | P3.2 | readout | its own commit |
-| 7 | P3.3 | order ticket | its own commit, armed state tested |
-| 8 | P4 | log component | height-lock holds; bus is its only input |
-| 9 | P5 | cockpit row, `fr` ratios | 4 widths, 0 overflow, ratios within 1% |
-| 10 | P6 | hardening | all four verification checks |
-| 11 | — | `./build.sh` three `ok`, tag `v0.5.0` | annotated, with hash |
+| 1 | **P0** | amendments #3, #5, #9, #10, #13 + `SOUL.md` already ratified | your read, 1 commit |
+| 2 | **P1.1** | neutral ladder, `#6AFF00`, 2 skins re-derived | contrast script green, 12 tokens |
+| 3 | **P1.2–1.4** | type / space / motion quantized, `--font-command` | `k` sheet is the test fixture |
+| 4 | **P2.1** | frame primitives: `.panel-id`, `.panel-ft--cells`, `--panel-ft-lg` | one commit, no markup yet |
+| 5 | **P2.2** | view 06's nine panels: ids, 4 footers, title audit | 3 widths, 3 checks |
+| — | **GATE** | screenshots for your approval | **you say go** |
+| 6 | P3.1 | matrix | own commit |
+| 7 | P3.2 | readout | own commit |
+| 8 | P3.3 | order ticket, armed | own commit, arming tested |
+| 9 | P4 | log | height lock holds, bus is the only input |
+| 10 | P5 | catalog wiring, views 01 + 02 | every component reachable in 2 clicks |
+| 11 | P6 | specimen row, `fr` ratios | 4 widths, 0 overflow, ratios ±1% |
+| 12 | P7 | views 03 / 04 / 05 | 04 matches the new tokens exactly |
+| 13 | P8 | hardening | four verification checks |
+| 14 | P9 | rollout, one commit per view | your second look |
+| 15 | — | `./build.sh` three `ok`, tag `v0.5.0` | annotated, with hash |
 
-No long pole. **P1 is one sitting; P2–P3 are three; P4–P5–P6 are half a day each.**
-The release is roughly a week of work, and every phase ends in something you can look
-at. That is the practical dividend of parking the chart: no phase is a research
-project.
+No long pole. **Batch A is one sitting; P2 is one; each of P3–P7 is half a day; P8 is
+one; P9 is one per view.** Every phase ends in something you can look at, and every
+gate is a screenshot rather than a description.
+
+**Batch A + P2 is the first thing built**, cumulatively and in that order: P0 without P1
+changes no pixels, and P1 without P0 writes CSS against locks that still say `#B8FF3D`.
 
 ---
 
@@ -452,11 +582,16 @@ release ships.
 
 - Do not reopen a decision in `INTAKE` §7 to get past an implementation problem — stop
   the phase and amend the document first
-- Build a chart, in any version, only when asked in that version
-- Add a seventh accent
-- Add a font size to the ladder
-- Add a dependency
-- Ship `CLOSE ALL` as a single click
-- Reissue `0.4.0`
-- Replace your measured composition with a span quantization that changes the ratios
-- Set a number in `--font-command`, at any size, for any reason
+- Do not build a chart, in any version, unless asked in that version
+- Do not add a seventh accent
+- Do not add a font size to the ladder
+- Do not add a dependency
+- Do not ship `CLOSE ALL` as a single click
+- Do not reissue `0.4.0`
+- Do not replace the measured composition with a span quantization that changes the
+  ratios
+- Do not set a number in `--font-command`, at any size, for any reason
+- Do not put a new component inside view 06 — it is the frame's acceptance target, not
+  a home
+- Do not ship a view-scoped override (`body[data-view=…] .panel`) to fake a scoped
+  rollout

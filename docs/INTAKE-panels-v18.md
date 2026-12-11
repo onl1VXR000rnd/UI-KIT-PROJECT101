@@ -482,6 +482,7 @@ of elevation.
 | C9 | `CLOSE ALL` | **armed** | two-step, 3s, count and P&L on the button |
 | C10 | Panel frame | **every panel gets a house** — header, ticks, footer, focus ring | `.panel--chromeless` withdrawn; `docs/PANEL-FRAME.md` is now the spec |
 | C11 | Telemetry depth | **exactly 4 rows.** Newest first, oldest dropped | `--log-rows: 4` is a lock, not a knob. No buffer, no scroll, no growth. §7.4 |
+| C12 | Where the five panels live | **01 Console + 02 Components.** View 06 keeps its nine panels and gains none of them | The trial in P2 is the *frame*, not the components. `PLAN` §0, P5 |
 
 ### 7.3 Orbitron: words, never numbers
 
@@ -581,10 +582,11 @@ is what lets the side column set the row height for the other three panels
 - [x] Export artifacts identified and scheduled for deletion
 - [x] A11y and destructive-action gaps listed with fixes
 - [x] Scope fixed: five panels, chart parked
-- [x] All eleven decisions closed (C1–C11)
+- [x] All twelve decisions closed (C1–C12)
 - [x] Panel frame specified for all five panels (`PANEL-FRAME.md`)
 - [x] **`k` signed off** — 2026-12-11
 - [x] `docs/SOUL.md` ratified — 2026-12-11
+- [x] Placement agreed: components in 01/02, view 06 unchanged (C12)
 - [ ] `DECISIONS.md` amendments written for #3, #9, #10, #13 — P0, first task of implementation
 
 ---
@@ -598,9 +600,10 @@ met, not a plan that has been approved in principle.
 |---|---|---|
 | **`k = 1.0864`** | every `u` measurement in the mock converts at this factor | §2, `PLAN` P1.2 |
 | **`SOUL.md`** | military structure, CRM rhythm, cyber as data accent — as a division of labour, not a blend | `PLAN` P0, all phases after |
-| **C1–C11** | scope, version, colour, fonts, ticket, arming, frame, log depth | §7 |
+| **C1–C12** | scope, version, colour, fonts, ticket, arming, frame, log depth, placement | §7 |
 | **Chart parked** | not in v0.5.0, no date, 100 candles when asked | `PARKED.md` §1 |
 | **Advanced log parked** | the real log panel is a later release; this one is the specimen | `PARKED.md` §2 |
+| **Placement (C12)** | five components into 01/02; view 06 stays nine panels and is the frame's acceptance target | `PLAN` P5, P6 |
 
 Implementation begins at P0 and moves through P1–P6 in the order given in
 `PLAN-v0.5.0.md`. No decision in this document is reopened by an implementation

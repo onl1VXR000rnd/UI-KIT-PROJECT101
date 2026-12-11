@@ -31,6 +31,9 @@ Record: `docs/INTAKE-panels-v18.md` §9.
 - `--green` `#B8FF3D` → `#6AFF00`; the surface ladder neutralised (navy cast removed).
 - Telemetry header meta `4 / 200` → `4 ROWS` (there is no 200-line buffer), footer
   `AUTOSCROLL ON` → `NEWEST FIRST` (nothing scrolls when the newest row is on top).
+- Rollout is phased. P2 applies the frame to view 06 only — its nine panels, scoped by
+  markup rather than by selector. The five new components land in views 01 and 02; view
+  06 gains none of them. Full rollout is P9, after the trial is approved.
 
 ### Removed
 - Two export artifacts from the mock: `calc(u*21.4896 + 3.696px + 0.4mm)` and

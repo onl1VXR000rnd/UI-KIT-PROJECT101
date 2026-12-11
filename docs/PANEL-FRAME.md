@@ -60,6 +60,19 @@ exactly what a standing fact is.
 *role* (a footer that holds cells), not a new number for an existing role — which is
 the only condition under which a token may be added (`SOUL.md` §8).
 
+### Blast radius during the trial
+
+The frame is applied to view 06's nine panels first, and "first" has to be true in CSS.
+It is, because the new rules match markup — `.panel-id`, `.panel-ft--cells`, the fixed
+slot order — and a panel without that markup cannot match them. `.panel`'s own rules
+(padding, seam, ticks, focus) are unchanged in P2; changing those would move all six
+views at once and the trial would be unreadable.
+
+No `body[data-view="redesign"] .panel` overrides. A view-scoped selector is how a
+temporary trial becomes permanent archaeology, and `JURISDICTION.md` §8 does not allow
+it. Batch A (tokens) does move every view, and that is correct: the trial judges
+structure against the final colour, not against the old one.
+
 ---
 
 ## 2. Rules
