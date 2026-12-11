@@ -261,6 +261,28 @@
     });
   }
 
+  /* --------------------------------------------------------- readout tick
+     A flash is a state change, so the specimen needs a way to change a value
+     without waiting for a feed. Demo wiring only: the component's behaviour
+     is the class, and the class is what a real feed would toggle.
+     -------------------------------------------------------------------- */
+  var ro = $('[data-readout]');
+  var roBtn = $('[data-readout-tick]');
+  if (ro && roBtn) {
+    var roValue = $('[data-readout-value]', ro);
+    var roBase = 100802.46;
+    roBtn.addEventListener('click', function () {
+      var delta = (Math.random() - 0.45) * 240;
+      roBase += delta;
+      roValue.textContent = '$' + roBase.toLocaleString('en-US', {
+        minimumFractionDigits: 2, maximumFractionDigits: 2
+      });
+      roValue.classList.remove('is-flash-up', 'is-flash-down');
+      void roValue.offsetWidth;
+      roValue.classList.add(delta >= 0 ? 'is-flash-up' : 'is-flash-down');
+    });
+  }
+
   /* -------------------------------------------------------------- misc */
   $$('[data-toast]').forEach(function (b) {
     b.addEventListener('click', function () {

@@ -10,7 +10,7 @@
 <!-- ?v= is the content hash of src/, written by hand, checked by build.sh.
      It binds this markup to the stylesheet it was drawn against: if this
      document is new, the CSS it loads is new. Do not remove it. -->
-<link rel="stylesheet" href="dist/aeon.css?v=1ba30263">
+<link rel="stylesheet" href="dist/aeon.css?v=193fa8de">
 </head>
 
 <body data-view="console">
@@ -928,6 +928,60 @@
     </div>
   </section>
 
+  <!-- ---------------- READOUT ---------------- -->
+  <section data-v="components" class="panel c-6" aria-label="Readout">
+    <div class="panel-hd">
+      <span class="panel-title">Account</span>
+      <span class="u-spacer"></span>
+      <span class="panel-meta">USD &middot; LIVE</span>
+      <div class="panel-actions">
+        <button class="btn btn--sm btn--ghost" data-readout-tick>TICK</button>
+      </div>
+    </div>
+    <div class="panel-bd panel-bd--pad panel-bd--spread">
+      <div class="readout readout--accent" data-readout>
+        <span class="readout__label">Balance</span>
+        <span class="readout__value num" data-readout-value>$100,802.46</span>
+      </div>
+      <div class="readout__row">
+        <div class="readout__sub">
+          <span class="readout__k">Equity</span>
+          <span class="readout__v num">101,924.46</span>
+        </div>
+        <div class="readout__sub">
+          <span class="readout__k">Free margin</span>
+          <span class="readout__v num">100,394.46</span>
+        </div>
+        <div class="readout__sub">
+          <span class="readout__k">Floating</span>
+          <span class="readout__v num readout__v--up">+1,122.00</span>
+        </div>
+      </div>
+      <div class="readout__row">
+        <div class="readout__sub">
+          <span class="readout__k">Realized today</span>
+          <span class="readout__v num readout__v--up">+2,840.10</span>
+        </div>
+        <div class="readout__sub">
+          <span class="readout__k">Swap</span>
+          <span class="readout__v num readout__v--down">&minus;1.08</span>
+        </div>
+        <div class="readout__sub">
+          <span class="readout__k">PoR</span>
+          <span class="readout__v num">1.0111</span>
+        </div>
+      </div>
+      <div class="readout__meter">
+        <span class="readout__k">Gross exposure</span>
+        <span class="meter"><i style="--v:53%"></i></span>
+        <span class="readout__v num">4,240.00</span>
+      </div>
+    </div>
+    <div class="panel-ft">
+      <span>SYNC 14:32:07</span><span class="u-spacer"></span><span>OANDA</span>
+    </div>
+  </section>
+
   <!-- ==================== v0.5.0 · P3 SPECIMENS ====================
        Three new components, in the catalog rather than in view 06: view 06 is
        the frame's acceptance target, not a home for new work. Each panel is
@@ -1777,7 +1831,7 @@
   <span class="u-spacer"></span>
   <span class="sb-hint"><span class="kbd">CTRL</span><span class="kbd">K</span> COMMAND</span>
   <span class="sb-hint"><span class="kbd">?</span> KEYS</span>
-  <span>AEON 0.5.0 &middot; BUILD 1ba30263</span>
+  <span>AEON 0.5.0 &middot; BUILD 193fa8de</span>
 </footer>
 
 <!-- ======================================================================

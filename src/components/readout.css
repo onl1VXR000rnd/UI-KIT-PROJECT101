@@ -1,0 +1,135 @@
+/* ==========================================================================
+   AEON COMPONENT UI KIT / components / readout
+   One figure, set as large as the system allows, with its sub-figures under
+   it. The balance panel is the reason this exists; anything with a single
+   number the operator watches belongs in the same shape.
+
+   THE VALUE IS --font-mono. NEVER --font-command.
+
+   Orbitron's 1 advances 391 units and its 8 advances 834 - a 2.1x difference
+   - and it carries no tnum at all. "$10,542.50" is 6521 units; "$11,111.11"
+   is 3979. At --fs-32 that is an 81px swing, a quarter of a 326px panel, on
+   every tick (INTAKE 7.3). A hero figure in Orbitron is not a style choice,
+   it is a defect. The military voice in this panel comes from the header and
+   the tracking, not from the number.
+
+   There is no data-len stepping. One size. The mock dropped 40u to 36u when
+   the string passed ten characters, which is 29.3px - 18% off both --fs-24
+   and --fs-32, and it was triggered by string length, so a currency symbol
+   silently resized the hero (INTAKE 4.2). Type size is never a function of
+   content. If the string overflows, the formatter compacts it.
+   ========================================================================== */
+
+.readout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  min-width: 0;
+}
+
+.readout__label {
+  font-family: var(--font-core);
+  font-size: var(--fs-9);
+  font-weight: 500;
+  letter-spacing: var(--tr-caps);
+  text-transform: uppercase;
+  color: var(--fg-3);
+  line-height: 1;
+}
+
+.readout__value {
+  font-family: var(--font-mono);
+  font-size: var(--fs-32);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums slashed-zero;
+  letter-spacing: -0.01em;
+  color: var(--fg-1);
+  line-height: 1;
+  /* the flash tints the box, so the box needs a hair of its own air or the
+     tint stops 1px from the glyph and reads as a smudge */
+  display: inline-block;
+  align-self: flex-start;
+  padding: 0 2px;
+  margin: 0 -2px;
+}
+
+/* the account is not a delta, so it is not green. Blue owns "this is the
+   instrument reading", and it is the only place blue touches a figure. */
+.readout--accent .readout__value { color: var(--blue); }
+
+/* --- flash --------------------------------------------------------------
+   A tint that decays, not a glow (DECISIONS 9 as amended). text-shadow was
+   the mock's medium: legible on a 32px hero, a smear on an 11px cell, and
+   glow outside the three permitted states. The keyframes are shared with
+   the table cell flash - one medium, one duration, one name.
+   ---------------------------------------------------------------------- */
+.readout__value.is-flash-up   { animation: aeon-flash-up var(--dur-4) var(--ease-out); }
+.readout__value.is-flash-down { animation: aeon-flash-down var(--dur-4) var(--ease-out); }
+
+/* --- sub-readouts -------------------------------------------------------
+   Three up, divided by the same hairline the panel uses. Each is a caption
+   and a figure, and the figure is one step below the hero so the hierarchy
+   survives being read in a glance order.
+   ---------------------------------------------------------------------- */
+.readout__row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--bd);
+  background: var(--line);
+  border-top: var(--bd) solid var(--line);
+  margin-top: var(--sp-2);
+}
+
+.readout__sub {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  min-width: 0;
+  padding: var(--sp-2) var(--sp-3) 0 0;
+  background: var(--s-0);
+}
+
+.readout__k {
+  font-family: var(--font-core);
+  font-size: var(--fs-9);
+  font-weight: 500;
+  letter-spacing: var(--tr-caps);
+  text-transform: uppercase;
+  color: var(--fg-3);
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.readout__v {
+  font-family: var(--font-mono);
+  font-size: var(--fs-15);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums slashed-zero;
+  letter-spacing: 0;
+  color: var(--fg-1);
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.readout__v--up   { color: var(--green); }
+.readout__v--down { color: var(--red); }
+.readout__v--mute { color: var(--fg-3); }
+
+/* --- a sub-fact that is a proportion ------------------------------------
+   A ratio with a bar next to it is read in one glance; the same ratio as a
+   number is read in two. The bar is the kit's own meter, so it already
+   carries --blue and the transition, and it stretches because .meter is
+   flex: 1 1 auto.
+   ---------------------------------------------------------------------- */
+.readout__meter {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+.readout__meter .readout__k { flex: 0 0 auto; }
+/* the value in a meter row is a qualifier, not a reading: one step down from
+   the sub-readout figure so it does not compete with the row above it */
+.readout__meter .readout__v { font-size: var(--fs-11); }

@@ -93,15 +93,10 @@
 .delta--down { color: var(--red); }
 .delta--flat { color: var(--fg-3); }
 
-/* --- tick flash: background only, no glow ------------------------------ */
-@keyframes aeon-flash-up {
-  0%   { background-color: var(--flash-up); }
-  100% { background-color: transparent; }
-}
-@keyframes aeon-flash-down {
-  0%   { background-color: var(--flash-down); }
-  100% { background-color: transparent; }
-}
+/* --- tick flash: background only, no glow ------------------------------
+   The keyframes are in motion.css - the readout flashes with the same medium,
+   and a per-component copy of the animation is a second flash speed waiting
+   to happen. What stays here is where the class is allowed to land. */
 .tbl td.flash-up   { animation: aeon-flash-up var(--dur-4) var(--ease-out); }
 .tbl td.flash-down { animation: aeon-flash-down var(--dur-4) var(--ease-out); }
 

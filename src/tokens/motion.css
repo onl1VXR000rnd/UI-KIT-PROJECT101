@@ -16,6 +16,23 @@
      so a skin can remap them with the rest of its palette. */
 }
 
+/* --- the value flash ----------------------------------------------------
+   One medium, one duration, one name. It lives here rather than in the
+   component that first needed it, because two components now flash - a table
+   cell and the hero readout - and two copies of an animation is how a kit
+   ends up with two flash speeds that nobody notices until a screenshot.
+   The medium is a background tint that decays, never a text-shadow: glow on
+   text is a state, and a value changing is not a state (DECISIONS 9).
+   ---------------------------------------------------------------------- */
+@keyframes aeon-flash-up {
+  0%   { background-color: var(--flash-up); }
+  100% { background-color: transparent; }
+}
+@keyframes aeon-flash-down {
+  0%   { background-color: var(--flash-down); }
+  100% { background-color: transparent; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
