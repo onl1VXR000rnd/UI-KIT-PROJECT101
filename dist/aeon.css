@@ -1,7 +1,7 @@
 /*!
- * AEON Component UI Kit v0.3.1
+ * AEON Component UI Kit v0.5.0
  * Dark-only control surface. Zero radius, zero shadow, zero decoration.
- * build dd24f0aa
+ * build b8c952d6
  * Generated file - edit src/ and run ./build.sh
  */
 
@@ -12,26 +12,33 @@
    ========================================================================== */
 
 :root {
-  /* --- surfaces: a real luminance ladder, 1.5-2.6x per step ------------- */
-  --void:        #010108;   /* app backdrop, only behind panels           */
-  --s-sunken:    #02020A;   /* input wells, grid body                     */
-  --s-0:         #04040E;   /* panel base                                 */
-  --s-1:         #0A0A1E;   /* panel header, toolbar                      */
-  --s-2:         #10102B;   /* hover                                      */
-  --s-3:         #17173C;   /* active / pressed                           */
-  --s-4:         #1E1E4A;   /* overlay / popover                          */
+  /* --- surfaces: neutral, no hue -----------------------------------------
+     These used to be navy (#04040E is R4 G4 B14). A hue on every surface
+     means the background is speaking, and blue-as-interaction then has to
+     compete with a blue room. Now blue is the only blue on screen.
+     The ladder ORDERS surfaces; it does not separate them. Adjacent steps are
+     1.03-1.35:1, which is invisible as a fill difference and visible as a
+     1px seam. That is why --line is not optional.
+     ---------------------------------------------------------------------- */
+  --void:        #050506;   /* app backdrop, only behind panels           */
+  --s-sunken:    #000000;   /* input wells - true black is right on OLED  */
+  --s-0:         #0A0A0C;   /* panel base                                 */
+  --s-1:         #101012;   /* panel header, toolbar                      */
+  --s-2:         #17171A;   /* hover                                      */
+  --s-3:         #1F1F23;   /* active / pressed                           */
+  --s-4:         #28282D;   /* overlay / popover                          */
 
-  /* --- lines: cool white, never black ---------------------------------- */
-  --line:        rgba(140, 150, 200, 0.14);
-  --line-2:      rgba(140, 150, 200, 0.26);
-  --line-3:      rgba(140, 150, 200, 0.42);
+  /* --- lines: near-white, never black ---------------------------------- */
+  --line:        rgba(205, 208, 216, 0.13);
+  --line-2:      rgba(205, 208, 216, 0.26);
+  --line-3:      rgba(205, 208, 216, 0.42);
 
   /* --- text: no pure white, it blooms on OLED --------------------------- */
-  --fg-1:        #E6E8F5;   /* 16.7:1 on --s-0 */
-  --fg-2:        #A2A9C7;   /*  8.8:1 */
-  --fg-3:        #7A81A6;   /*  5.4:1 */
-  --fg-4:        #4E5474;   /*  2.6:1 - decorative only */
-  --fg-inv:      #05050C;
+  --fg-1:        #EDEDF0;   /* 16.9:1 on --s-0 */
+  --fg-2:        #A8A8B0;   /*  8.4:1 */
+  --fg-3:        #7E7E88;   /*  4.9:1 - the floor for text */
+  --fg-4:        #4E4E57;   /*  2.4:1 - decorative only */
+  --fg-inv:      #08080A;
 
   /* --- accents: base / hi / dim, one hue one job ----------------------- */
   --blue:        #2E7BFF;   /* 5.2:1  PRIMARY - interaction             */
@@ -39,9 +46,14 @@
   --blue-dim:    rgba(46, 123, 255, 0.14);
   --blue-ghost:  rgba(46, 123, 255, 0.06);
 
-  --green:       #B8FF3D;   /* 16.9:1 SECONDARY - live / up             */
-  --green-hi:    #CDFF76;
-  --green-dim:   rgba(184, 255, 61, 0.12);
+  /* hue 95: green enough to read as up, without lemon's warning-yellow cast
+     and without the terminal cosplay of matrix green at 112. 15.0:1 on --s-0.
+     Never a fill behind white text (1.32:1) - if a filled up-state is needed,
+     the label is black (15.9:1). */
+  --green:       #6AFF00;
+  --green-hi:    #9BFF4D;
+  --green-dim:   rgba(106, 255, 0, 0.12);
+  --green-bd:    rgba(106, 255, 0, 0.40);
 
   --red:         #FF3B4E;   /* 5.8:1  down / destructive / breach       */
   --red-hi:      #FF6B78;
@@ -70,8 +82,18 @@
   --glow-crit:   0 0 12px -3px rgba(255, 59, 78, 0.55);
   --glow-armed:  0 0 14px -4px rgba(255, 197, 61, 0.50);
 
-  /* --- selection / caret ------------------------------------------------ */
-  --sel:         rgba(46, 123, 255, 0.30);
+  /* --- selection / caret ------------------------------------------------
+     Neutral, not blue: a blue wash on a blue-ish selection made the selected
+     row indistinguishable from the focused one.
+     ---------------------------------------------------------------------- */
+  --sel:         rgba(255, 255, 255, 0.14);
+
+  /* --- value flash: a tint, not a glow (DECISIONS #9) -------------------
+     These lived in motion.css, which was wrong - they are colour, and a skin
+     that remaps --green has to remap its flash too.
+     ---------------------------------------------------------------------- */
+  --flash-up:    rgba(106, 255, 0, 0.10);
+  --flash-down:  rgba(255, 59, 78, 0.11);
 }
 
 /* ==========================================================================
@@ -106,6 +128,7 @@
   --green:       #FFB347;
   --green-hi:    #FFC978;
   --green-dim:   rgba(255, 179, 71, 0.14);
+  --green-bd:    rgba(255, 179, 71, 0.40);
 
   --red:         #FF3B2F;
   --red-hi:      #FF6B5F;
@@ -125,6 +148,9 @@
   --glow-armed:  0 0 14px -4px rgba(255, 208, 138, 0.45);
 
   --sel:         rgba(255, 107, 61, 0.30);
+
+  --flash-up:    rgba(255, 179, 71, 0.12);
+  --flash-down:  rgba(255, 59, 47, 0.13);
 }
 
 /* ==========================================================================
@@ -156,7 +182,7 @@
 
   --fg-1:      #DEDEDE;   /* deliberately below white so "up" can outrank it */
   --fg-2:      #A6A6A6;
-  --fg-3:      #7C7C7C;
+  --fg-3:      #858585;   /* was #7C7C7C - 4.34:1 on --s-1, under AA */
   --fg-4:      #545454;
   --fg-inv:    #000000;
 
@@ -168,6 +194,7 @@
   --green:     #FFFFFF;   /* up: max luminance                            */
   --green-hi:  #FFFFFF;
   --green-dim: rgba(255, 255, 255, 0.16);
+  --green-bd:  rgba(255, 255, 255, 0.40);
 
   --red:       #7A7A7A;   /* down: dim + glyph + weight                   */
   --red-hi:    #969696;
@@ -187,6 +214,11 @@
   --glow-armed: 0 0 0 1px rgba(255, 255, 255, 0.9);
 
   --sel: rgba(255, 255, 255, 0.28);
+
+  /* the flash is luminance, not hue - a red tint in a grayscale skin would be
+     the one colour the skin exists to remove */
+  --flash-up:   rgba(255, 255, 255, 0.16);
+  --flash-down: rgba(255, 255, 255, 0.07);
 }
 
 /* hazard cannot be a hue — it becomes the highest-contrast block on screen */
@@ -378,8 +410,8 @@
   --ease-out:   cubic-bezier(0.2, 0, 0, 1);
   --ease-inout: cubic-bezier(0.4, 0, 0.2, 1);
 
-  --flash-up:   rgba(184, 255, 61, 0.10);
-  --flash-down: rgba(255, 59, 78, 0.11);
+  /* --flash-up / --flash-down are colour, not timing: they live in color.css
+     so a skin can remap them with the rest of its palette. */
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1257,7 +1289,7 @@ hr { border: 0; border-top: var(--bd) solid var(--line); margin: 0; }
 }
 .badge .dot { width: 4px; height: 4px; }
 
-.badge--up    { color: var(--green);  border-color: rgba(184, 255, 61, 0.40);  background: var(--green-dim); }
+.badge--up    { color: var(--green);  border-color: var(--green-bd);  background: var(--green-dim); }
 .badge--down  { color: var(--red);    border-color: rgba(255, 59, 78, 0.40);   background: var(--red-dim); }
 .badge--warn  { color: var(--orange); border-color: rgba(255, 138, 31, 0.40);  background: var(--orange-dim); }
 .badge--info  { color: var(--blue);   border-color: rgba(46, 123, 255, 0.40);  background: var(--blue-dim); }

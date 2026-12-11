@@ -22,7 +22,7 @@
 }
 .badge .dot { width: 4px; height: 4px; }
 
-.badge--up    { color: var(--green);  border-color: rgba(184, 255, 61, 0.40);  background: var(--green-dim); }
+.badge--up    { color: var(--green);  border-color: var(--green-bd);  background: var(--green-dim); }
 .badge--down  { color: var(--red);    border-color: rgba(255, 59, 78, 0.40);   background: var(--red-dim); }
 .badge--warn  { color: var(--orange); border-color: rgba(255, 138, 31, 0.40);  background: var(--orange-dim); }
 .badge--info  { color: var(--blue);   border-color: rgba(46, 123, 255, 0.40);  background: var(--blue-dim); }

@@ -10,7 +10,7 @@
 <!-- ?v= is the content hash of src/, written by hand, checked by build.sh.
      It binds this markup to the stylesheet it was drawn against: if this
      document is new, the CSS it loads is new. Do not remove it. -->
-<link rel="stylesheet" href="dist/aeon.css?v=dd24f0aa">
+<link rel="stylesheet" href="dist/aeon.css?v=b8c952d6">
 </head>
 
 <body data-view="console">
@@ -22,7 +22,7 @@
   <div class="brand">
     <span class="brand-mark" aria-hidden="true"></span>
     <span class="brand-name">AEON <span>/ UI</span></span>
-    <span class="brand-build">0.3.1</span>
+    <span class="brand-build">0.5.0</span>
   </div>
 
   <nav class="nav" aria-label="Primary">
@@ -101,7 +101,7 @@
     <button data-skin-set="grayscale" aria-pressed="false">GRAYSCALE</button>
   </div>
 
-  <button class="btn btn--sm btn--primary" data-copy="--blue:#2E7BFF; --green:#B8FF3D; --red:#FF3B4E; --gold:#FFC53D;">
+  <button class="btn btn--sm btn--primary" data-copy="--blue:#2E7BFF; --green:#6AFF00; --red:#FF3B4E; --gold:#FFC53D;">
     COPY TOKENS
   </button>
 </div>
@@ -573,44 +573,44 @@
   <section data-v="tokens" class="panel c-12" aria-label="Surfaces">
     <div class="panel-hd">
       <span class="panel-title">Surface Ladder</span>
-      <span class="panel-meta">7 STEPS &middot; 1.5&#8211;2.6&times; LUMINANCE</span>
+      <span class="panel-meta">7 STEPS &middot; 1.03&#8211;1.35:1 &middot; ORDER, NOT SEPARATION</span>
       <span class="u-spacer"></span>
       <span class="panel-meta">CANONICAL VALUES &middot; SKIN OVERRIDES AT RUNTIME</span>
     </div>
     <div class="panel-bd panel-bd--pad">
       <div class="sw-grid" style="grid-template-columns:repeat(7,1fr)">
-        <button class="sw" data-hex="#010108" data-name="void">
+        <button class="sw" data-hex="#050506" data-name="void">
           <span class="sw-chip" style="background:var(--void)"></span>
-          <span class="sw-info"><span class="sw-n">Void</span><span class="sw-h">#010108</span></span>
+          <span class="sw-info"><span class="sw-n">Void</span><span class="sw-h">#050506</span></span>
         </button>
-        <button class="sw" data-hex="#02020A" data-name="sunken">
+        <button class="sw" data-hex="#000000" data-name="sunken">
           <span class="sw-chip" style="background:var(--s-sunken)"></span>
-          <span class="sw-info"><span class="sw-n">Sunken</span><span class="sw-h">#02020A</span></span>
+          <span class="sw-info"><span class="sw-n">Sunken</span><span class="sw-h">#000000</span></span>
         </button>
-        <button class="sw" data-hex="#04040E" data-name="s-0">
+        <button class="sw" data-hex="#0A0A0C" data-name="s-0">
           <span class="sw-chip" style="background:var(--s-0)"></span>
-          <span class="sw-info"><span class="sw-n">S-0</span><span class="sw-h">#04040E</span></span>
+          <span class="sw-info"><span class="sw-n">S-0</span><span class="sw-h">#0A0A0C</span></span>
         </button>
-        <button class="sw" data-hex="#0A0A1E" data-name="s-1">
+        <button class="sw" data-hex="#101012" data-name="s-1">
           <span class="sw-chip" style="background:var(--s-1)"></span>
-          <span class="sw-info"><span class="sw-n">S-1</span><span class="sw-h">#0A0A1E</span></span>
+          <span class="sw-info"><span class="sw-n">S-1</span><span class="sw-h">#101012</span></span>
         </button>
-        <button class="sw" data-hex="#10102B" data-name="s-2">
+        <button class="sw" data-hex="#17171A" data-name="s-2">
           <span class="sw-chip" style="background:var(--s-2)"></span>
-          <span class="sw-info"><span class="sw-n">S-2</span><span class="sw-h">#10102B</span></span>
+          <span class="sw-info"><span class="sw-n">S-2</span><span class="sw-h">#17171A</span></span>
         </button>
-        <button class="sw" data-hex="#17173C" data-name="s-3">
+        <button class="sw" data-hex="#1F1F23" data-name="s-3">
           <span class="sw-chip" style="background:var(--s-3)"></span>
-          <span class="sw-info"><span class="sw-n">S-3</span><span class="sw-h">#17173C</span></span>
+          <span class="sw-info"><span class="sw-n">S-3</span><span class="sw-h">#1F1F23</span></span>
         </button>
-        <button class="sw" data-hex="#1E1E4A" data-name="s-4">
+        <button class="sw" data-hex="#28282D" data-name="s-4">
           <span class="sw-chip" style="background:var(--s-4)"></span>
-          <span class="sw-info"><span class="sw-n">S-4</span><span class="sw-h">#1E1E4A</span></span>
+          <span class="sw-info"><span class="sw-n">S-4</span><span class="sw-h">#28282D</span></span>
         </button>
       </div>
 
       <div class="spec-note" style="margin-top:var(--sp-3)">
-        Hierarchy comes from luminance, never from shadow. Lines are cool white at 14 / 26 / 42% &#8212;
+        Hierarchy comes from luminance, never from shadow. Lines are near-white at 13 / 26 / 42% &#8212;
         a black border on a near-black surface is invisible, and invisible structure is not structure.
       </div>
     </div>
@@ -630,11 +630,11 @@
       </div>
 
       <div class="acc-list">
-        <div class="acc-row"><span class="acc-chip" style="background:var(--blue)"></span><span class="acc-name">Blue</span><span class="acc-hex">#2E7BFF</span><span class="acc-cr">5.2:1</span><span class="acc-role">Interaction &#8212; focus border, active tab, selection, link</span></div>
-        <div class="acc-row"><span class="acc-chip" style="background:var(--green)"></span><span class="acc-name">Green</span><span class="acc-hex">#B8FF3D</span><span class="acc-cr">16.9:1</span><span class="acc-role">Live feed, streaming, connected, positive P&amp;L</span></div>
-        <div class="acc-row"><span class="acc-chip" style="background:var(--red)"></span><span class="acc-name">Red</span><span class="acc-hex">#FF3B4E</span><span class="acc-cr">5.8:1</span><span class="acc-role">Negative P&amp;L, destructive action, limit breach</span></div>
-        <div class="acc-row"><span class="acc-chip" style="background:var(--orange)"></span><span class="acc-name">Orange</span><span class="acc-hex">#FF8A1F</span><span class="acc-cr">8.7:1</span><span class="acc-role">Degraded &#8212; latency, stale quote, partial fill</span></div>
-        <div class="acc-row"><span class="acc-chip" style="background:var(--gold)"></span><span class="acc-name">Gold</span><span class="acc-hex">#FFC53D</span><span class="acc-cr">12.8:1</span><span class="acc-role">Privileged &#8212; focus ring, armed state, EXECUTE only</span></div>
+        <div class="acc-row"><span class="acc-chip" style="background:var(--blue)"></span><span class="acc-name">Blue</span><span class="acc-hex">#2E7BFF</span><span class="acc-cr">5.1:1</span><span class="acc-role">Interaction &#8212; focus border, active tab, selection, link</span></div>
+        <div class="acc-row"><span class="acc-chip" style="background:var(--green)"></span><span class="acc-name">Green</span><span class="acc-hex">#6AFF00</span><span class="acc-cr">15.0:1</span><span class="acc-role">Live feed, streaming, connected, positive P&amp;L</span></div>
+        <div class="acc-row"><span class="acc-chip" style="background:var(--red)"></span><span class="acc-name">Red</span><span class="acc-hex">#FF3B4E</span><span class="acc-cr">5.6:1</span><span class="acc-role">Negative P&amp;L, destructive action, limit breach</span></div>
+        <div class="acc-row"><span class="acc-chip" style="background:var(--orange)"></span><span class="acc-name">Orange</span><span class="acc-hex">#FF8A1F</span><span class="acc-cr">8.4:1</span><span class="acc-role">Degraded &#8212; latency, stale quote, partial fill</span></div>
+        <div class="acc-row"><span class="acc-chip" style="background:var(--gold)"></span><span class="acc-name">Gold</span><span class="acc-hex">#FFC53D</span><span class="acc-cr">12.5:1</span><span class="acc-role">Privileged &#8212; focus ring, armed state, EXECUTE only</span></div>
         <div class="acc-row"><span class="acc-chip" style="background:var(--navy)"></span><span class="acc-name" style="color:var(--fg-3)">Navy</span><span class="acc-hex">#1B2A6B</span><span class="acc-cr">struct</span><span class="acc-role">Structure, not signal &#8212; heatmap, chart grid, cell band</span></div>
       </div>
       </div>
@@ -1645,7 +1645,7 @@
   <span class="u-spacer"></span>
   <span class="sb-hint"><span class="kbd">CTRL</span><span class="kbd">K</span> COMMAND</span>
   <span class="sb-hint"><span class="kbd">?</span> KEYS</span>
-  <span>AEON 0.3.1 &middot; BUILD dd24f0aa</span>
+  <span>AEON 0.5.0 &middot; BUILD b8c952d6</span>
 </footer>
 
 <!-- ======================================================================

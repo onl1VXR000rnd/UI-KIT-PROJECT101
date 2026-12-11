@@ -12,8 +12,8 @@
   --ease-out:   cubic-bezier(0.2, 0, 0, 1);
   --ease-inout: cubic-bezier(0.4, 0, 0.2, 1);
 
-  --flash-up:   rgba(184, 255, 61, 0.10);
-  --flash-down: rgba(255, 59, 78, 0.11);
+  /* --flash-up / --flash-down are colour, not timing: they live in color.css
+     so a skin can remap them with the rest of its palette. */
 }
 
 @media (prefers-reduced-motion: reduce) {
