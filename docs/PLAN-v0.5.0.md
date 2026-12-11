@@ -206,9 +206,18 @@ that lack one" — it is four smaller jobs:
 
 Three carriers, already in the kit, now used deliberately:
 
-1. ladder step between `--void` and `--s-0` — raise the gap from 1.03:1 to ~1.5:1
-   by darkening `--void` to `#050506` while `--s-0` stays `#0A0A0C`. Measured, not
-   eyeballed: run the contrast script, target 1.4–1.6:1 between adjacent surfaces.
+1. ladder step between `--void` and `--s-0`. **The target in the first draft of this
+   plan was wrong and is withdrawn.** It asked for 1.4–1.6:1 between adjacent
+   surfaces; measured, that requires the lighter surface at L\* ≈ 14 — a mid-grey
+   panel, not a dark one. On near-black, WCAG ratios compress to nothing: the whole
+   six-step ladder spans 1.03–1.35:1, and no arrangement of dark greys changes that.
+
+   So elevation is carried by the **hairline** (1.27:1 against `--s-0`, and 1px of it
+   is a visible edge where a 1.03:1 fill difference is not) plus the header sheen. The
+   ladder's job is *ordering*, not separation: it tells you which surface is nearer,
+   and the seam tells you where one ends. That is the honest mechanism, and it was
+   already the mechanism — this plan just had a number attached to it that no CSS could
+   reach.
 2. `--line` hairline on every panel edge. Non-negotiable — it is what makes a panel
    a frame instead of a region.
 3. header sheen, 2.2% white, unchanged.
