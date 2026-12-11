@@ -10,7 +10,7 @@
 <!-- ?v= is the content hash of src/, written by hand, checked by build.sh.
      It binds this markup to the stylesheet it was drawn against: if this
      document is new, the CSS it loads is new. Do not remove it. -->
-<link rel="stylesheet" href="dist/aeon.css?v=461de4aa">
+<link rel="stylesheet" href="dist/aeon.css?v=358fea58">
 </head>
 
 <body data-view="console">
@@ -1211,7 +1211,9 @@
   <!-- ============ ZONE 1 · COMMAND RAIL ============ -->
     <section data-v="redesign" class="panel c-8" aria-label="Close actions">
       <div class="panel-hd">
+        <span class="panel-id">01</span>
         <span class="panel-title">Close actions</span>
+        <span class="u-spacer"></span>
         <span class="panel-meta">6 OPEN &middot; +1,122.00</span>
       </div>
       <div class="panel-bd panel-bd--flush bd-flex">
@@ -1235,14 +1237,18 @@
           </div>
         </div>
       </div>
+      <div class="panel-ft"><span class="mono-9">SCOPE &middot; ALL OPEN</span><span class="u-spacer"></span><span class="mono-9">ARM 2.5s</span></div>
     </section>
 
     <section data-v="redesign" class="panel c-8" aria-label="Harvest target">
       <div class="panel-hd">
+        <span class="panel-id">02</span>
         <span class="panel-title">Harvest target</span>
-        <span class="panel-meta">GLOBAL LAYER</span>
         <span class="u-spacer"></span>
-        <span class="badge badge--up">ON</span>
+        <span class="panel-meta">GLOBAL LAYER</span>
+        <div class="panel-actions">
+          <span class="badge badge--up">ON</span>
+        </div>
       </div>
       <div class="panel-bd panel-bd--pad">
         <div class="form-grid form-grid--2">
@@ -1278,16 +1284,20 @@
           <p class="note" style="margin-top:var(--sp-2)">Runs above every mode and RR state. Harvests each winner once.</p>
         </div>
       </div>
+      <div class="panel-ft"><span class="mono-9">ABOVE EVERY MODE &middot; RR STATE</span></div>
     </section>
 
     <section data-v="redesign" class="panel c-8 panel--key" aria-label="Manual ticket">
       <div class="panel-hd">
+        <span class="panel-id">03</span>
         <span class="panel-title">Manual ticket</span>
-        <span class="panel-meta">AUD/USD</span>
         <span class="u-spacer"></span>
-        <span class="badge badge--info">1C</span>
+        <span class="panel-meta">AUD/USD</span>
+        <div class="panel-actions">
+          <span class="badge badge--info">1C</span>
+        </div>
       </div>
-      <div class="panel-bd panel-bd--pad">
+      <div class="panel-bd panel-bd--pad panel-bd--spread">
         <div class="form-grid form-grid--2">
           <label class="field">
             <span class="field-lbl">Side</span>
@@ -1319,10 +1329,8 @@
           <button class="btn btn--exec flex1" data-armed><span>EXECUTE</span></button>
           <button class="btn btn--ghost" style="width:56px;justify-content:center">ARM</button>
         </div>
-        <div class="row-2" style="margin-top:var(--sp-2)">
-          <span class="mono-9">NOTIONAL 32,960 &middot; FEE 3.20 &middot; RISK 210.00</span>
-        </div>
       </div>
+      <div class="panel-ft"><span class="mono-9">NOTIONAL 32,960 &middot; FEE 3.20 &middot; RISK 210.00</span></div>
     </section>
 
     <!-- ============ ZONE 2 · CONTEXT STRIP ============ -->
@@ -1355,11 +1363,12 @@
     <!-- ============ ZONE 3 · BLOTTER + ACCOUNT ============ -->
     <section data-v="redesign" class="panel c-16" aria-label="Positions">
       <div class="panel-hd">
+        <span class="panel-id">04</span>
         <span class="panel-title">Positions</span>
-        <span class="panel-meta">USD&#8209;M &middot; 6 OPEN &middot; BENCH 12,480</span>
         <span class="u-spacer"></span>
+        <span class="panel-meta">USD&#8209;M &middot; 6 OPEN &middot; BENCH 12,480</span>
         <div class="panel-actions">
-          <button class="btn btn--icon btn--sm btn--ghost" data-tip="Filter" aria-label="Filter">
+<button class="btn btn--icon btn--sm btn--ghost" data-tip="Filter" aria-label="Filter">
             <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1 2h8M2.5 5h5M4 8h2"/></svg>
           </button>
           <button class="btn btn--icon btn--sm btn--ghost" data-tip="Export CSV" aria-label="Export">
@@ -1419,10 +1428,15 @@
 
     <section data-v="redesign" class="panel c-8" aria-label="Account">
       <div class="panel-hd">
+        <span class="panel-id">05</span>
         <span class="panel-title">Account</span>
-        <span class="panel-meta">LIVE / WALLET</span>
         <span class="u-spacer"></span>
-        <span class="status status--live"><span class="dot dot--pulse"></span>SYNC</span>
+        <span class="panel-meta">LIVE / WALLET</span>
+        <div class="panel-actions">
+          <span class="status status--live"><span class="dot dot--pulse"></span>
+          SYNC
+          </span>
+        </div>
       </div>
       <div class="panel-bd panel-bd--flush">
         <div class="statrow"><span class="statrow-k">Balance</span><span class="statrow-v">100,802.46</span></div>
@@ -1442,11 +1456,12 @@
     <!-- ============ ZONE 4 · LOG + FENCE ============ -->
     <section data-v="redesign" class="panel c-14" aria-label="Cycle log">
       <div class="panel-hd">
+        <span class="panel-id">06</span>
         <span class="panel-title">Cycle log</span>
-        <span class="panel-meta">#13 &middot; DECISION REASON</span>
         <span class="u-spacer"></span>
+        <span class="panel-meta">#13 &middot; DECISION REASON</span>
         <div class="panel-actions">
-          <button class="btn btn--sm btn--ghost" aria-pressed="true" id="tail">TAIL</button>
+<button class="btn btn--sm btn--ghost" aria-pressed="true" id="tail">TAIL</button>
         </div>
       </div>
       <div class="panel-bd panel-bd--flush" style="max-height:190px;overflow:auto">
@@ -1489,14 +1504,18 @@
           </div>
         </div>
       </div>
+      <div class="panel-ft"><span class="mono-9">TAIL ON &middot; NEWEST FIRST</span></div>
     </section>
 
     <section data-v="redesign" class="panel c-10" aria-label="Structural fence">
       <div class="panel-hd">
+        <span class="panel-id">07</span>
         <span class="panel-title">Structural fence</span>
-        <span class="panel-meta">LARRY PRINCIPLE</span>
         <span class="u-spacer"></span>
-        <span class="badge badge--up">ARMED</span>
+        <span class="panel-meta">LARRY PRINCIPLE</span>
+        <div class="panel-actions">
+          <span class="badge badge--up">ARMED</span>
+        </div>
       </div>
       <div class="panel-bd panel-bd--pad">
         <div class="grid4">
@@ -1547,10 +1566,13 @@
     <!-- ============ ZONE 5 · VAULT + AGENT ============ -->
     <section data-v="redesign" class="panel c-16" aria-label="Venue and vault">
       <div class="panel-hd">
+        <span class="panel-id">08</span>
         <span class="panel-title">Venue &amp; vault</span>
-        <span class="panel-meta">AUD/USD &middot; CLOF 27TH PRECISION</span>
         <span class="u-spacer"></span>
-        <span class="badge badge--priv">PRIVILEGED</span>
+        <span class="panel-meta">AUD/USD &middot; CLOF 27TH PRECISION</span>
+        <div class="panel-actions">
+          <span class="badge badge--priv">PRIVILEGED</span>
+        </div>
       </div>
       <div class="panel-bd panel-bd--flush">
         <div class="cred2">
@@ -1606,10 +1628,15 @@
 
     <section data-v="redesign" class="panel c-8" aria-label="Agent">
       <div class="panel-hd">
+        <span class="panel-id">09</span>
         <span class="panel-title">Agent</span>
-        <span class="panel-meta">CYCLE #13</span>
         <span class="u-spacer"></span>
-        <span class="status status--warn"><span class="dot"></span>HELD</span>
+        <span class="panel-meta">CYCLE #13</span>
+        <div class="panel-actions">
+          <span class="status status--warn"><span class="dot"></span>
+          HELD
+          </span>
+        </div>
       </div>
       <div class="panel-bd panel-bd--flush">
         <div class="statrow"><span class="statrow-k">Model</span><span class="statrow-v">claude-sonnet-4.6</span></div>
@@ -1645,7 +1672,7 @@
   <span class="u-spacer"></span>
   <span class="sb-hint"><span class="kbd">CTRL</span><span class="kbd">K</span> COMMAND</span>
   <span class="sb-hint"><span class="kbd">?</span> KEYS</span>
-  <span>AEON 0.5.0 &middot; BUILD 461de4aa</span>
+  <span>AEON 0.5.0 &middot; BUILD 358fea58</span>
 </footer>
 
 <!-- ======================================================================

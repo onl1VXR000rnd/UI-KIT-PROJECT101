@@ -1,7 +1,7 @@
 /*!
  * AEON Component UI Kit v0.5.0
  * Dark-only control surface. Zero radius, zero shadow, zero decoration.
- * build 461de4aa
+ * build 358fea58
  * Generated file - edit src/ and run ./build.sh
  */
 
@@ -373,7 +373,10 @@
   --bar-h-2:    1.5rem;     /* 24px  context bar  */
   --bar-h-3:    1.375rem;   /* 22px  status bar   */
   --panel-hd:   1.5rem;     /* 24px  panel header */
-  --panel-ft:   1.375rem;   /* 22px  panel footer */
+  --panel-ft:   1.375rem;   /* 22px  panel footer, one line of text */
+  --panel-ft-lg: 2.75rem;   /* 44px  panel footer holding cells - a new ROLE,
+                               not a new number for the old one: a cell needs
+                               room for an icon, a label and a value on one line */
   --row-h:      1.375rem;   /* 22px  grid row     */
   --ctl-h:      1.5rem;     /* 24px  control      */
   --ctl-h-sm:   1.25rem;    /* 20px  small control*/
@@ -2393,7 +2396,10 @@ hr { border: 0; border-top: var(--bd) solid var(--line); margin: 0; }
 .panel-meta {
   font-family: var(--font-mono);
   font-size: var(--fs-9);
-  color: var(--fg-4);
+  /* --fg-4 is 2.4:1 and reserved for decoration. The meta slot holds live
+     facts - "6 OPEN", "AUD/USD", "10 TRADES" - so it sits at --fg-3 (4.9:1).
+     A fact set at decorative weight is a caption pretending to be data. */
+  color: var(--fg-3);
   letter-spacing: 0.02em;
   white-space: nowrap;
 }
@@ -2405,6 +2411,27 @@ hr { border: 0; border-top: var(--bd) solid var(--line); margin: 0; }
   align-items: center;
   gap: var(--sp-1);
   margin-right: -2px;
+}
+
+/* --- header index -------------------------------------------------------
+   The 2-char panel number. Not decoration: it is what lets an operator say
+   "panel 04" instead of "the one with the timeframe buttons", and it makes
+   the left edge of a row of headers a column of names in a fixed order.
+   Full-height divider, so the header reads as a ruled ledger line.
+   ---------------------------------------------------------------------- */
+.panel-id {
+  flex: 0 0 auto;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  padding-right: var(--sp-2);
+  margin-right: var(--sp-1);
+  border-right: var(--bd) solid var(--line);
+  font-family: var(--font-mono);
+  font-size: var(--fs-9);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: var(--fg-4);
 }
 
 /* --- body -------------------------------------------------------------- */
@@ -2420,6 +2447,12 @@ hr { border: 0; border-top: var(--bd) solid var(--line); margin: 0; }
 .panel-bd--pad { padding: var(--sp-3); display: flex; flex-direction: column; }
 .panel-bd--pad > .spec { flex: 1 1 auto; min-height: 0; }
 .panel-bd--pad-lg { padding: var(--sp-4); }
+/* a form panel whose action belongs on the floor of the frame: the fields stay
+   where the eye starts, the commit sits where the hand ends, and the height a
+   stretched row hands the panel is distributed between them instead of pooling
+   above the footer as a hole. Markup-scoped on purpose - a view selector would
+   apply it to panels that were never measured. */
+.panel-bd--spread { justify-content: space-between; }
 .panel-bd--flush { padding: 0; }
 
 /* --- footer ------------------------------------------------------------ */
@@ -2435,6 +2468,59 @@ hr { border: 0; border-top: var(--bd) solid var(--line); margin: 0; }
   font-family: var(--font-mono);
   font-size: var(--fs-9);
   color: var(--fg-3);
+}
+
+/* --- footer, cell form -------------------------------------------------
+   For a SET of standing facts, not for a data row. Each cell is
+   icon + label + value, divided by the same 1px hairline the panels use, so a
+   footer reads as a parameter bar rather than as a table that lost its body.
+   The value outranks its label: --fs-11 --fg-1 against --fs-9 --fg-3. That
+   ordering is the whole rule (SOUL 5: a value beats its caption).
+   ---------------------------------------------------------------------- */
+.panel-ft--cells {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 0;
+  padding: 0;
+  height: var(--panel-ft-lg);
+  align-items: stretch;
+}
+
+.panel-ft--cells > .cell {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-width: 0;
+  padding: 0 var(--sp-3);
+  border-left: var(--bd) solid var(--line);
+}
+
+.panel-ft--cells > .cell:first-child { border-left: 0; }
+
+.panel-ft--cells .cell__i {
+  width: 12px;
+  height: 12px;
+  flex: 0 0 auto;
+  color: var(--fg-3);
+}
+
+.panel-ft--cells .cell__k {
+  font-size: var(--fs-9);
+  letter-spacing: var(--tr-caps);
+  text-transform: uppercase;
+  color: var(--fg-3);
+  white-space: nowrap;
+}
+
+.panel-ft--cells .cell__v {
+  margin-left: auto;
+  font-size: var(--fs-11);
+  font-variant-numeric: tabular-nums;
+  color: var(--fg-1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* --- states ------------------------------------------------------------ */
