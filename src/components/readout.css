@@ -116,7 +116,6 @@
 
 .readout__v--up   { color: var(--green); }
 .readout__v--down { color: var(--red); }
-.readout__v--mute { color: var(--fg-3); }
 
 /* --- a sub-fact that is a proportion ------------------------------------
    A ratio with a bar next to it is read in one glance; the same ratio as a

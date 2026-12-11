@@ -108,10 +108,3 @@
   content: "\2014";
   color: var(--fg-4);
 }
-
-/* --- dense variant ------------------------------------------------------
-   For a matrix inside a body that is already tight (a tab panel, a strip
-   row). Drops the vertical padding by one step, nothing else: the type
-   ladder is not a dial.
-   ---------------------------------------------------------------------- */
-.matrix--dense .matrix__cell { padding: var(--sp-1) var(--sp-3); }

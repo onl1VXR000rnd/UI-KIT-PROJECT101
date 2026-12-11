@@ -1,7 +1,7 @@
 /*!
  * AEON Component UI Kit v0.5.0
  * Dark-only control surface. Zero radius, zero shadow, zero decoration.
- * build 5379b90f
+ * build b32bfc99
  * Generated file - edit src/ and run ./build.sh
  */
 
@@ -2079,13 +2079,6 @@ hr { border: 0; border-top: var(--bd) solid var(--line); margin: 0; }
   content: "\2014";
   color: var(--fg-4);
 }
-
-/* --- dense variant ------------------------------------------------------
-   For a matrix inside a body that is already tight (a tab panel, a strip
-   row). Drops the vertical padding by one step, nothing else: the type
-   ladder is not a dial.
-   ---------------------------------------------------------------------- */
-.matrix--dense .matrix__cell { padding: var(--sp-1) var(--sp-3); }
 /* --- meter.css --- */
 /* ==========================================================================
    AEON COMPONENT UI KIT / components / meter + gauge + sparkline + kpi
@@ -2888,7 +2881,6 @@ hr { border: 0; border-top: var(--bd) solid var(--line); margin: 0; }
 
 .readout__v--up   { color: var(--green); }
 .readout__v--down { color: var(--red); }
-.readout__v--mute { color: var(--fg-3); }
 
 /* --- a sub-fact that is a proportion ------------------------------------
    A ratio with a bar next to it is read in one glance; the same ratio as a
