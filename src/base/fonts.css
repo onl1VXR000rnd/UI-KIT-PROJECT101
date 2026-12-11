@@ -4,7 +4,24 @@
    drops is not a terminal — it falls back to Consolas, which is wider than
    SF Mono at 11px, and every numeric column shifts.
    Barlow 400/500/600 · Chakra Petch 400/500/600/700 · JetBrains Mono 400/500/700
+   Orbitron 700-800 (variable, latin) - commands only, never a numeral
    ========================================================================== */
+
+/* Orbitron. One variable file covers 700-800, 11KB, latin subset, 183 glyphs.
+   It is a COMMAND face: BUY, SELL, CLOSE ALL, ARMED. It never sets a number.
+   Measured from this binary: '1' advances 391 units, '8' advances 834 - a 2.1x
+   difference - and GSUB carries no `tnum` at all, so a price set in it changes
+   width when its digits change. That is a defect, not a style. DECISIONS #9
+   and SOUL 5 both say so; this comment is the reason.
+   License: SIL OFL 1.1 (Orbitron, Matt McInerney). */
+@font-face {
+  font-family: 'Orbitron';
+  font-style: normal;
+  font-weight: 700 800;
+  font-display: swap;
+  src: url(../fonts/orbitron-var-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
 @font-face {
   font-family: 'Barlow';

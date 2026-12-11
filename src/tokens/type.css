@@ -10,6 +10,13 @@
   --font-ui:   "Barlow", system-ui, -apple-system, sans-serif;
   /* data  - prices, sizes, ids, timestamps, logs, terminal                  */
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* command - imperatives only. BUY / SELL / CLOSE ALL / ARMED / CONFIRM.
+     Never a price, a P&L, a balance, a lot size, a timestamp, or anything in
+     a column: Orbitron's digits differ 2.1x in advance width and it has no
+     tabular figures, so a number set in it jitters as it changes. The rule is
+     grammatical (words vs numerals), not a size threshold - a size threshold
+     would not survive the first mock that sets 11px caps.                   */
+  --font-command: "Orbitron", "Chakra Petch", system-ui, sans-serif;
 
   /* --- scale (rem so --ui-scale scales everything at once) --------------- */
   --fs-9:  0.5625rem;   /*  9px  micro-label            */
@@ -33,6 +40,14 @@
 
 /* --- roles --------------------------------------------------------------- */
 .t-core  { font-family: var(--font-core); }
+/* the only sanctioned use of --font-command: a verb, 18px or larger */
+.t-cmd {
+  font-family: var(--font-command);
+  font-weight: 700;
+  font-size: var(--fs-18);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
 .t-ui    { font-family: var(--font-ui); }
 .t-mono  { font-family: var(--font-mono); }
 
