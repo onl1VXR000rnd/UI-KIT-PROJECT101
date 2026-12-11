@@ -56,13 +56,13 @@ aeon-ui-kit/
 ├── dist/aeon.css           bundle — drop this into a project
 ├── fonts/                  self-hosted woff2 (Barlow · Chakra Petch · JetBrains Mono)
 ├── build.sh                concatenates src/ into dist/
-├── preview/                rendered snapshots of the three skins
+├── preview/                snapshots, gates, and the scripts that take them
 ├── src/
 │   ├── tokens/             color · type · space · motion
 │   ├── base/               reset · chrome · type · util · fonts
-│   ├── components/         button · form · table · panel · strip · cred · rail · …
-│   ├── patterns/           shell · blotter · ladder
-│   └── js/                 core.js (library) · lab.js (demo only)
+│   ├── components/         button · form · table · panel · matrix · readout · strip · …
+│   ├── patterns/           shell · blotter · ladder · cmdpad
+│   └── js/                 core.js · cmdpad.js (components) · lab.js (demo only)
 ├── docs/                   INDEX · SOUL · DECISIONS · JURISDICTION · INTAKE · PANEL-FRAME · PLAN · …
 └── CHANGELOG.md
 ```

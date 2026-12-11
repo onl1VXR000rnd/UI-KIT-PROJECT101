@@ -3,7 +3,8 @@
 Implementation plan for adopting `panels-v18` into the kit. Written against
 `INTAKE-panels-v18.md` (the `k` sheet) and `SOUL.md` (the constitution).
 
-**Status: APPROVED 2026-12-11. No CSS written yet — implementation starts at P0.**
+**Status: BUILT THROUGH P3, 2026-12-11.** P0–P2 approved at the gate; P3.1–P3.3
+built, gated (`preview/gate-p3/`), three commits. Next is P4.
 `k = 1.0864` signed, `SOUL.md` ratified, C1–C11 closed (`INTAKE` §7, §9).
 **Scope: five panels, no chart.** Chart and advanced log parked (`PARKED.md`).
 
@@ -331,6 +332,29 @@ This is the one place `--font-command` earns its keep: `BUY`, `SELL`, `CLOSE ALL
 `CONFIRM` at `--fs-18`, 700. Words that are instructions, at the size where Orbitron
 is legible. The price line under them stays `--font-mono` at `--fs-10` — the verb is
 loud, the number is exact.
+
+### 3.4 As built — four corrections to the sketch above
+
+Recorded because a plan that quietly disagrees with the code is worse than no plan.
+
+| Sketch | Built | Why |
+|---|---|---|
+| `.matrix__strip` — "the footer row of icon+label+value items" | **cut** | `.panel-ft--cells` from P2 is the same component with a home. Two rules for one bar is how a kit grows a second vocabulary for the same thing, and a strip in a body that looks like a footer is the inverse of the rule that forbids a data row in a footer |
+| `.ticket` / `.ticket__*` | **`.cmdpad` / `.cmdpad__*`** | `.ticket` already exists — the manual order ticket in views 01 and 06, defined in `ladder.css`. The first draft restyled it from 201px to 231px in a view it was never meant to touch. Caught by the pixel diff, not by review |
+| P&L footer, **cells ×5** | **cells ×4** | Measured: at the mock's 590px, one cell of icon + label + value needs ~138px and 590/5 is 118. The fifth was GAIN/LOSS, which repeated the matrix's own headline. `PANEL-FRAME.md` §3 amended |
+| specimens arrive in **P5** | specimens ship **with each component** | A component with no markup cannot be seen, and a gate is a screenshot. Each of P3.1–P3.3 carries its own panel in view 02. P5 keeps the log, the timeframe strip and the worked example in 01 |
+
+Two findings, both fixed in P3.3:
+
+- **The state ring had never rendered.** `.workspace > .panel` is two classes; every
+  state selector is one. `--armed`, `--crit` and `:focus-within` were painted and then
+  overpainted by a 13% hairline on every panel in the grid, since v0.3. The edge now
+  lives on `.panel`; the ring is an outline rather than an inset shadow, because an
+  inset shadow is painted under the opaque header and the ring arrived with its top
+  edge missing.
+- **A container selector beats a state selector**, generally. Any future
+  `.workspace > .panel` rule added for a state will silently disable it again; the
+  comment in `panel.css` says so at the place someone would add it.
 
 ---
 

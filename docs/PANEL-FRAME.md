@@ -56,6 +56,14 @@ The cell form exists because the mock's P&L panel ends in a five-item parameter 
 live: those are not data rows, they are the panel's standing facts. A footer is
 exactly what a standing fact is.
 
+**Four cells, not five, and the arithmetic is the reason.** The mock's parameter
+bar has five items at 590.6px. One cell of icon + label + value needs about 138px:
+12 icon + 4 gap + ~52 label + 4 gap + ~54 value + 12 padding. 590.6 ÷ 5 is 118, so
+the fifth cell does not fit at the width the mock itself drew — measured, the value
+was clipped to 28px of a 63px string. The fifth was GAIN/LOSS, which repeated the
+matrix's headline 60px above it. Four cells at 145px, nothing truncated and nothing
+abbreviated. A footer that restates the body is the inverse of rule 2.
+
 **`--panel-ft-lg: 44px` is the only new height token in this release.** It is a new
 *role* (a footer that holds cells), not a new number for an existing role — which is
 the only condition under which a token may be added (`SOUL.md` §8).
@@ -108,7 +116,7 @@ structure against the final colour, not against the old one.
 | # | id | title | meta | actions | body | footer |
 |---|---|---|---|---|---|---|
 | 1 | `01` | `BALANCE` | `USD` | — | hero figure + 3 sub-readouts | `SYNC 14:32:07` |
-| 2 | `02` | `P&L SUMMARY` | `10 TRADES` | — | matrix | **cells ×5** |
+| 2 | `02` | `P&L SUMMARY` | `10 TRADES` | — | matrix | **cells ×4** |
 | 3 | `03` | `COMMAND PAD` | `MANUAL EXEC` | `.badge--info` `MTD` | size · side · presets · commit | `SPREAD 33.3 · SWAP −1.08` |
 | 4 | `04` | `TIMEFRAME` | `10 INTERVALS` | — | button row, flush | `H1 · 60 MIN` |
 | 5 | `05` | `TELEMETRY` | `4 ROWS` | — | 4 log rows, flush | `NEWEST FIRST` |

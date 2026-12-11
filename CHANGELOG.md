@@ -2,9 +2,37 @@
 
 ## Unreleased — v0.5.0 "SOUL"
 
-Scope signed off 2026-12-11. **Nothing below is built yet** — implementation starts
-at P0 (`docs/PLAN-v0.5.0.md`). Signed: `k = 1.0864`, `SOUL.md`, C1–C11.
-Record: `docs/INTAKE-panels-v18.md` §9.
+Scope signed off 2026-12-11. **Built through P3** — P0–P2 approved at the gate,
+P3.1–P3.3 built and gated (`preview/gate-p3/`). Signed: `k = 1.0864`, `SOUL.md`,
+C1–C11. Record: `docs/INTAKE-panels-v18.md` §9.
+
+### Added — P3, the three new components
+
+- `src/components/matrix.css` — a fixed-ratio grid of label/value pairs. Value outranks
+  label (13px `--fg-1` over 9px `--fg-3`), the arrow ships with the hue in the markup,
+  cells do not resize when a number gains a digit, and empty is `—` not `0`. Hairlines
+  are the gaps, so the block has no outer border.
+- `src/components/readout.css` — one figure at `--fs-32` in `--font-mono`, sub-facts
+  under it, flash as a background tint that decays. No `data-len`: one size, and the
+  formatter compacts rather than the type shrinking.
+- `src/patterns/cmdpad.css` — the command pad. Logarithmic lot slider (0.01 → 10 over
+  1000 positions, snapping 0.01 below a lot and 0.1 above), one lot per arrow key, a
+  pre-trade check that disables the side buttons before an order can be pressed, and
+  `CLOSE ALL` armed with the count and P&L on the button. The P&L filter row is gone.
+- `src/js/cmdpad.js` — the behaviour, as attributes and classes only. Emits
+  `aeon:cmdpad:accept` / `aeon:cmdpad:reject`, which is the event the log subscribes to
+  in P4.
+- `preview/measure.py` — the gate for these three: 33 assertions covering computed type,
+  the slider's mapping, the refusal, the arming, and the four layout rules.
+
+### Fixed
+
+- **The panel state ring had never rendered.** `.workspace > .panel` (two classes) beat
+  every one-class state selector, so `--armed`, `--crit` and `:focus-within` were
+  painted and then overpainted by a 13% hairline — since v0.3. The edge now lives on
+  `.panel`, and the ring is an outline rather than an inset shadow, because an inset
+  shadow is painted under the opaque header and arrived with its top edge missing.
+- Grayscale's stronger panel border now excludes the three states it was flattening.
 
 ### Added
 - **Scope: five panels** from `tradingos-ui-kit-panels-v18.html` — balance readout,
@@ -25,6 +53,10 @@ Record: `docs/INTAKE-panels-v18.md` §9.
   the fifth evicts the first. One line per row, ellipsis, no buffer, no scroll.
 
 ### Changed
+- The value-flash keyframes moved from `table.css` to `motion.css`: two components now
+  flash, and a per-component copy is a second flash speed waiting to happen.
+- `PANEL-FRAME.md` §3: the P&L footer is **four cells, not five**. Measured, five cells
+  need 690px and the mock drew 590 — the fifth repeated the body's own headline.
 - Composition expressed as `fr` ratios from the mock's measured widths, replacing
   fixed `calc()` widths. Type stays token-fixed; the grid is fluid.
 - Token intake normalized at `k = 1.0864`, anchored on data text (`13.5u → --fs-11`).
