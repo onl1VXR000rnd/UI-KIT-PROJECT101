@@ -52,6 +52,14 @@ If P1 is wrong, P2–P6 are wasted. That is why the intake gates it.
 
 ## P1 — Tokens
 
+### 1.0 Baseline, before anything moves
+
+Capture six views × three widths (1440 / 1920 / 2560) into `preview/baseline/` and commit
+them **before** the first token changes. Without a baseline, "only the colour changed" is
+an opinion; with one, it is a pixel diff. The kit has no test suite and is not getting one
+for this release — screenshots are the cheapest regression test it can afford, and they
+are the same artefact the P2 gate needs anyway.
+
 ### 1.1 Colour (`src/tokens/color.css`)
 
 **Neutralise the ladder.** Navy-tinted surfaces are cyber in the structural layer.
@@ -564,7 +572,8 @@ reverted without losing the other four.
 | 12 | P7 | views 03 / 04 / 05 | 04 matches the new tokens exactly |
 | 13 | P8 | hardening | four verification checks |
 | 14 | P9 | rollout, one commit per view | your second look |
-| 15 | — | `./build.sh` three `ok`, tag `v0.5.0` | annotated, with hash |
+| 15 | — | `./build.sh` three `ok`, tag `v0.5.0` at the end of **P8** | annotated, with hash |
+| 16 | P9 | rollout | ships as **`v0.5.1`** — it changes no library contract, only which demo pages opt in |
 
 No long pole. **Batch A is one sitting; P2 is one; each of P3–P7 is half a day; P8 is
 one; P9 is one per view.** Every phase ends in something you can look at, and every
