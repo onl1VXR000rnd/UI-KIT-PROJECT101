@@ -10,7 +10,7 @@
 <!-- ?v= is the content hash of src/, written by hand, checked by build.sh.
      It binds this markup to the stylesheet it was drawn against: if this
      document is new, the CSS it loads is new. Do not remove it. -->
-<link rel="stylesheet" href="dist/aeon.css?v=358fea58">
+<link rel="stylesheet" href="dist/aeon.css?v=1ba30263">
 </head>
 
 <body data-view="console">
@@ -928,6 +928,111 @@
     </div>
   </section>
 
+  <!-- ==================== v0.5.0 · P3 SPECIMENS ====================
+       Three new components, in the catalog rather than in view 06: view 06 is
+       the frame's acceptance target, not a home for new work. Each panel is
+       the component at its real size with real fixtures, so the specimen and
+       the composition cannot drift apart.
+       ============================================================== -->
+
+  <!-- ---------------- MATRIX ---------------- -->
+  <section data-v="components" class="panel c-10" aria-label="P&amp;L matrix">
+    <div class="panel-hd">
+      <span class="panel-title">P&amp;L summary</span>
+      <span class="u-spacer"></span>
+      <span class="panel-meta">10 TRADES</span>
+      <div class="panel-actions">
+        <span class="badge badge--mute">MTD</span>
+      </div>
+    </div>
+    <div class="panel-bd panel-bd--flush">
+      <div class="matrix">
+        <div class="matrix__cell matrix__cell--up">
+          <span class="matrix__k">Total P&amp;L</span>
+          <span class="matrix__v num"><i class="matrix__arw">&#9650;</i>+1,122.00</span>
+        </div>
+        <div class="matrix__cell">
+          <span class="matrix__k">Trades</span>
+          <span class="matrix__v num">10</span>
+        </div>
+        <div class="matrix__cell">
+          <span class="matrix__k">Win rate</span>
+          <span class="matrix__v num">60%</span>
+        </div>
+        <div class="matrix__cell matrix__cell--up">
+          <span class="matrix__k">Avg win</span>
+          <span class="matrix__v num"><i class="matrix__arw">&#9650;</i>+214.00</span>
+        </div>
+        <div class="matrix__cell matrix__cell--down">
+          <span class="matrix__k">Avg loss</span>
+          <span class="matrix__v num"><i class="matrix__arw">&#9660;</i>&minus;97.50</span>
+        </div>
+        <div class="matrix__cell matrix__cell--up">
+          <span class="matrix__k">Best</span>
+          <span class="matrix__v num"><i class="matrix__arw">&#9650;</i>+780.00</span>
+        </div>
+        <div class="matrix__cell matrix__cell--down">
+          <span class="matrix__k">Worst</span>
+          <span class="matrix__v num"><i class="matrix__arw">&#9660;</i>&minus;390.00</span>
+        </div>
+        <div class="matrix__cell">
+          <span class="matrix__k">Streak</span>
+          <span class="matrix__v num">3</span>
+        </div>
+        <div class="matrix__cell matrix__cell--up">
+          <span class="matrix__k">Expectancy</span>
+          <span class="matrix__v num"><i class="matrix__arw">&#9650;</i>+112.20</span>
+        </div>
+        <div class="matrix__cell matrix__cell--flat">
+          <span class="matrix__k">Open</span>
+          <span class="matrix__v num" data-empty></span>
+        </div>
+        <div class="matrix__cell matrix__cell--down">
+          <span class="matrix__k">Fees</span>
+          <span class="matrix__v num"><i class="matrix__arw">&#9660;</i>&minus;24.00</span>
+        </div>
+        <div class="matrix__cell matrix__cell--down">
+          <span class="matrix__k">Swap</span>
+          <span class="matrix__v num"><i class="matrix__arw">&#9660;</i>&minus;3.55</span>
+        </div>
+        <div class="matrix__cell">
+          <span class="matrix__k">Profit factor</span>
+          <span class="matrix__v num">2.4</span>
+        </div>
+        <div class="matrix__cell matrix__cell--down">
+          <span class="matrix__k">Max dd</span>
+          <span class="matrix__v num"><i class="matrix__arw">&#9660;</i>&minus;420.00</span>
+        </div>
+        <div class="matrix__cell">
+          <span class="matrix__k">Avg hold</span>
+          <span class="matrix__v num">47 MIN</span>
+        </div>
+      </div>
+    </div>
+    <div class="panel-ft panel-ft--cells">
+      <div class="cell">
+        <svg class="cell__i" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1 9h10M6 9V4M3 4h6"/></svg>
+        <span class="cell__k">Leverage</span>
+        <span class="cell__v num">1:30</span>
+      </div>
+      <div class="cell">
+        <svg class="cell__i" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="6" cy="6" r="1.8"/><path d="M6 1v2M6 9v2M1 6h2M9 6h2"/></svg>
+        <span class="cell__k">Point</span>
+        <span class="cell__v num">10.00</span>
+      </div>
+      <div class="cell">
+        <svg class="cell__i" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 2H2v8h1M9 2h1v8H9"/></svg>
+        <span class="cell__k">Margin</span>
+        <span class="cell__v num">1,530.00</span>
+      </div>
+      <div class="cell">
+        <svg class="cell__i" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 9V5M6 9V3M10 9V7"/></svg>
+        <span class="cell__k">R:R</span>
+        <span class="cell__v num">1.8</span>
+      </div>
+    </div>
+  </section>
+
   <!-- ---------------- OVERLAYS ---------------- -->
   <section data-v="components" class="panel c-8" aria-label="Overlays">
     <div class="panel-hd">
@@ -1672,7 +1777,7 @@
   <span class="u-spacer"></span>
   <span class="sb-hint"><span class="kbd">CTRL</span><span class="kbd">K</span> COMMAND</span>
   <span class="sb-hint"><span class="kbd">?</span> KEYS</span>
-  <span>AEON 0.5.0 &middot; BUILD 358fea58</span>
+  <span>AEON 0.5.0 &middot; BUILD 1ba30263</span>
 </footer>
 
 <!-- ======================================================================

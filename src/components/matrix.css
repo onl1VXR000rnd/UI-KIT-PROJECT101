@@ -1,0 +1,117 @@
+/* ==========================================================================
+   AEON COMPONENT UI KIT / components / matrix
+   A fixed-ratio grid of label/value pairs. Not a table, not a card grid:
+   there are no columns to sort and no rows to select, so it is neither.
+   It is a block of measurements you scan once and then stop looking at.
+
+   Three rules, and they are the whole component:
+
+   1. THE VALUE OUTRANKS ITS LABEL. Always. --fs-13 against --fs-9,
+      --fg-1 against --fg-3. The mock had this inverted: a 21:1 caption
+      over a 7:1 value, so the eye landed on "WIN STREAK" and had to hunt
+      for the 8 (INTAKE 4.3). A matrix whose captions are louder than its
+      numbers is a list of headings.
+
+   2. DIRECTION IS NEVER COLOUR ALONE. The arrow ships with the hue in the
+      markup, not as an option. DECISIONS 5: the pair is only legible
+      because every delta carries a glyph, and in GRAYSCALE the glyph is
+      the entire signal.
+
+   3. A CELL DOES NOT RESIZE WHEN A NUMBER GAINS A DIGIT. min-width: 0 plus
+      tabular figures, and the grid columns are equal fractions. If the
+      matrix reflows on a tick, it stops being a matrix and becomes a
+      paragraph that moves.
+
+   No outer border. The hairlines are the gaps: the container is painted in
+   --line and the cells sit on top of it, so a rule exists only BETWEEN two
+   cells. That is the same construction the table and the footer cell form
+   use, and it is why nothing here needs a box-shadow to look built.
+   ========================================================================== */
+
+.matrix {
+  --matrix-cols: 5;
+  display: grid;
+  grid-template-columns: repeat(var(--matrix-cols), minmax(0, 1fr));
+  /* rows are at least one row-height, then share whatever the panel body
+     hands them. A stretched panel distributes the extra height into the
+     cells instead of pooling it below the last row as a void
+     (PANEL-FRAME 3). */
+  grid-auto-rows: minmax(var(--row-h), 1fr);
+  gap: var(--bd);
+  background: var(--line);
+  min-width: 0;
+  min-height: 100%;
+}
+
+.matrix__cell {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--sp-1);
+  min-width: 0;
+  padding: var(--sp-2) var(--sp-3);
+  background: var(--s-0);
+}
+
+/* the caption: quiet, small, uppercase, and never the thing you read first */
+.matrix__k {
+  font-family: var(--font-core);
+  font-size: var(--fs-9);
+  font-weight: 500;
+  letter-spacing: var(--tr-caps);
+  text-transform: uppercase;
+  color: var(--fg-3);
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* the measurement: two steps larger, two steps brighter, tabular */
+.matrix__v {
+  font-family: var(--font-mono);
+  font-size: var(--fs-13);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums slashed-zero;
+  letter-spacing: 0;
+  color: var(--fg-1);
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+/* --- direction ----------------------------------------------------------
+   The arrow is 7px and sits on the baseline of a 13px number. Smaller than
+   the glyph it precedes, because it is a qualifier and not a value: at the
+   same size it reads as part of the figure.
+   ---------------------------------------------------------------------- */
+.matrix__arw {
+  font-size: 7px;
+  line-height: 1;
+  font-style: normal;
+  margin-right: 2px;
+  vertical-align: 1px;
+}
+
+.matrix__cell--up .matrix__v   { color: var(--green); }
+.matrix__cell--down .matrix__v { color: var(--red); }
+/* flat is not a third state of the data, it is the absence of one: no hue,
+   no arrow, and the value steps back to --fg-2 so a column of zeroes does
+   not compete with the two cells that moved. */
+.matrix__cell--flat .matrix__v { color: var(--fg-2); }
+
+/* --- empty --------------------------------------------------------------
+   A zero is a measurement. A dash is an absence. Rendering "0" for "no
+   trades yet" is the component lying about what it knows, so the markup
+   sets [data-empty] and the component draws the dash itself.
+   ---------------------------------------------------------------------- */
+.matrix__v[data-empty]::before {
+  content: "\2014";
+  color: var(--fg-4);
+}
+
+/* --- dense variant ------------------------------------------------------
+   For a matrix inside a body that is already tight (a tab panel, a strip
+   row). Drops the vertical padding by one step, nothing else: the type
+   ladder is not a dial.
+   ---------------------------------------------------------------------- */
+.matrix--dense .matrix__cell { padding: var(--sp-1) var(--sp-3); }
