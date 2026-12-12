@@ -1,5 +1,27 @@
 # PANEL FRAME — the house
 
+> **SUPERSEDED FOR THE COCKPIT ROW — 2026-12-13, v0.7.1.**
+>
+> Everything below specifies a house for each of the five panels: a 24px header
+> band, two ticks, a footer, a gold `:focus-within`, `MTD` as a `.badge`. It was
+> signed as C10 in `INTAKE-panels-v18.md` §7.2.
+>
+> It is not what shipped, and the reason is the mock. The mock has no header, no
+> ticks, no footer and no badge — its blocks are plain rectangles of `#0a0a0c` on
+> `#050507`. v0.7.0 built the house anyway, and the result was a row that no longer
+> resembled the file it was drawn from: every panel carried 24px of chrome the mock
+> does not spend, the `BALANCE` label was promoted into a band, `MTD` became a gold
+> badge, and the five blocks stopped reading as one instrument.
+>
+> The instruction for v0.7.1 was to adopt the mock. So the cockpit row is chromeless:
+> no header, no ticks, no footer, no index tab, focus ring white rather than gold.
+> C10 is withdrawn for these five blocks. This file is kept, not deleted, because a
+> reversed decision that is erased gets re-derived by the next session — and the
+> argument for a house is still the right argument for every other panel in the kit.
+>
+> What survives from this document: §3's column heights and the four-row log
+> contract, both of which the mock's own geometry already agrees with.
+
 The frame every panel lives in. Written because `panels-v18` has no frame: the four
 blocks are styled content sitting on a page, and that is the one thing a mock is
 allowed to omit and a kit is not.

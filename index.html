@@ -10,7 +10,7 @@
 <!-- ?v= is the content hash of src/, written by hand, checked by build.sh.
      It binds this markup to the stylesheet it was drawn against: if this
      document is new, the CSS it loads is new. Do not remove it. -->
-<link rel="stylesheet" href="dist/aeon.css?v=26e5eb59">
+<link rel="stylesheet" href="dist/aeon.css?v=52cee6ee">
 </head>
 
 <body data-view="console">
@@ -22,7 +22,7 @@
   <div class="brand">
     <span class="brand-mark" aria-hidden="true"></span>
     <span class="brand-name">AEON <span>/ UI</span></span>
-    <span class="brand-build">0.7.0</span>
+    <span class="brand-build">0.7.1</span>
   </div>
 
   <nav class="nav" aria-label="Primary">
@@ -1300,15 +1300,22 @@
     </div>
   </section>
 
-  <!-- ==================== v0.6.0 · THE OPERATIONAL WORKSPACE ====================
-       Four modules, 3 / 8 / 8 / 5 of 24. No header bands: a title lives inside
-       the body where the content needs it. Every element of the source mock is
-       present - the ledger is docs/MOCK-INVENTORY.md, 57 rows, and
-       preview/measure.py fails if one goes missing without a written reason.
+  <!-- ==================== v0.7.1 · THE OPERATIONAL WORKSPACE ====================
+       Five blocks, one row, in the mock's own proportions: 303.8 / 590.6 / 585
+       / 375 px, used as a ratio. No header band, no panel border, no module
+       index - the mock has none of the three, and adding them was what made
+       v0.6.0 stop looking like the file it came from.
+
+       Every element of the source mock is present: the ledger is
+       docs/MOCK-INVENTORY.md, 57 rows, and preview/measure.py fails if one
+       goes missing without a written reason.
        ======================================================================= -->
 
+  <div class="cockpit-scroll">
+  <div class="cockpit">
+
   <!-- ---------------- 01 · ACCOUNT ---------------- -->
-  <section data-v="components" class="mod mod--acct c-3" data-mod="01" aria-label="Account">
+  <section data-v="components" class="mod mod--acct" data-mod="01" aria-label="Account">
     <div class="acct">
       <div class="acct__label">Balance</div>
       <div class="acct__fig" data-acct="balance">$10,542.50</div>
@@ -1330,7 +1337,7 @@
   </section>
 
   <!-- ---------------- 02 · P&L SUMMARY ---------------- -->
-  <section data-v="components" class="mod mod--pnl c-8" data-mod="02" aria-label="P&amp;L summary">
+  <section data-v="components" class="mod mod--pnl" data-mod="02" aria-label="P&amp;L summary">
     <div class="pnl">
       <div class="pnl__rail">
         <div class="pnl__title">PnL Summary</div>
@@ -1391,21 +1398,26 @@
     </div>
   </section>
 
-  <!-- ---------------- 04 · COMMAND PAD ---------------- -->
-  <section data-v="components" class="mod mod--cmd c-8" data-mod="04" aria-label="Command pad">
+  <!-- ---------------- 04 · COMMAND PAD ----------------
+       The mock's grid, not a re-cut of it: two columns of 5fr and 7fr, three
+       rows of auto / 1fr / auto, and the auto-placement order carries the
+       layout. Header and presets run down the left; lot, execution and close
+       run down the right. Nothing here is a kit component wearing a mock's
+       clothes - the boxes, the fills and the two-line verb are the mock's.
+       -------------------------------------------------------------------- -->
+  <section data-v="components" class="mod mod--cmd" data-mod="04" aria-label="Command pad">
     <div class="cmd" data-cmd data-lot="0.04" data-mid="90258.45" data-spread="33.3"
          data-margin-per-lot="605" data-point="0.1" data-pv-per-lot="2.5">
 
       <div class="cmd__hd">
         <span class="cmd__mode">MTD</span>
         <span class="cmd__bar"></span>
-        <span class="cmd__t">Command pad — quick trade<small>Manual execution order</small></span>
+        <span class="cmd__t">Command pad - quick trade<small>Manual execution order</small></span>
       </div>
 
       <div class="cmd__lotrow">
         <span class="cmd__lotlbl">Lot size</span>
         <div class="cmd__range">
-          <span class="cmd__fill" data-cmd-fill></span>
           <input type="range" min="0" max="1000" step="1" value="201"
                  aria-label="Lot size" data-cmd-range>
         </div>
@@ -1413,97 +1425,90 @@
       </div>
 
       <div class="cmd__filters" role="group" aria-label="Close filter">
-        <button class="btn btn--sm" data-cmd-filter="all" aria-pressed="false">All PnL</button>
-        <button class="btn btn--sm btn--param" data-cmd-filter="profit" aria-pressed="true">Profit</button>
-        <button class="btn btn--sm" data-cmd-filter="loss" aria-pressed="false">Loss</button>
+        <button class="cmd__f" data-cmd-filter="all" aria-pressed="false">All PnL</button>
+        <button class="cmd__f" data-cmd-filter="profit" aria-pressed="true">Profit</button>
+        <button class="cmd__f" data-cmd-filter="loss" aria-pressed="false">Loss</button>
       </div>
 
       <div class="cmd__exec">
-        <button class="btn btn--exec btn--long" data-cmd-side="buy">
-          <span class="btn__main">
-            <span class="btn__verb">Buy</span>
-            <span class="btn__role">Execute long</span>
-          </span>
-          <span class="btn__seam"></span>
-          <span class="btn__data">
-            <b data-cmd-px="buy">90,275.1</b>
-            <i data-cmd-lot2="buy">0.04L</i>
-          </span>
+        <button class="cmd__o cmd__o--buy" data-cmd-side="buy">
+          <span><svg viewBox="0 0 64 38" aria-hidden="true"><path d="M32 0 64 38H0z"/></svg>Buy</span>
+          <em><span data-cmd-px="buy">90,275.1</span> &minus; <span data-cmd-lot2="buy">0.04L</span></em>
         </button>
 
         <div class="cmd__mid">
-          <div class="cmd__swap" data-cmd-swap>Swap −1.0756</div>
+          <div class="cmd__swap" data-cmd-swap>Swap &minus;1.0756</div>
           <div class="cmd__tpsl">
-            <button class="btn btn--sm" data-cmd-toggle="tp" aria-pressed="false">TP</button>
-            <button class="btn btn--sm" data-cmd-toggle="sl" aria-pressed="false">SL</button>
+            <button class="cmd__x" data-cmd-toggle="tp" aria-pressed="false">TP</button>
+            <button class="cmd__x" data-cmd-toggle="sl" aria-pressed="false">SL</button>
           </div>
         </div>
 
-        <button class="btn btn--exec btn--short" data-cmd-side="sell">
-          <span class="btn__main">
-            <span class="btn__verb">Sell</span>
-            <span class="btn__role">Execute short</span>
-          </span>
-          <span class="btn__seam"></span>
-          <span class="btn__data">
-            <b data-cmd-px="sell">90,241.8</b>
-            <i data-cmd-lot2="sell">0.04L</i>
-          </span>
+        <button class="cmd__o cmd__o--sell" data-cmd-side="sell">
+          <span><svg viewBox="0 0 64 38" aria-hidden="true"><path d="M0 0h64L32 38z"/></svg>Sell</span>
+          <em><span data-cmd-px="sell">90,241.8</span> &minus; <span data-cmd-lot2="sell">0.04L</span></em>
         </button>
       </div>
 
       <div class="cmd__params">
         <div>
           <span class="cmd__cap">TP/SL presets</span>
-          <div class="sel">
-            <select data-cmd-preset aria-label="TP/SL presets">
-              <option value="100|50">Scalp 100 / 50</option>
-              <option value="300|150" selected>Intraday 300 / 150</option>
-              <option value="600|300">Swing 600 / 300</option>
-            </select>
+          <div class="cmd__dd" data-dd="preset">
+            <button class="cmd__dd__btn" data-cmd-preset aria-haspopup="listbox" aria-expanded="false">
+              <span>Select Presets</span><i class="cmd__dd__ar"></i>
+            </button>
+            <ul class="cmd__dd__list" role="listbox" aria-label="TP/SL presets">
+              <li role="option" data-val="100|50">Scalp 100 / 50</li>
+              <li role="option" data-val="300|150">Intraday 300 / 150</li>
+              <li role="option" data-val="600|300">Swing 600 / 300</li>
+            </ul>
           </div>
         </div>
         <div>
           <span class="cmd__cap">TP points</span>
-          <div class="sel">
-            <select data-cmd-tp aria-label="TP points">
-              <option>100</option><option>200</option><option selected>300</option>
-              <option>500</option><option>800</option>
-            </select>
+          <div class="cmd__dd" data-dd="tp">
+            <button class="cmd__dd__btn" data-cmd-tp aria-haspopup="listbox" aria-expanded="false">
+              <span>300</span><i class="cmd__dd__ar"></i>
+            </button>
+            <ul class="cmd__dd__list" role="listbox" aria-label="TP points">
+              <li role="option" data-val="100">100</li>
+              <li role="option" data-val="200">200</li>
+              <li role="option" data-val="300">300</li>
+              <li role="option" data-val="500">500</li>
+              <li role="option" data-val="800">800</li>
+            </ul>
           </div>
         </div>
         <div>
           <span class="cmd__cap">SL points</span>
-          <div class="sel">
-            <select data-cmd-sl aria-label="SL points">
-              <option>50</option><option>100</option><option selected>150</option>
-              <option>250</option><option>400</option>
-            </select>
+          <div class="cmd__dd" data-dd="sl">
+            <button class="cmd__dd__btn" data-cmd-sl aria-haspopup="listbox" aria-expanded="false">
+              <span>150</span><i class="cmd__dd__ar"></i>
+            </button>
+            <ul class="cmd__dd__list" role="listbox" aria-label="SL points">
+              <li role="option" data-val="50">50</li>
+              <li role="option" data-val="100">100</li>
+              <li role="option" data-val="150">150</li>
+              <li role="option" data-val="250">250</li>
+              <li role="option" data-val="400">400</li>
+            </ul>
           </div>
         </div>
       </div>
 
+      <!-- three cells, as drawn. CLOSE ALL arms in place: the same button
+           becomes a full-width confirm carrying the count and the P&L, so the
+           row never grows a fourth button. -->
       <div class="cmd__close" data-cmd-close>
-        <button class="btn" data-cmd-close-side="buy">Close buy</button>
-        <button class="btn btn--danger" data-cmd-close-all>Close all</button>
-        <button class="btn" data-cmd-close-side="sell">Close sell</button>
-        <button class="btn btn--exec btn--short btn--commit btn--commit-danger" data-cmd-confirm>
-          <span class="btn__main">
-            <span class="btn__verb">Confirm</span>
-            <span class="btn__role" data-cmd-confirm-role>Close all</span>
-          </span>
-          <span class="btn__seam"></span>
-          <span class="btn__data">
-            <b data-cmd-confirm-count>0 POS</b>
-            <i data-cmd-confirm-pnl>+0.00</i>
-          </span>
-        </button>
+        <button class="cmd__c cmd__c--buy" data-cmd-close-side="buy">Close buy</button>
+        <button class="cmd__c cmd__c--all" data-cmd-close-all>Close all</button>
+        <button class="cmd__c cmd__c--sell" data-cmd-close-side="sell">Close sell</button>
       </div>
     </div>
   </section>
 
   <!-- ---------------- 03 · TIMEFRAME + LOG (the side rail) ---------------- -->
-  <div class="mod--side c-5" data-v="components">
+  <div class="mod--side" data-v="components">
     <section class="mod" data-mod="03" aria-label="Timeframe">
       <div class="tfstrip" role="tablist" aria-label="Timeframe" data-tf>
         <button class="tfstrip__b" role="tab" aria-selected="true" tabindex="0">M1</button>
@@ -1518,13 +1523,11 @@
         <button class="tfstrip__b" role="tab" aria-selected="false" tabindex="-1">W1</button>
       </div>
     </section>
-    <div class="opslog" role="log" aria-label="Telemetry log" aria-live="polite" data-log>
-      <div class="opslog__line">[--:--:--] simulation online</div>
-      <div class="opslog__line">[--:--:--] venue connected · USD</div>
-      <div class="opslog__line">[--:--:--] risk gate armed</div>
-      <div class="opslog__line">[--:--:--] awaiting order</div>
-    </div>
+    <div class="opslog" role="log" aria-label="Telemetry log" aria-live="polite" data-log></div>
   </div>
+
+  </div><!-- /.cockpit -->
+  </div><!-- /.cockpit-scroll -->
 
   <!-- ---------------- OVERLAYS ---------------- -->
   <section data-v="components" class="panel c-8" aria-label="Overlays">
@@ -1938,7 +1941,7 @@
       <div class="cred cred--wrap"><span class="cred-k">Sci-fi HUD</span><span class="cred-v">Arcs, ticks with no scale, a ring around a number that means nothing.</span><span class="badge badge--mute">NO</span></div>
       <div class="cred cred--wrap"><span class="cred-k">Cyberpunk</span><span class="cred-v">Neon on neon, scanlines, glitch text, and a second accent for decoration.</span><span class="badge badge--mute">NO</span></div>
       <div class="cred cred--wrap"><span class="cred-k">Glass</span><span class="cred-v">Blur is a material this kit does not have. The veil is flat ink.</span><span class="badge badge--mute">NO</span></div>
-      <div class="cred cred--wrap"><span class="cred-k">Responsive</span><span class="cred-v">A 2560 cockpit does not become a phone app. It reflows once, at 2160.</span><span class="badge badge--mute">NO</span></div>
+      <div class="cred cred--wrap"><span class="cred-k">Responsive</span><span class="cred-v">A 2560 cockpit does not become a phone app. The row keeps its proportions and scrolls; it never reflows.</span><span class="badge badge--mute">NO</span></div>
       <div class="cred cred--wrap"><span class="cred-k">A fourth accent</span><span class="cred-v">Five hues already require a channel and a region each.</span><span class="badge badge--mute">NO</span></div>
     </div>
     <div class="panel-ft">
@@ -2025,7 +2028,7 @@
       <span class="panel-title">Widths</span>
       <span class="panel-meta">ONE COMPOSITION, THREE WINDOWS &middot; 0 HORIZONTAL OVERFLOW</span>
       <span class="u-spacer"></span>
-      <span class="mono-9">the reflow happens once, at 2160</span>
+      <span class="mono-9">no reflow at any width &mdash; the row scrolls first</span>
     </div>
     <div class="panel-bd panel-bd--flush">
       <table class="tbl gate-tbl">
@@ -2103,7 +2106,7 @@
   <span class="u-spacer"></span>
   <span class="sb-hint"><span class="kbd">CTRL</span><span class="kbd">K</span> COMMAND</span>
   <span class="sb-hint"><span class="kbd">?</span> KEYS</span>
-  <span>AEON 0.7.0 &middot; BUILD 26e5eb59</span>
+  <span>AEON 0.7.1 &middot; BUILD 52cee6ee</span>
 </footer>
 
 <!-- ======================================================================

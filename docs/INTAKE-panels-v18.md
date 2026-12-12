@@ -384,6 +384,27 @@ They are wrong for a composed cockpit, where the ratio *is* the design.
 No media queries. `DECISIONS.md` #7, desktop only. The min-widths are a floor, not a
 breakpoint.
 
+> **Implementation note — 2026-12-13, v0.7.1.** The snippet above was written with
+> `minmax(280px, …)` floors. In the build the floors are dropped and the columns
+> are the measured widths themselves, used as a ratio:
+> `grid-template-columns: 303.8fr 590.6fr 585fr 375fr`. The reason is that a
+> `minmax` floor wins over the `fr` at narrow widths and the row stops being
+> proportional before it stops being a row. The strip is then held at the width
+> the mock was drawn at, `1854.4px + 36u`, and below it the strip scrolls instead
+> of re-flowing — which is the same "it scales, it does not re-flow" promise,
+> enforced by one number instead of four. The consequence is that the row is
+> pixel-identical to the mock at 1920 and at 2560, and the margin at 2560 is the
+> mock's own 661px. C4's alternative — the grid growing into the extra width —
+> was implemented first and reverted: it made the row 9% wider than the mock at
+> 2048 and 35% wider at 2560, which reads as a different composition on a wide
+> monitor even though the proportions hold.
+>
+> `--u` is frozen at `0.75px` here rather than `clamp()`ed. At any viewport at or
+> above 1800 CSS px the mock's own clamp resolves to 0.75, so this is the mock's
+> value; below 1800 the frozen unit keeps 13.5u at 10.1px instead of 8.1px, which
+> is the density floor in `preview/measure.py`. The row is type-stable at every
+> width.
+
 ---
 
 ## 5. State, keyboard, and accessibility

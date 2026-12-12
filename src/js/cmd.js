@@ -87,12 +87,11 @@
 
   /* ---------------------------------------------------------- the slider */
   var range = $("[data-cmd-range]");
-  var fill = $("[data-cmd-fill]");
   var lotOut = $("[data-cmd-lot]");
 
   function renderLot() {
     var p = parseFloat(range.value) / POS_MAX * 100;
-    if (fill) fill.style.setProperty("--p", p + "%");
+    if (range) range.parentElement.style.setProperty("--p", p + "%");
     if (lotOut) lotOut.textContent = S.lot.toFixed(2);
     renderPrices();
   }
@@ -118,9 +117,7 @@
     b.addEventListener("click", function () {
       S.filter = b.dataset.cmdFilter;
       $$("[data-cmd-filter]").forEach(function (x) {
-        var on = x === b;
-        x.setAttribute("aria-pressed", String(on));
-        x.classList.toggle("btn--param", on);
+        x.setAttribute("aria-pressed", String(x === b));
       });
       log("close filter: " + S.filter.toUpperCase());
     });
@@ -132,7 +129,6 @@
       var k = b.dataset.cmdToggle;
       S[k + "On"] = !S[k + "On"];
       b.setAttribute("aria-pressed", String(S[k + "On"]));
-      b.classList.toggle("btn--param", S[k + "On"]);
       renderRR();
       log(b.textContent.trim() + (S[k + "On"] ? " on" : " off"));
     });
@@ -144,56 +140,99 @@
     el.textContent = (S.tpOn && S.slOn) ? "1:" + (S.tp / S.sl).toFixed(2) : "1:1";
   }
 
-  /* ------------------------------------------------------------ presets */
-  var pre = $("[data-cmd-preset]"), tpSel = $("[data-cmd-tp]"), slSel = $("[data-cmd-sl]");
-  if (pre) pre.addEventListener("change", function () {
-    var p = pre.value.split("|");
+  /* ------------------------------------------------------------ presets
+     The mock's dropdown, not a native select: a 30u box on black with a lime
+     label and a list that opens upward. A native select cannot be styled to
+     this and its popup is the operating system's, which is the one surface in
+     the composition that would not be the kit's. */
+  function dd(root, cb) {
+    var btn = root.querySelector(".cmd__dd__btn");
+    var list = root.querySelector(".cmd__dd__list");
+    var out = btn.querySelector("span");
+    function shut() {
+      root.classList.remove("is-open");
+      btn.setAttribute("aria-expanded", "false");
+    }
+    btn.addEventListener("click", function () {
+      var open = root.classList.toggle("is-open");
+      btn.setAttribute("aria-expanded", String(open));
+    });
+    list.addEventListener("click", function (e) {
+      var li = e.target.closest("li");
+      if (!li) return;
+      out.textContent = li.textContent;
+      shut();
+      cb(li.dataset.val);
+    });
+    document.addEventListener("click", function (e) {
+      if (!root.contains(e.target)) shut();
+    });
+    root.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { shut(); btn.focus(); }
+    });
+    return { set: function (v) { out.textContent = v; } };
+  }
+
+  var ddPreset = $("[data-dd='preset']"), ddTp = $("[data-dd='tp']"), ddSl = $("[data-dd='sl']");
+  var tpSet = ddTp ? dd(ddTp, function (v) { S.tp = +v; renderRR(); log("TP " + v + " pts"); }) : null;
+  var slSet = ddSl ? dd(ddSl, function (v) { S.sl = +v; renderRR(); log("SL " + v + " pts"); }) : null;
+  if (ddPreset) dd(ddPreset, function (v) {
+    var p = v.split("|");
     S.tp = +p[0]; S.sl = +p[1];
-    if (tpSel) tpSel.value = String(S.tp);
-    if (slSel) slSel.value = String(S.sl);
+    if (tpSet) tpSet.set(String(S.tp));
+    if (slSet) slSet.set(String(S.sl));
     renderRR();
-    log("preset " + pre.options[pre.selectedIndex].text);
+    log("preset " + p[0] + " / " + p[1]);
   });
-  if (tpSel) tpSel.addEventListener("change", function () { S.tp = +tpSel.value; renderRR(); });
-  if (slSel) slSel.addEventListener("change", function () { S.sl = +slSel.value; renderRR(); });
 
-  /* -------------------------------------------------------------- close */
+  /* -------------------------------------------------------------- close
+     CLOSE ALL arms in place. One click prints the scope on the same button -
+     count and P&L - and a second click inside three seconds commits. There is
+     no fourth button: the mock's row has three cells, and a fourth one pushed
+     the row out of the grid it was drawn in. */
   var closeRow = $("[data-cmd-close]");
-  var confirmBtn = $("[data-cmd-confirm]");
+  var allBtn = $("[data-cmd-close-all]");
+  var ALL_LABEL = allBtn ? allBtn.textContent : "Close all";
   var armTimer = null;
-
-  function arm() {
-    var n = S.positions.length;
-    if (!n) { log("no matching positions to close"); return; }
-    var pnl = S.positions.reduce(function (a, p) { return a + pnlOf(p); }, 0);
-    $("[data-cmd-confirm-role]").textContent = "Close all · " + n + " pos";
-    $("[data-cmd-confirm-count]").textContent = n + " POS";
-    $("[data-cmd-confirm-pnl]").textContent = sgn(pnl);
-    closeRow.classList.add("is-armed");
-    clearTimeout(armTimer);
-    armTimer = setTimeout(disarm, 3000);
-    log("CLOSE ALL armed · " + n + " positions");
-    emit("arm", { count: n, pnl: pnl });
-  }
-  function disarm() {
-    closeRow.classList.remove("is-armed");
-    clearTimeout(armTimer);
-  }
 
   function pnlOf(p) {
     var c = p.side === "buy" ? bid() : ask();
     return (p.side === "buy" ? c - p.open : p.open - c) * p.lot;
   }
 
-  var allBtn = $("[data-cmd-close-all]");
-  if (allBtn) allBtn.addEventListener("click", arm);
-  if (confirmBtn) confirmBtn.addEventListener("click", function () {
+  function arm() {
+    var n = S.positions.length;
+    if (!n) { log("no matching positions to close"); return; }
+    var pnl = S.positions.reduce(function (a, p) { return a + pnlOf(p); }, 0);
+    allBtn.textContent = "Confirm \u00b7 " + n + " pos \u00b7 " + sgn(pnl);
+    allBtn.setAttribute("aria-label", "Confirm close all: " + n + " positions, " + sgn(pnl));
+    closeRow.classList.add("is-armed");
+    clearTimeout(armTimer);
+    armTimer = setTimeout(disarm, 3000);
+    log("CLOSE ALL armed \u00b7 " + n + " positions");
+    emit("arm", { count: n, pnl: pnl });
+  }
+
+  function disarm() {
+    if (!allBtn) return;
+    closeRow.classList.remove("is-armed");
+    allBtn.textContent = ALL_LABEL;
+    allBtn.removeAttribute("aria-label");
+    clearTimeout(armTimer);
+  }
+
+  function confirmAll() {
     var n = S.positions.length;
     S.positions = [];
     disarm();
     renderGainLoss();
-    log("CLOSED ALL · " + n + " positions");
+    log("CLOSED ALL \u00b7 " + n + " positions");
     emit("close", { scope: "all", count: n });
+  }
+
+  if (allBtn) allBtn.addEventListener("click", function () {
+    if (closeRow.classList.contains("is-armed")) confirmAll();
+    else arm();
   });
 
   $$("[data-cmd-close-side]").forEach(function (b) {
@@ -274,6 +313,7 @@
 
   renderLot();
   renderGainLoss();
+  log("Simulation online");
 
   window.AEON = window.AEON || {};
   window.AEON.cmd = { state: S, emit: emit, arm: arm };

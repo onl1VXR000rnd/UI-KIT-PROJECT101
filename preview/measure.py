@@ -100,11 +100,25 @@ PROBES = """
     const r = el.getBoundingClientRect();
     if (r.width < 1 || r.height < 1) missing.push([id, sel + " (zero box)"]);
   }
+  /* OVERFLOW. Content is only lost when something clips it, or when it leaves
+     the panel it belongs to. v0.7.0 counted every scrollWidth > clientWidth,
+     which flagged the command header: the mock draws that header 11px wider
+     than its 5fr column, so the text bleeds into the 22u gutter exactly as the
+     mock does, and nothing is cut. A rule that fails the mock is the wrong
+     rule - the defect it exists to catch is a value disappearing behind an
+     edge. So: flag when the element clips (overflow not visible), or when its
+     box escapes the module. */
   const over = [];
   document.querySelectorAll(".mod, .mod--side").forEach(m => {
     if (!m.offsetParent) return;
+    const pr = m.getBoundingClientRect();
     m.querySelectorAll("*").forEach(el => {
-      if (el.scrollWidth > el.clientWidth + 1 && el.clientWidth > 0)
+      if (!(el.scrollWidth > el.clientWidth + 1 && el.clientWidth > 0)) return;
+      const cs = getComputedStyle(el);
+      const er = el.getBoundingClientRect();
+      const clips = cs.overflowX !== "visible" || cs.overflowY !== "visible";
+      const spills = er.right > pr.right + 1 || er.left < pr.left - 1;
+      if (clips || spills)
         over.push([el.className.toString().slice(0, 30), el.scrollWidth, el.clientWidth]);
     });
   });
@@ -176,7 +190,7 @@ ARMED = """
   const row = document.querySelector("[data-cmd-close]");
   all.click();
   const armed = row.classList.contains("is-armed");
-  const visible = [...row.querySelectorAll(".btn")].filter(b => b.offsetParent).length;
+  const visible = [...row.querySelectorAll("button")].filter(b => b.offsetParent).length;
   return { armed, visible };
 }
 """

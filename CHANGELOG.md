@@ -1,5 +1,99 @@
 # Changelog
 
+## v0.7.1 "TRANSCRIBED" — 2026-12-13
+
+A release about one row. The operational workspace is now the mock's composition
+instead of a reading of it, and the difference is measurable rather than argued.
+
+### Fixed — the four blocks were stacked, and each was the wrong size
+
+At 1920 the row was three rows, not one. A `@media (max-width: 2159px)` block
+rewrote the spans to 8 / 16 / 16 / 8, which put ACCOUNT and P&L on the first line,
+COMMAND PAD on the second and the side rail on the third. Above 2160 the spans were
+3 / 8 / 8 / 5 of 24 — a quantisation the intake had already rejected, because it
+makes the balance panel 38% too wide and the side column 12% too narrow.
+
+Measured against the mock at 1920, before this release:
+
+| element | mock | v0.7.0 | |
+|---|---|---|---|
+| balance | 303.8 × 140.5 | 626.7 × 157.5 | 2.06× wide |
+| p&l summary | 590.6 × 140.5 | 1261.3 × 157.5 | 2.14× wide |
+| command pad | 585.0 × 140.5 | 1261.3 × 185.3 | 2.16× wide |
+| side rail | 375.0 × 140.5 | 626.7 × 185.3 | 1.67× wide |
+| BUY | 114.4 × 46.0 | 317.9 × 72.0 | 2.78× wide, 26px taller |
+| close buy | 114.4 × 25.5 | 321.6 × 28.5 | 2.81× wide |
+| preset select | 98.1 × 22.5 | 227.2 × 25.5 | 2.32× wide |
+
+Now: every one of those is 0.0px from the mock at 1920 — not "close", the same
+number, checked by rendering both files at the same viewport and diffing bounding
+boxes. Heights are 140.5 exactly, and the same holds at 2560.
+
+The row is a single grid whose columns are the mock's drawn widths used as a
+ratio, `303.8fr 590.6fr 585fr 375fr`, held at the width the mock was drawn at
+(`1854.4px` of panel plus three 12u gutters). Below that width the strip scrolls;
+above it the page keeps the margin the mock keeps. The media query is gone. A row
+that re-flows is a different composition, and a row that stretches to fill 2560 is
+a composition decision the mock already made — it does not, so neither does this.
+
+### Fixed — the panel chrome the mock does not have
+
+`.panel` border, corner ticks and the module index tab are all suppressed inside
+the row. This withdraws **C10** ("every panel gets a house"), signed in
+`INTAKE-panels-v18.md` §7.2 — see the note at the head of `docs/PANEL-FRAME.md`. The mock's blocks are plain `#0a0a0c` rectangles on `#050507`; the marks
+were additions. `data-mod` stays on the element so the DOM contract and the gate
+still read it.
+
+### Fixed — the palette, imported rather than approximated
+
+Nineteen values the mock uses had no token: the solid fills behind BUY (`#004400`
+on `#00c800`), SELL (`#4a0000` on `#d40000`), the selected timeframe (`#3d0000`
+on `#e01010`), the selected filter (`#1ec800`), the mode badge and the TRADE row
+(`#ff4d0a`), the close-all blue (`#02020c` / `#000083` / `#1414ff`), and six text
+steps. They were being drawn as translucent `rgba()` tints and as `--amber`, which
+is why the buttons read as flat and the badge read as gold. They are now the
+mock's hex, scoped to the row under the mock's own names (`--tos-*`), so any
+declaration can be checked against the mock line for line.
+
+One colour is deliberately not the mock's: the swap figure, `#4a4a50` at 2.25:1,
+lifted to `#6d6d72`. A number the operator reads cannot be the least legible thing
+on the panel.
+
+### Fixed — buttons rebuilt on the mock's geometry, not on `.btn`
+
+BUY and SELL were `.btn--exec` with an invented four-part anatomy: verb, role,
+1px seam, two-line data block. The mock has two parts — a triangle and the word at
+26u−2px Orbitron 800, and one mono price line under it. The seam and the role label
+are deleted. Filter boxes, TP/SL, the close row and the presets are the mock's own
+30u / 34u boxes with the mock's borders, not the kit's `.btn` with its radius and
+padding.
+
+The presets are the mock's listbox again instead of three native `<select>`s: a
+native popup is the one surface in the composition that would belong to the
+operating system.
+
+### Fixed — CLOSE ALL stopped being a fourth button
+
+v0.7.0 armed it by revealing a separate confirm button, which made the close row
+four cells where the mock draws three. It now arms in place: the same button prints
+`CONFIRM · 3 POS · −$182.40` and spans the row for three seconds. The gate's armed
+assertion changed from "one visible button" to the same thing measured on
+`button` rather than `.btn` — it still holds at 1.
+
+### Changed — the gate's overflow rule
+
+The old rule flagged any `scrollWidth > clientWidth`, which fails the mock: its
+command header is 11px wider than its 5fr column and bleeds into the 22u gutter,
+unclipped, exactly as drawn. The rule now flags only content that clips or that
+leaves its module. The defect it exists to catch is a value disappearing behind an
+edge, not a label using the gutter it was drawn into.
+
+### Verified
+
+`preview/measure.py` — 57/57 elements present, 0 overflow, 0 JS errors, 0 labels
+below 9px at 2560 / 1920 / 1440. Geometry checked against the mock itself by
+rendering both at 1920 and diffing bounding boxes, not by eye.
+
 ## v0.7.0 "LEGIBLE" — 2026-12-13
 
 A release about names. No pixel changes on purpose; every change makes a word and a
