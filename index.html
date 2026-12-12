@@ -10,7 +10,7 @@
 <!-- ?v= is the content hash of src/, written by hand, checked by build.sh.
      It binds this markup to the stylesheet it was drawn against: if this
      document is new, the CSS it loads is new. Do not remove it. -->
-<link rel="stylesheet" href="dist/aeon.css?v=2b69b505">
+<link rel="stylesheet" href="dist/aeon.css?v=254986d7">
 </head>
 
 <body data-view="console">
@@ -31,7 +31,7 @@
     <button class="nav-i" data-view-target="patterns"><span class="nav-n">03</span>Patterns</button>
     <button class="nav-i" data-view-target="tokens"><span class="nav-n">04</span>Tokens</button>
     <button class="nav-i" data-view-target="spec"><span class="nav-n">05</span>Spec</button>
-    <button class="nav-i" data-view-target="redesign"><span class="nav-n">06</span>Trading OS</button>
+    <button class="nav-i" data-view-target="gate"><span class="nav-n">06</span>Gate</button>
   </nav>
 
   <div class="appbar-right">
@@ -101,7 +101,7 @@
     <button data-skin-set="grayscale" aria-pressed="false">GRAYSCALE</button>
   </div>
 
-  <button class="btn btn--sm btn--primary" data-copy="--blue:#2E7BFF; --green:#6AFF00; --red:#FF3B4E; --gold:#FFC53D;">
+  <button class="btn btn--sm btn--primary" data-copy="--void:#000000; --s-2:#111111; --green:#1EE600; --red:#FF1A1A; --blue:#0A84FF; --lime:#A9EF00; --amber:#FFC53D;">
     COPY TOKENS
   </button>
 </div>
@@ -143,10 +143,10 @@
     <span class="sec-note">the rules that do not bend / if a screen breaks one, the screen is wrong</span>
   </div>
 
-  <div class="sec" data-v="redesign">
+  <div class="sec" data-v="gate">
     <span class="sec-id">06</span>
-    <span class="sec-name">Trading OS Redesign</span>
-    <span class="sec-note">AEON&#8209;LTX console rebuilt on kit primitives / dummy FX data / the v0.3 acceptance target</span>
+    <span class="sec-name">Gate</span>
+    <span class="sec-note">the evidence / four gates, three widths, and the eight defects they caught</span>
   </div>
 
 </div>
@@ -1079,13 +1079,14 @@
         </div>
 
         <div class="spec-note">
-          Primary is an outline, not a slab. Solid fill is reserved for the single commit action,
-          and gold only appears on <span class="u-hi">EXECUTE</span>.
+          Tone is how much authority a control carries; hue is what it means. Primary is a tonal
+          block, never a slab. A solid fill is the loudest thing on a dark screen, so there is at
+          most one per panel &mdash; and it only appears when a state is <span class="u-hi">armed</span>.
         </div>
       </div>
     </div>
     <div class="panel-ft">
-      <span>24 / 20 / 28 PX</span><span class="u-spacer"></span><span>FOCUS = GOLD &middot; HOVER = BLUE</span>
+      <span>24 / 20 / 28 PX</span><span class="u-spacer"></span><span>FOCUS = WHITE &middot; SOLID IS SINGULAR</span>
     </div>
   </section>
 
@@ -1146,7 +1147,7 @@
   <section data-v="components" class="panel c-10" aria-label="Form controls">
     <div class="panel-hd">
       <span class="panel-title">Input</span>
-      <span class="panel-meta">GOLD = FOCUS</span>
+      <span class="panel-meta">FOCUS = WHITE 2PX</span>
     </div>
     <div class="panel-bd panel-bd--pad">
       <div class="form-grid form-grid--2">
@@ -1524,8 +1525,8 @@
           <span class="lbl">ESC CLOSES &middot; TAB TRAPS</span>
         </div>
         <div class="spec-note">
-          The veil is a flat ink wash, never a blur. Armed confirmations take a gold border and a
-          single glow &#8212; one of only three places in the system where a glow is permitted.
+          The veil is a flat ink wash, never a blur. An armed confirmation takes a 2px amber border
+          and no glow at all &mdash; there is no state in this kit that emits light.
         </div>
       </div>
     </div>
@@ -1553,8 +1554,9 @@
         <dt>Cycle skin</dt><dd><span class="kbd">CTRL</span><span class="kbd">SHIFT</span><span class="kbd">S</span></dd>
       </dl>
       <div class="spec-note" style="margin-top:var(--sp-3)">
-        Gold is the locus of control. Whatever holds focus is outlined in gold &#8212;
-        the panel, the field, the button. You can always see where you are.
+        Focus is white, not gold. Whatever holds focus is outlined in white 2px &mdash;
+        the panel, the field, the button &mdash; so blue stays unambiguous as
+        &ldquo;interactive&rdquo; and the gold hue could be retired entirely.
       </div>
     </div>
     <div class="panel-ft">
@@ -1585,7 +1587,7 @@
         <button class="btn btn--sm" data-toast="up" data-t="Filled" data-s="0.42 BTC @ 64,100.00">UP</button>
         <button class="btn btn--sm" data-toast="warn" data-t="Degraded" data-s="Latency 142 ms">WARN</button>
         <button class="btn btn--sm" data-toast="down" data-t="Rejected" data-s="Insufficient margin">DOWN</button>
-        <button class="btn btn--sm" data-toast="priv" data-t="Armed" data-s="Confirm to dispatch">GOLD</button>
+        <button class="btn btn--sm" data-toast="priv" data-t="Armed" data-s="Confirm to dispatch">AMBER</button>
       </div>
     </div>
   </section>
@@ -1594,33 +1596,41 @@
 
   <section data-v="patterns" class="panel c-14" aria-label="Pattern index">
     <div class="panel-hd">
+      <span class="panel-id">01</span>
       <span class="panel-title">Pattern index</span>
-      <span class="panel-meta">5 PATTERNS</span>
+      <span class="panel-meta">7 FILES &middot; EACH OWNS ONE COMPOSITION</span>
+      <span class="u-spacer"></span>
+      <span class="mono-9">src/patterns/</span>
     </div>
     <div class="panel-bd panel-bd--flush">
       <table class="tbl">
-        <colgroup><col style="width:96px"><col style="width:110px"><col><col style="width:70px"></colgroup>
+        <colgroup><col style="width:120px"><col style="width:130px"><col><col style="width:78px"></colgroup>
         <thead>
-          <tr><th>Pattern</th><th>File</th><th>Owns</th><th class="num">Row</th></tr>
+          <tr><th>Pattern</th><th>File</th><th>Owns</th><th class="num">Rows</th></tr>
         </thead>
         <tbody>
-          <tr><td class="c-strong">Shell</td><td class="c-mute">shell.css</td><td>24-column grid, gutter, view switching</td><td class="num c-mute">&mdash;</td></tr>
-          <tr><td class="c-strong">Blotter</td><td class="c-mute">blotter.css</td><td>positions, fills, frozen symbol column</td><td class="num">22</td></tr>
-          <tr><td class="c-strong">Ladder</td><td class="c-mute">ladder.css</td><td>depth, price axis, mid marker</td><td class="num">20</td></tr>
-          <tr><td class="c-strong">Rail</td><td class="c-mute">rail.css</td><td>close, harvest, execute &mdash; the first three moves</td><td class="num">28</td></tr>
-          <tr><td class="c-strong">Fence</td><td class="c-mute">rail.css</td><td>budget split, trade windows, defensives</td><td class="num">24</td></tr>
+          <tr><td class="c-strong">Shell</td><td class="c-mute">shell.css</td><td>24-column grid, gutter and frame axes, view switching, lab blocks</td><td class="num c-mute">264</td></tr>
+          <tr><td class="c-strong">Console</td><td class="c-mute">console.css</td><td>the welded rack, the deck, rack headers, table metrics at --u</td><td class="num">300</td></tr>
+          <tr><td class="c-strong">Blotter</td><td class="c-mute">blotter.css</td><td>position table columns, side rail marker, exposure cell</td><td class="num">70</td></tr>
+          <tr><td class="c-strong">Ladder</td><td class="c-mute">ladder.css</td><td>depth, price axis, spread marker, order ticket side switch</td><td class="num">126</td></tr>
+          <tr><td class="c-strong">Ops</td><td class="c-mute">ops.css</td><td>the four-module workspace: account, P&amp;L, timeframe, command pad</td><td class="num">629</td></tr>
+          <tr><td class="c-strong">TCBS</td><td class="c-mute">button.css</td><td>five tones, two modes, the verb/data block, the group rule</td><td class="num">296</td></tr>
+          <tr><td class="c-strong">Frame</td><td class="c-mute">panel.css</td><td>border, ticks, focus, armed and crit edges, header and footer cells</td><td class="num">246</td></tr>
         </tbody>
       </table>
     </div>
     <div class="panel-ft">
       <span class="mono-9">A PATTERN MAY COMPOSE PRIMITIVES. IT MAY NOT INVENT ONE.</span>
+      <span class="u-spacer"></span>
+      <span class="mono-9">DEAD CSS THAT STILL COMPILES IS DEBT THAT READS AS A FEATURE</span>
     </div>
   </section>
 
   <section data-v="patterns" class="panel c-10" aria-label="Row rhythm">
     <div class="panel-hd">
+      <span class="panel-id">02</span>
       <span class="panel-title">Row rhythm</span>
-      <span class="panel-meta">density owns height</span>
+      <span class="panel-meta">TWO SYSTEMS, ON PURPOSE</span>
     </div>
     <div class="panel-bd panel-bd--pad">
       <div class="row-3" style="height:22px;border-bottom:1px solid var(--line)">
@@ -1635,29 +1645,41 @@
         <span class="u-spacer"></span>
         <span class="badge badge--mute">OPT-IN</span>
       </div>
-      <div class="row-3" style="height:30px">
+      <div class="row-3" style="height:30px;border-bottom:1px solid var(--line)">
         <span class="mono-9" style="width:56px">COMFORT</span>
         <span class="mono-9">30px</span>
         <span class="u-spacer"></span>
         <span class="badge badge--mute">OPT-IN</span>
       </div>
-      <p class="note" style="margin-top:var(--sp-4)">One row height per view. Mixed heights make a table look broken and make a virtualized grid expensive. Density changes the number, never the rhythm.</p>
+      <div class="row-3" style="height:30px">
+        <span class="mono-9" style="width:56px;color:var(--fg-1)">--u &times; 32</span>
+        <span class="mono-9">29 / 24px</span>
+        <span class="u-spacer"></span>
+        <span class="badge badge--info">COMPOSED</span>
+      </div>
+      <p class="note" style="margin-top:var(--sp-4)">
+        The catalog views use the fixed density ladder, because a specimen does not change size with the
+        monitor. The composed views use <span class="u-hi">--u</span>, because a cockpit does: one row is
+        32u, which is 29px at 2560 and 24px at 1920. What never changes is the rhythm &mdash; one row height
+        per view, and a mixed table is a broken table.
+      </p>
     </div>
   </section>
 
   <section data-v="patterns" class="panel c-12" aria-label="Armed action">
     <div class="panel-hd">
+      <span class="panel-id">03</span>
       <span class="panel-title">Armed action</span>
-      <span class="panel-meta">2&#8209;STEP CONFIRM</span>
+      <span class="panel-meta">2&#8209;STEP CONFIRM &middot; 2.5S WINDOW</span>
       <span class="u-spacer"></span>
-      <span class="badge badge--mute">PATTERN 04</span>
+      <span class="badge badge--mute">PATTERN 03</span>
     </div>
     <div class="panel-bd panel-bd--pad">
       <div class="spec">
         <div class="spec-row">
-          <button class="btn btn--solid-danger" data-armed>CLOSE ALL</button>
-          <button class="btn">CLOSE BUY</button>
-          <button class="btn">CLOSE SELL</button>
+          <button class="btn btn--commit-danger" data-armed>CLOSE ALL</button>
+          <button class="btn btn--danger">CLOSE BUY</button>
+          <button class="btn btn--danger">CLOSE SELL</button>
           <span class="lbl">CLICK THE FIRST ONE TWICE</span>
         </div>
         <div class="spec-row">
@@ -1669,10 +1691,11 @@
           <span class="mono-9" style="color:var(--fg-4)">&#8594;</span>
           <span class="mono-9">FIRE</span>
         </div>
-        <div class="spec-note">
-          A modal is too slow for an action taken ten times a session; an instant button is too
-          fast to be safe. So the button changes its own label and holds the state for 2.5s.
-          No overlay, no lost context, no single click that closes six positions.
+        <div class="spec-note spec-note--wide">
+          A modal is too slow for an action taken ten times a session; an instant button is too fast to be
+          safe. So the button changes its own label and holds the state for 2.5s &mdash; and the armed state
+          is a 2px amber edge plus a solid block, never a glow. No overlay, no lost context, no single click
+          that closes six positions.
         </div>
       </div>
     </div>
@@ -1683,16 +1706,17 @@
 
   <section data-v="patterns" class="panel c-12" aria-label="Panel anatomy">
     <div class="panel-hd">
+      <span class="panel-id">04</span>
       <span class="panel-title">Panel anatomy</span>
-      <span class="panel-meta">4 PARTS</span>
+      <span class="panel-meta">4 PARTS &middot; 0 FILLS</span>
       <span class="u-spacer"></span>
-      <span class="badge badge--mute">PATTERN 05</span>
+      <span class="badge badge--mute">PATTERN 04</span>
     </div>
     <div class="panel-bd panel-bd--flush">
-      <div class="cred"><span class="cred-k">Header</span><span class="cred-v">24px, s-1, 2% sheen, title + meta + actions</span><span class="badge badge--mute">FIXED</span></div>
+      <div class="cred"><span class="cred-k">Header</span><span class="cred-v">A rule, not a band: same value as the body, closed by a hairline. Index, title, meta, actions.</span><span class="badge badge--mute">FIXED</span></div>
       <div class="cred"><span class="cred-k">Body</span><span class="cred-v">flex 1, scrolls, owns the row rhythm</span><span class="badge badge--up">GROWS</span></div>
-      <div class="cred"><span class="cred-k">Footer</span><span class="cred-v">22px, one status line, never a second toolbar</span><span class="badge badge--mute">FIXED</span></div>
-      <div class="cred"><span class="cred-k">Ticks</span><span class="cred-v">7px corner marks, gold on focus-within</span><span class="badge badge--info">STATE</span></div>
+      <div class="cred"><span class="cred-k">Footer</span><span class="cred-v">One status line, or a bar of cells &mdash; never a second toolbar</span><span class="badge badge--mute">FIXED</span></div>
+      <div class="cred"><span class="cred-k">Ticks</span><span class="cred-v">7px corner marks, white on focus-within, suppressed in a welded rack</span><span class="badge badge--info">STATE</span></div>
     </div>
     <div class="panel-ft">
       <span class="mono-9">A PANEL THAT NEEDS A FIFTH PART NEEDS A DIFFERENT PANEL</span>
@@ -1701,18 +1725,22 @@
 
   <!-- ==================== VIEW 05 · SPEC ==================== -->
 
-  <section data-v="spec" class="panel c-12" aria-label="Five rules">
+  <section data-v="spec" class="panel c-12" aria-label="Eight rules">
     <div class="panel-hd">
-      <span class="panel-title">Five rules</span>
-      <span class="panel-meta">NON&#8209;NEGOTIABLE</span>
+      <span class="panel-id">01</span>
+      <span class="panel-title">Eight rules</span>
+      <span class="panel-meta">NON&#8209;NEGOTIABLE &middot; FIVE OF THEM FAIL A BUILD</span>
     </div>
     <div class="panel-bd panel-bd--pad">
       <div class="stack-2">
-        <div class="row-3"><span class="badge badge--mute">01</span><span style="font-size:var(--fs-11);color:var(--fg-2)">Hierarchy comes from luminance, never from shadow.</span></div>
-        <div class="row-3"><span class="badge badge--mute">02</span><span style="font-size:var(--fs-11);color:var(--fg-2)">One hue, one job. If a hue means two things, one of them is wrong.</span></div>
-        <div class="row-3"><span class="badge badge--mute">03</span><span style="font-size:var(--fs-11);color:var(--fg-2)">High chroma lives on small areas. Accents may touch 5% of the screen.</span></div>
-        <div class="row-3"><span class="badge badge--mute">04</span><span style="font-size:var(--fs-11);color:var(--fg-2)">Gold is the locus of control. Whatever holds focus is outlined gold.</span></div>
-        <div class="row-3"><span class="badge badge--mute">05</span><span style="font-size:var(--fs-11);color:var(--fg-2)">Glow is a signal, not a style. Three states only: focus, critical, armed.</span></div>
+        <div class="row-3"><span class="badge badge--mute">01</span><span style="font-size:var(--fs-11);color:var(--fg-2)">Black is structure. One grey is agency, and it belongs only to what you can press.</span></div>
+        <div class="row-3"><span class="badge badge--mute">02</span><span style="font-size:var(--fs-11);color:var(--fg-2)">Hierarchy is a rule and a value step. Never a light: no gradient, no shadow, no rim.</span></div>
+        <div class="row-3"><span class="badge badge--mute">03</span><span style="font-size:var(--fs-11);color:var(--fg-2)">One hue, one job, one channel, one region. Hue is never the only cue.</span></div>
+        <div class="row-3"><span class="badge badge--mute">04</span><span style="font-size:var(--fs-11);color:var(--fg-2)">Saturated area is bounded: 4% per hue, 10% for all solid blocks together.</span></div>
+        <div class="row-3"><span class="badge badge--mute">05</span><span style="font-size:var(--fs-11);color:var(--fg-2)">Focus is white 2px. An affordance does not get to spend a hue.</span></div>
+        <div class="row-3"><span class="badge badge--mute">06</span><span style="font-size:var(--fs-11);color:var(--fg-2)">State is a doubled edge, never a glow. Nothing in this kit emits light.</span></div>
+        <div class="row-3"><span class="badge badge--mute">07</span><span style="font-size:var(--fs-11);color:var(--fg-2)">A destructive action is armed, never one click. Solid fill is singular per panel.</span></div>
+        <div class="row-3"><span class="badge badge--mute">08</span><span style="font-size:var(--fs-11);color:var(--fg-2)">No element leaves the build without a written reason. The inventory is a test.</span></div>
       </div>
     </div>
     <div class="panel-ft">
@@ -1722,23 +1750,29 @@
 
   <section data-v="spec" class="panel c-12" aria-label="Focus contract">
     <div class="panel-hd">
+      <span class="panel-id">02</span>
       <span class="panel-title">Focus contract</span>
-      <span class="panel-meta">KEYBOARD FIRST</span>
+      <span class="panel-meta">KEYBOARD FIRST &middot; WHITE, NOT GOLD</span>
     </div>
     <div class="panel-bd panel-bd--flush">
-      <div class="cred cred--wrap"><span class="cred-k">01</span><span class="cred-v" style="color:var(--fg-2)">Every focusable element shows a gold ring. No exceptions.</span></div>
-      <div class="cred cred--wrap"><span class="cred-k">02</span><span class="cred-v" style="color:var(--fg-2)">An overlay traps focus while open.</span></div>
-      <div class="cred cred--wrap"><span class="cred-k">03</span><span class="cred-v" style="color:var(--fg-2)">Closing returns focus to the element that opened it.</span></div>
-      <div class="cred cred--wrap"><span class="cred-k">04</span><span class="cred-v" style="color:var(--fg-2)">Esc closes exactly one layer per press.</span></div>
-      <div class="cred cred--wrap"><span class="cred-k">05</span><span class="cred-v" style="color:var(--fg-2)">A focused panel gets a gold inset ring and gold corner ticks.</span></div>
+      <div class="cred cred--wrap"><span class="cred-k">01</span><span class="cred-v" style="color:var(--fg-2)">Every focusable element shows a white 2px ring. No exceptions.</span></div>
+      <div class="cred cred--wrap"><span class="cred-k">02</span><span class="cred-v" style="color:var(--fg-2)">A focused panel takes a white outline and white corner ticks.</span></div>
+      <div class="cred cred--wrap"><span class="cred-k">03</span><span class="cred-v" style="color:var(--fg-2)">An overlay traps focus while open.</span></div>
+      <div class="cred cred--wrap"><span class="cred-k">04</span><span class="cred-v" style="color:var(--fg-2)">Closing returns focus to the element that opened it.</span></div>
+      <div class="cred cred--wrap"><span class="cred-k">05</span><span class="cred-v" style="color:var(--fg-2)">Esc closes exactly one layer per press.</span></div>
       <div class="cred cred--wrap"><span class="cred-k">06</span><span class="cred-v" style="color:var(--fg-2)">A destructive action never fires on one click. Armed, or type to confirm.</span></div>
+      <div class="cred cred--wrap"><span class="cred-k">07</span><span class="cred-v" style="color:var(--fg-2)">Focus is never a hue: blue stays unambiguous as &ldquo;interactive&rdquo;.</span></div>
+    </div>
+    <div class="panel-ft">
+      <span class="mono-9">FOCUS IS AN AFFORDANCE. IT SPENDS CONTRAST, NOT COLOUR.</span>
     </div>
   </section>
 
   <section data-v="spec" class="panel c-12" aria-label="Spacing ladder">
     <div class="panel-hd">
+      <span class="panel-id">03</span>
       <span class="panel-title">Spacing ladder</span>
-      <span class="panel-meta">8 STEPS / NO INVENTED VALUES</span>
+      <span class="panel-meta">8 STEPS + ONE UNIT &middot; NO INVENTED VALUES</span>
     </div>
     <div class="panel-bd panel-bd--pad">
       <div class="stack-2">
@@ -1750,6 +1784,7 @@
         <div class="row-3"><span class="mono-9" style="width:44px">--sp-8</span><i style="height:6px;width:64px;background:var(--fg-3)"></i><span class="mono-9">16px</span></div>
         <div class="row-3"><span class="mono-9" style="width:44px">--sp-12</span><i style="height:6px;width:96px;background:var(--fg-3)"></i><span class="mono-9">24px</span></div>
         <div class="row-3"><span class="mono-9" style="width:44px">--sp-16</span><i style="height:6px;width:128px;background:var(--fg-3)"></i><span class="mono-9">32px</span></div>
+        <div class="row-3"><span class="mono-9" style="width:44px;color:var(--fg-1)">--u</span><i style="height:6px;width:80px;background:var(--blue)"></i><span class="mono-9">0.75&ndash;1px &middot; viewport/2800</span></div>
       </div>
     </div>
     <div class="panel-ft">
@@ -1759,466 +1794,211 @@
 
   <section data-v="spec" class="panel c-12" aria-label="Locked decisions">
     <div class="panel-hd">
+      <span class="panel-id">04</span>
       <span class="panel-title">Locked decisions</span>
-      <span class="panel-meta">v0.3.0</span>
+      <span class="panel-meta">16 LOCKS &middot; v0.6.0</span>
     </div>
     <div class="panel-bd panel-bd--flush">
-      <div class="cred cred--wrap"><span class="cred-k">Surface</span><span class="cred-v">Dark only. Seven-step ladder, 1.5&ndash;2.6&times; per step.</span><span class="badge badge--mute">LOCKED</span></div>
-      <div class="cred cred--wrap"><span class="cred-k">Radius</span><span class="cred-v">0 everywhere. No pill, no circle.</span><span class="badge badge--mute">LOCKED</span></div>
+      <div class="cred cred--wrap"><span class="cred-k">Surface</span><span class="cred-v">Dark only. Two values: #000000 structure, #111111 agency.</span><span class="badge badge--mute">LOCKED</span></div>
+      <div class="cred cred--wrap"><span class="cred-k">Radius</span><span class="cred-v">0 everywhere, no exception enumerated. A dot may be 50%.</span><span class="badge badge--mute">LOCKED</span></div>
+      <div class="cred cred--wrap"><span class="cred-k">Glow</span><span class="cred-v">Zero states. Amended twice: three, then none.</span><span class="badge badge--mute">LOCKED</span></div>
+      <div class="cred cred--wrap"><span class="cred-k">Gradient</span><span class="cred-v">Zero places. The header sheen was the last one and it is deleted.</span><span class="badge badge--mute">LOCKED</span></div>
+      <div class="cred cred--wrap"><span class="cred-k">Hues</span><span class="cred-v">Five, each with a channel and a region. Gold retired.</span><span class="badge badge--mute">LOCKED</span></div>
       <div class="cred cred--wrap"><span class="cred-k">Nav</span><span class="cred-v">Header only. Six views. No side rail.</span><span class="badge badge--mute">LOCKED</span></div>
-      <div class="cred cred--wrap"><span class="cred-k">Density</span><span class="cred-v">ULTRA default &mdash; 22px rows, 24px controls, 11px data.</span><span class="badge badge--up">DEFAULT</span></div>
-      <div class="cred cred--wrap"><span class="cred-k">Gutter</span><span class="cred-v">8px between panels, 12px frame. 1px seam survives as an option.</span><span class="badge badge--up">DEFAULT</span></div>
+      <div class="cred cred--wrap"><span class="cred-k">Density</span><span class="cred-v">ULTRA default &mdash; 22px rows. Composed views use --u instead.</span><span class="badge badge--up">DEFAULT</span></div>
+      <div class="cred cred--wrap"><span class="cred-k">Gutter</span><span class="cred-v">Gutter and frame are two axes. The console welds to 1px.</span><span class="badge badge--up">DEFAULT</span></div>
       <div class="cred cred--wrap"><span class="cred-k">Skins</span><span class="cred-v">AEON, REDSHIFT, EXTREME GRAYSCALE &mdash; token remaps, never filters.</span><span class="badge badge--mute">LOCKED</span></div>
       <div class="cred cred--wrap"><span class="cred-k">Modifier</span><span class="cred-v">Ctrl. Windows 11 is the reference platform, not a fallback.</span><span class="badge badge--mute">LOCKED</span></div>
     </div>
   </section>
 
+  <section data-v="spec" class="panel c-12" aria-label="Inventory">
+    <div class="panel-hd">
+      <span class="panel-id">05</span>
+      <span class="panel-title">Inventory</span>
+      <span class="panel-meta">57 ELEMENTS &middot; 57 ASSERTED &middot; 0 MISSING</span>
+      <span class="u-spacer"></span>
+      <span class="mono-9">preview/measure.py</span>
+    </div>
+    <div class="panel-bd panel-bd--pad">
+      <div class="inv-list">
+        <div class="inv-row"><span class="inv-k">Account</span><span class="inv-b"><i style="--w:100%"></i></span><span class="inv-n">5</span><span class="inv-w">label, hero, equity, margin, free</span></div>
+        <div class="inv-row"><span class="inv-k">P&amp;L summary</span><span class="inv-b"><i style="--w:100%"></i></span><span class="inv-n">19</span><span class="inv-w">3 periods, 3 streaks, 3 inline pairs, 4 cells, 5 parameters</span></div>
+        <div class="inv-row"><span class="inv-k">Timeframe</span><span class="inv-b"><i style="--w:100%"></i></span><span class="inv-n">10</span><span class="inv-w">M1 M5 M15 M30 H1 H4 H8 H12 D1 W1</span></div>
+        <div class="inv-row"><span class="inv-k">Command pad</span><span class="inv-b"><i style="--w:100%"></i></span><span class="inv-n">23</span><span class="inv-w">mode, rule, title, lot, filters, swap, TP/SL, presets, close</span></div>
+      </div>
 
-  <!-- ============ ZONE 1 · COMMAND RAIL ============ -->
-    <section data-v="redesign" class="panel c-8" aria-label="Close actions">
-      <div class="panel-hd">
-        <span class="panel-id">01</span>
-        <span class="panel-title">Close actions</span>
-        <span class="u-spacer"></span>
-        <span class="panel-meta">6 OPEN &middot; +1,122.00</span>
-      </div>
-      <div class="panel-bd panel-bd--flush bd-flex">
-        <div class="closegrid">
-          <button class="btn btn--ghost">CLOSE BUY</button>
-          <button class="btn btn--ghost">CLOSE SELL</button>
-          <button class="btn btn--ghost u-up">CLOSE PROFIT</button>
-          <button class="btn btn--solid-danger" data-armed>CLOSE ALL</button>
-        </div>
-        <div class="pad-3 bdc">
-          <div class="row-2">
-            <span class="mono-9">LONG 3 &middot; SHORT 3 &middot; GREEN 4 / 6</span>
-            <span class="u-spacer"></span>
-            <span class="badge badge--warn">1 FLAT</span>
-          </div>
-          <p class="note">Armed, not instant: click, 2.5s window, click again.</p>
-          <div style="margin-top:auto;border-top:1px solid var(--line)">
-            <div class="statrow statrow--flush"><span class="statrow-k">Long side</span><span class="statrow-v u-up">+1,148.00</span></div>
-            <div class="statrow statrow--flush"><span class="statrow-k">Short side</span><span class="statrow-v u-down">&minus;26.00</span></div>
-            <div class="statrow statrow--flush" style="border-bottom:0"><span class="statrow-k">Harvest ready</span><span class="statrow-v">4 / 6</span></div>
-          </div>
-        </div>
-      </div>
-      <div class="panel-ft"><span class="mono-9">SCOPE &middot; ALL OPEN</span><span class="u-spacer"></span><span class="mono-9">ARM 2.5s</span></div>
-    </section>
-
-    <section data-v="redesign" class="panel c-8" aria-label="Harvest target">
-      <div class="panel-hd">
-        <span class="panel-id">02</span>
-        <span class="panel-title">Harvest target</span>
-        <span class="u-spacer"></span>
-        <span class="panel-meta">GLOBAL LAYER</span>
-        <div class="panel-actions">
-          <span class="badge badge--up">ON</span>
-        </div>
-      </div>
-      <div class="panel-bd panel-bd--pad">
-        <div class="form-grid form-grid--2">
-          <label class="field">
-            <span class="field-lbl">Target mode</span>
-            <select class="select"><option>$ TOTAL</option><option>% OF EQUITY</option><option>PIPS</option></select>
-          </label>
-          <label class="field">
-            <span class="field-lbl">Target value</span>
-            <span class="stepper">
-              <button class="step" data-dir="down" aria-label="Decrease">&minus;</button>
-              <input class="input" value="3000" data-step="100">
-              <button class="step" data-dir="up" aria-label="Increase">+</button>
-            </span>
-          </label>
-        </div>
-
-        <div style="margin-top:var(--sp-3)">
-          <span class="field-lbl" style="display:block;margin-bottom:var(--sp-1)">Scope</span>
-          <div class="seg" style="width:100%">
-            <button aria-pressed="true">ALL</button>
-            <button aria-pressed="false">EXCEPT PDS</button>
-          </div>
-        </div>
-        <button class="btn btn--primary btn--block" style="margin-top:var(--sp-3)">SAVE GLOBAL LAYER</button>
-
-        <div style="margin-top:var(--sp-4)">
-          <div class="row-2" style="justify-content:space-between;margin-bottom:var(--sp-2)">
-            <span class="mono-9">HARVESTED 1,122.00 / 3,000.00</span>
-            <span class="mono-9 u-hi">37%</span>
-          </div>
-          <span class="meter" style="display:block"><i style="--v:37%"></i></span>
-          <p class="note" style="margin-top:var(--sp-2)">Runs above every mode and RR state. Harvests each winner once.</p>
-        </div>
-      </div>
-      <div class="panel-ft"><span class="mono-9">ABOVE EVERY MODE &middot; RR STATE</span></div>
-    </section>
-
-    <section data-v="redesign" class="panel c-8 panel--key" aria-label="Manual ticket">
-      <div class="panel-hd">
-        <span class="panel-id">03</span>
-        <span class="panel-title">Manual ticket</span>
-        <span class="u-spacer"></span>
-        <span class="panel-meta">AUD/USD</span>
-        <div class="panel-actions">
-          <span class="badge badge--info">1C</span>
-        </div>
-      </div>
-      <div class="panel-bd panel-bd--pad panel-bd--spread">
-        <div class="form-grid form-grid--2">
-          <label class="field">
-            <span class="field-lbl">Side</span>
-            <div class="seg" style="width:100%">
-              <button aria-pressed="true">BUY</button>
-              <button aria-pressed="false">SELL</button>
-            </div>
-          </label>
-          <label class="field">
-            <span class="field-lbl">Lots</span>
-            <span class="stepper">
-              <button class="step" data-dir="down" aria-label="Decrease">&minus;</button>
-              <input class="input" value="0.50" data-step="0.01" data-dec="2">
-              <button class="step" data-dir="up" aria-label="Increase">+</button>
-            </span>
-          </label>
-        </div>
-        <div class="form-grid form-grid--2" style="margin-top:var(--sp-3)">
-          <label class="field">
-            <span class="field-lbl">Stop loss</span>
-            <input class="input num" value="0.6550">
-          </label>
-          <label class="field">
-            <span class="field-lbl">Take profit</span>
-            <input class="input num" value="0.6620">
-          </label>
-        </div>
-        <div style="display:flex;gap:1px;margin-top:var(--sp-3)">
-          <button class="btn btn--exec flex1" data-armed><span>EXECUTE</span></button>
-          <button class="btn btn--ghost" style="width:56px;justify-content:center">ARM</button>
-        </div>
-      </div>
-      <div class="panel-ft"><span class="mono-9">NOTIONAL 32,960 &middot; FEE 3.20 &middot; RISK 210.00</span></div>
-    </section>
-
-    <!-- ============ ZONE 2 · CONTEXT STRIP ============ -->
-    <div data-v="redesign" class="strip c-24" aria-label="Context">
-      <div class="strip-c">
-        <span class="strip-k">Sym</span>
-        <span class="strip-v strip-v--sym">AUD/USD</span>
-        <span class="badge badge--up">+0.12%</span>
-      </div>
-      <div class="strip-c"><span class="strip-k">TF</span><span class="strip-v">M1</span></div>
-      <div class="strip-c"><span class="strip-k">Agent TF</span><span class="strip-v">5m</span></div>
-      <div class="strip-c"><span class="strip-k">Session</span><span class="strip-v">LONDON</span><span class="badge badge--mute">2h 14m left</span></div>
-      <div class="strip-c" style="gap:var(--sp-3)">
-        <span class="strip-k">Conf</span>
-        <span class="gauge">
-          <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="thr"></i>
-          <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-        </span>
-        <span class="strip-v u-warn">0.23</span>
-        <span class="badge badge--warn">&lt; 0.25 GATE</span>
-      </div>
-      <div class="strip-c"><span class="strip-k">Mode</span><span class="strip-v u-warn">HOLD</span></div>
-      <div class="strip-c"><span class="strip-k">Autonomy</span><span class="strip-v">ADVISORY</span></div>
-      <div class="strip-c" style="margin-left:auto;border-left:1px solid var(--line)">
-        <span class="strip-k">Feed</span>
-        <span class="status status--live"><span class="dot dot--pulse"></span>42ms</span>
+      <div class="spec-note spec-note--wide" style="margin-top:auto">
+        Every row is a selector resolved against the built page at 2560, 1920 and 1440. If one is missing
+        or has a zero box, the gate fails. An element may be removed &mdash; but only by adding a row to the
+        cut table with a reason, which is the point: nothing leaves the design silently. v0.5.0 lost 29 of
+        these and nobody noticed, because the only gate was a screenshot a human looked at once. A
+        screenshot cannot count.
       </div>
     </div>
+    <div class="panel-ft">
+      <span>THE INVENTORY IS A TEST, NOT A DOCUMENT</span>
+    </div>
+  </section>
 
-    <!-- ============ ZONE 3 · BLOTTER + ACCOUNT ============ -->
-    <section data-v="redesign" class="panel c-16" aria-label="Positions">
-      <div class="panel-hd">
-        <span class="panel-id">04</span>
-        <span class="panel-title">Positions</span>
-        <span class="u-spacer"></span>
-        <span class="panel-meta">USD&#8209;M &middot; 6 OPEN &middot; BENCH 12,480</span>
-        <div class="panel-actions">
-<button class="btn btn--icon btn--sm btn--ghost" data-tip="Filter" aria-label="Filter">
-            <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1 2h8M2.5 5h5M4 8h2"/></svg>
-          </button>
-          <button class="btn btn--icon btn--sm btn--ghost" data-tip="Export CSV" aria-label="Export">
-            <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M5 1v6M2.5 4.5L5 7l2.5-2.5M1.5 9h7"/></svg>
-          </button>
-        </div>
-      </div>
+  <section data-v="spec" class="panel c-12" aria-label="Refused">
+    <div class="panel-hd">
+      <span class="panel-id">06</span>
+      <span class="panel-title">Refused</span>
+      <span class="panel-meta">WHAT THIS KIT IS NOT</span>
+    </div>
+    <div class="panel-bd panel-bd--flush">
+      <div class="cred cred--wrap"><span class="cred-k">Bloomberg</span><span class="cred-v">Legacy density without the hierarchy: everything the same weight, nothing that leads the eye.</span><span class="badge badge--mute">NO</span></div>
+      <div class="cred cred--wrap"><span class="cred-k">Generic SaaS</span><span class="cred-v">Cards floating on a tinted page, 8px radius, one soft shadow, one accent used for everything.</span><span class="badge badge--mute">NO</span></div>
+      <div class="cred cred--wrap"><span class="cred-k">Sci-fi HUD</span><span class="cred-v">Arcs, ticks with no scale, a ring around a number that means nothing.</span><span class="badge badge--mute">NO</span></div>
+      <div class="cred cred--wrap"><span class="cred-k">Cyberpunk</span><span class="cred-v">Neon on neon, scanlines, glitch text, and a second accent for decoration.</span><span class="badge badge--mute">NO</span></div>
+      <div class="cred cred--wrap"><span class="cred-k">Glass</span><span class="cred-v">Blur is a material this kit does not have. The veil is flat ink.</span><span class="badge badge--mute">NO</span></div>
+      <div class="cred cred--wrap"><span class="cred-k">Responsive</span><span class="cred-v">A 2560 cockpit does not become a phone app. It reflows once, at 2160.</span><span class="badge badge--mute">NO</span></div>
+      <div class="cred cred--wrap"><span class="cred-k">A fourth accent</span><span class="cred-v">Five hues already require a channel and a region each.</span><span class="badge badge--mute">NO</span></div>
+    </div>
+    <div class="panel-ft">
+      <span class="mono-9">EVERY REFUSAL IS A DECISION SOMEBODY WILL ASK TO REOPEN</span>
+    </div>
+  </section>
 
-      <div class="tbl-tools">
-        <span class="input-wrap" style="width:160px">
-          <span class="ic"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="5" cy="5" r="3.6"/><path d="M8 8l3 3"/></svg></span>
-          <input class="input" type="search" placeholder="filter symbol…" style="height:var(--ctl-h-sm)">
-        </span>
-        <div class="seg">
-          <button aria-pressed="true">ALL</button>
-          <button aria-pressed="false">LONG</button>
-          <button aria-pressed="false">SHORT</button>
-        </div>
-        <span class="mono-9">SORT P&amp;L &#9660;</span>
-        <span class="u-spacer"></span>
-        <span class="status status--live"><span class="dot dot--pulse"></span>0.4s</span>
-      </div>
+  <!-- ==================== VIEW 06 · GATE ==================== -->
 
-      <div class="panel-bd panel-bd--flush">
-        <table class="tbl blotter">
-          <colgroup>
-            <col style="width:96px"><col style="width:56px"><col style="width:52px"><col style="width:74px">
-            <col style="width:74px"><col style="width:86px"><col style="width:56px"><col style="width:56px">
-            <col style="width:70px"><col style="width:64px">
-          </colgroup>
-          <thead>
-            <tr>
-              <th>Symbol</th><th>Side</th><th class="num">Lots</th><th class="num">Avg px</th>
-              <th class="num">Last</th><th class="num">P&amp;L</th><th class="num">Pips</th><th class="num">Swap</th>
-              <th class="num">Margin</th><th>Exp</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td class="c-sym c-strong">EUR/USD</td><td><span class="side-tag side-tag--long">LONG</span></td><td class="num">1.20</td><td class="num c-mute">1.08420</td><td class="num">1.08710</td><td class="num num--up"><span class="sign"></span>348.00</td><td class="num num--up">+29.0</td><td class="num c-mute">&minus;1.20</td><td class="num c-mute">240.00</td><td><span class="exp-cell"><span class="meter"><i style="--v:78%"></i></span>78</span></td></tr>
-            <tr><td class="c-sym c-strong">GBP/JPY</td><td><span class="side-tag side-tag--short">SHORT</span></td><td class="num">0.80</td><td class="num c-mute">188.420</td><td class="num">188.090</td><td class="num num--up"><span class="sign"></span>262.00</td><td class="num num--up">+33.0</td><td class="num c-mute">0.85</td><td class="num c-mute">210.00</td><td><span class="exp-cell"><span class="meter"><i style="--v:64%"></i></span>64</span></td></tr>
-            <tr><td class="c-sym c-strong">USD/JPY</td><td><span class="side-tag side-tag--long">LONG</span></td><td class="num">1.50</td><td class="num c-mute">151.280</td><td class="num">151.020</td><td class="num num--down"><span class="sign"></span>390.00</td><td class="num num--down">&minus;26.0</td><td class="num c-mute">&minus;2.40</td><td class="num c-mute">300.00</td><td><span class="exp-cell"><span class="meter meter--down"><i style="--v:41%"></i></span>41</span></td></tr>
-            <tr><td class="c-sym c-strong">AUD/USD</td><td><span class="side-tag side-tag--long">LONG</span></td><td class="num">2.00</td><td class="num c-mute">0.65840</td><td class="num">0.65920</td><td class="num num--up"><span class="sign"></span>160.00</td><td class="num num--up">+8.0</td><td class="num c-mute">0.00</td><td class="num c-mute">400.00</td><td><span class="exp-cell"><span class="meter"><i style="--v:55%"></i></span>55</span></td></tr>
-            <tr><td class="c-sym c-strong">XAU/USD</td><td><span class="side-tag side-tag--short">SHORT</span></td><td class="num">0.30</td><td class="num c-mute">2,341.20</td><td class="num">2,338.60</td><td class="num num--up"><span class="sign"></span>780.00</td><td class="num num--up">+26.0</td><td class="num c-mute">&minus;0.90</td><td class="num c-mute">180.00</td><td><span class="exp-cell"><span class="meter"><i style="--v:88%"></i></span>88</span></td></tr>
-            <tr><td class="c-sym c-strong">EUR/GBP</td><td><span class="side-tag side-tag--long">LONG</span></td><td class="num">1.00</td><td class="num c-mute">0.85410</td><td class="num">0.85380</td><td class="num num--down"><span class="sign"></span>38.00</td><td class="num num--down">&minus;3.0</td><td class="num c-mute">&minus;1.10</td><td class="num c-mute">200.00</td><td><span class="exp-cell"><span class="meter meter--down"><i style="--v:22%"></i></span>22</span></td></tr>
-          </tbody>
-        </table>
+  <section data-v="gate" class="panel c-12" aria-label="Gates">
+    <div class="panel-hd">
+      <span class="panel-id">01</span>
+      <span class="panel-title">Gates</span>
+      <span class="panel-meta">FOUR &middot; ALL GREEN &middot; EACH ONE CAN FAIL</span>
+      <span class="u-spacer"></span>
+      <span class="mono-9">run before every commit</span>
+    </div>
+    <div class="panel-bd panel-bd--flush">
+      <div class="gate-row">
+        <span class="gate-n">01</span>
+        <div class="gate-t"><b>Material law</b><i>tools/law.py &middot; 8 rules</i></div>
+        <span class="gate-r">0 breaches</span>
+        <span class="badge badge--up">PASS</span>
       </div>
+      <div class="gate-row">
+        <span class="gate-n">02</span>
+        <div class="gate-t"><b>Inventory</b><i>preview/measure.py &middot; 57 selectors &times; 3 widths</i></div>
+        <span class="gate-r">57 / 57</span>
+        <span class="badge badge--up">PASS</span>
+      </div>
+      <div class="gate-row">
+        <span class="gate-n">03</span>
+        <div class="gate-t"><b>Contrast</b><i>tools/contrast.py &middot; 3 skins &times; 14 pairs</i></div>
+        <span class="gate-r">42 / 42</span>
+        <span class="badge badge--up">PASS</span>
+      </div>
+      <div class="gate-row">
+        <span class="gate-n">04</span>
+        <div class="gate-t"><b>Build contract</b><i>build.sh &middot; markup and stylesheet share a hash</i></div>
+        <span class="gate-r">bound</span>
+        <span class="badge badge--up">PASS</span>
+      </div>
+    </div>
+    <div class="panel-ft">
+      <span class="mono-9">A GATE THAT CANNOT FAIL IS A PARAGRAPH</span>
+      <span class="u-spacer"></span>
+      <span class="mono-9">FAILURE IS THE FEATURE</span>
+    </div>
+  </section>
 
-      <div class="panel-ft">
-        <span class="blotter-sum">NET <b class="num num--up">+1,122.00</b></span>
-        <span class="blotter-sum">MARGIN <b class="num">1,530.00</b></span>
-        <span class="blotter-sum">GROSS EXP <b class="num">4,240.00</b></span>
-        <span class="u-spacer"></span>
-        <span class="mono-9">GLYPH + WEIGHT + LUMINANCE</span>
-      </div>
-    </section>
+  <section data-v="gate" class="panel c-12" aria-label="Contrast matrix">
+    <div class="panel-hd">
+      <span class="panel-id">02</span>
+      <span class="panel-title">Contrast</span>
+      <span class="panel-meta">FIVE HUES + FOCUS &times; THREE SKINS &middot; ON #000000</span>
+      <span class="u-spacer"></span>
+      <span class="mono-9">WCAG AA is 4.5</span>
+    </div>
+    <div class="panel-bd panel-bd--flush">
+      <table class="tbl gate-tbl">
+        <colgroup><col style="width:24%"><col><col><col></colgroup>
+        <thead>
+          <tr><th>Role</th><th class="num">AEON</th><th class="num">REDSHIFT</th><th class="num">GRAYSCALE</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="c-strong">Measurement up</td><td class="num">12.37</td><td class="num">11.79</td><td class="num">21.00</td></tr>
+          <tr><td class="c-strong">Measurement down</td><td class="num">5.41</td><td class="num">5.92</td><td class="num">6.08</td></tr>
+          <tr><td class="c-strong">Action</td><td class="num">5.76</td><td class="num">7.42</td><td class="num">12.29</td></tr>
+          <tr><td class="c-strong">Parameter</td><td class="num">15.03</td><td class="num">16.28</td><td class="num">16.52</td></tr>
+          <tr><td class="c-strong">State</td><td class="num">13.31</td><td class="num">14.64</td><td class="num">14.73</td></tr>
+          <tr><td class="c-strong">Focus</td><td class="num">21.00</td><td class="num">21.00</td><td class="num">21.00</td></tr>
+          <tr><td class="c-strong c-mute">Inverted label on up</td><td class="num c-mute">12.37</td><td class="num c-mute">11.79</td><td class="num c-mute">21.00</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="panel-ft">
+      <span class="mono-9">WHITE ON GREEN STAYS AT 1.45:1 &mdash; ASSERTED AS A CEILING, NOT IGNORED</span>
+    </div>
+  </section>
 
-    <section data-v="redesign" class="panel c-8" aria-label="Account">
-      <div class="panel-hd">
-        <span class="panel-id">05</span>
-        <span class="panel-title">Account</span>
-        <span class="u-spacer"></span>
-        <span class="panel-meta">LIVE / WALLET</span>
-        <div class="panel-actions">
-          <span class="status status--live"><span class="dot dot--pulse"></span>
-          SYNC
-          </span>
-        </div>
-      </div>
-      <div class="panel-bd panel-bd--flush">
-        <div class="statrow"><span class="statrow-k">Balance</span><span class="statrow-v">100,802.46</span></div>
-        <div class="statrow"><span class="statrow-k">Equity</span><span class="statrow-v u-up">101,924.46</span></div>
-        <div class="statrow"><span class="statrow-k">Margin</span><span class="statrow-v">1,530.00</span></div>
-        <div class="statrow"><span class="statrow-k">Free margin</span><span class="statrow-v">100,394.46</span></div>
-        <div class="statrow"><span class="statrow-k">Floating</span><span class="statrow-v u-up">+1,122.00</span></div>
-        <div class="statrow"><span class="statrow-k">Realized today</span><span class="statrow-v u-up">+2,840.10</span></div>
-        <div class="statrow"><span class="statrow-k">Margin level</span><span class="statrow-v">6,660.9%</span></div>
-        <div class="statrow"><span class="statrow-k">PoR</span><span class="statrow-v">1.0111</span></div>
-      </div>
-      <div class="panel-ft">
-        <span class="mono-9">EQUITY &minus; BALANCE = FLOATING. NO SECOND SOURCE OF TRUTH.</span>
-      </div>
-    </section>
+  <section data-v="gate" class="panel c-24" aria-label="Widths">
+    <div class="panel-hd">
+      <span class="panel-id">03</span>
+      <span class="panel-title">Widths</span>
+      <span class="panel-meta">ONE COMPOSITION, THREE WINDOWS &middot; 0 HORIZONTAL OVERFLOW</span>
+      <span class="u-spacer"></span>
+      <span class="mono-9">the reflow happens once, at 2160</span>
+    </div>
+    <div class="panel-bd panel-bd--flush">
+      <table class="tbl gate-tbl">
+        <colgroup><col style="width:14%"><col style="width:10%"><col style="width:12%"><col style="width:16%"><col style="width:16%"><col></colgroup>
+        <thead>
+          <tr><th>Viewport</th><th class="num">--u</th><th class="num">Row</th><th class="num">Rack</th><th class="num">Overflow</th><th>Behaviour</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="c-strong">2560 &times; 1440</td><td class="num">0.914</td><td class="num">29 px</td><td class="num">1303 px</td>
+            <td class="num"><span class="badge badge--up">0</span></td>
+            <td class="c-mute">the target. The rack lands 11px inside the frame with no scroll.</td>
+          </tr>
+          <tr>
+            <td class="c-strong">1920 &times; 1080</td><td class="num">0.750</td><td class="num">24 px</td><td class="num">1082 px</td>
+            <td class="num"><span class="badge badge--up">0</span></td>
+            <td class="c-mute">--u hits its floor. The rack scrolls 92px rather than shrinking type below 9px.</td>
+          </tr>
+          <tr>
+            <td class="c-strong">1440 &times; 900</td><td class="num">0.750</td><td class="num">24 px</td><td class="num">1082 px</td>
+            <td class="num"><span class="badge badge--up">0</span></td>
+            <td class="c-mute">same floor, same rack. A fluid scale shrinks well and reflows badly.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="panel-ft">
+      <span class="mono-9">THE FLOOR IS THE DESIGN DECISION. SHRINKING IS WHAT MADE THE LABELS 7PX.</span>
+    </div>
+  </section>
 
-    <!-- ============ ZONE 4 · LOG + FENCE ============ -->
-    <section data-v="redesign" class="panel c-14" aria-label="Cycle log">
-      <div class="panel-hd">
-        <span class="panel-id">06</span>
-        <span class="panel-title">Cycle log</span>
-        <span class="u-spacer"></span>
-        <span class="panel-meta">#13 &middot; DECISION REASON</span>
-        <div class="panel-actions">
-<button class="btn btn--sm btn--ghost" aria-pressed="true" id="tail">TAIL</button>
-        </div>
+  <section data-v="gate" class="panel c-24" aria-label="What the gates caught">
+    <div class="panel-hd">
+      <span class="panel-id">04</span>
+      <span class="panel-title">What the gates caught</span>
+      <span class="panel-meta">8 DEFECTS &middot; NONE OF THEM VISIBLE IN A SCREENSHOT</span>
+      <span class="u-spacer"></span>
+      <span class="mono-9">this list is the argument for the gates</span>
+    </div>
+    <div class="panel-bd panel-bd--flush">
+      <div class="caught">
+        <div class="caught-row"><span class="caught-n">01</span><span class="caught-g">law</span><span class="caught-t">14 breaches on the first run: the 2.2% header gradient, five inset rims, three glow tokens, and a radius on a badge.</span></div>
+        <div class="caught-row"><span class="caught-n">02</span><span class="caught-g">inventory</span><span class="caught-t">29 of 57 mock elements were absent from the v0.5.0 build. Nobody noticed, because the only gate was a screenshot.</span></div>
+        <div class="caught-row"><span class="caught-n">03</span><span class="caught-g">density</span><span class="caught-t">--u floored at 0.62px put a 12u label at 7.4px below 2160. Present, measured, unreadable.</span></div>
+        <div class="caught-row"><span class="caught-n">04</span><span class="caught-g">markup</span><span class="caught-t">The command pad's side rail had no data-v, so it rendered in all six views. The mystery box in every screenshot.</span></div>
+        <div class="caught-row"><span class="caught-n">05</span><span class="caught-g">overflow</span><span class="caught-t">CLOSE ALL needed 57px inside a 55px button at the 0.75u floor. A 2px defect that only exists below 2160.</span></div>
+        <div class="caught-row"><span class="caught-n">06</span><span class="caught-g">law</span><span class="caught-t">Panel focus ticks were still gold two commits after gold was retired &mdash; an alias made the old hue survive a deletion.</span></div>
+        <div class="caught-row"><span class="caught-n">07</span><span class="caught-g">law</span><span class="caught-t">The key-panel accent rail was a 2px inset box-shadow: a bar of light painted inside the header, passing the rule because it was not 1px.</span></div>
+        <div class="caught-row"><span class="caught-n">08</span><span class="caught-g">layout</span><span class="caught-t">`1fr` tracks resolve against a definite container. Sized by min-height, they resolved as max-content and pushed the page 28px past the window.</span></div>
       </div>
-      <div class="panel-bd panel-bd--flush" style="max-height:190px;overflow:auto">
-        <div class="log">
-          <div class="log-row log-row--warn">
-            <span class="sev sev--warn"></span><time>18:16:39</time><span class="lvl">GATE</span>
-            <span class="msg">Confidence <em>0.23</em> below entry gate 0.25 &middot; no position opened</span>
-            <span class="tag badge badge--warn">HELD</span>
-          </div>
-          <div class="log-row log-row--info">
-            <span class="sev sev--info"></span><time>18:16:38</time><span class="lvl">DECIDE</span>
-            <span class="msg">entry=BUY &middot; decision=HOLD &middot; conf 0.23 &middot; agreement 0.95</span>
-          </div>
-          <div class="log-row log-row--info">
-            <span class="sev sev--info"></span><time>18:16:31</time><span class="lvl">AGENT</span>
-            <span class="msg">timeframe=5m &middot; aligned on 4 of 4 checks &middot; bias <em>LONG</em></span>
-          </div>
-          <div class="log-row log-row--up">
-            <span class="sev sev--up"></span><time>18:14:02</time><span class="lvl">FILL</span>
-            <span class="msg">BUY <em>2.00 AUD/USD</em> @ 0.65840 &middot; slice 1 of 2</span>
-            <span class="tag badge badge--up">FILLED</span>
-          </div>
-          <div class="log-row log-row--up">
-            <span class="sev sev--up"></span><time>18:02:11</time><span class="lvl">HARVEST</span>
-            <span class="msg">Closed <em>EUR/JPY</em> +214.00 &middot; target layer 1 of 3</span>
-            <span class="tag badge badge--up">+214</span>
-          </div>
-          <div class="log-row log-row--info">
-            <span class="sev sev--info"></span><time>17:58:40</time><span class="lvl">VENUE</span>
-            <span class="msg">Heartbeat ok &middot; 42ms &middot; vault token valid 5h 12m</span>
-          </div>
-          <div class="log-row log-row--down">
-            <span class="sev sev--down"></span><time>17:41:07</time><span class="lvl">RISK</span>
-            <span class="msg">Conflict guard blocked 1 order &middot; <em>0.95 &gt; 0.90 cap</em></span>
-            <span class="tag badge badge--down">BLOCKED</span>
-          </div>
-          <div class="log-row log-row--info">
-            <span class="sev sev--info"></span><time>17:40:00</time><span class="lvl">CYCLE</span>
-            <span class="msg">Loop restart &middot; state restored from snapshot</span>
-          </div>
-        </div>
-      </div>
-      <div class="panel-ft"><span class="mono-9">TAIL ON &middot; NEWEST FIRST</span></div>
-    </section>
+    </div>
+    <div class="panel-ft">
+      <span class="mono-9">EVERY ONE OF THESE WAS FOUND BY A TOOL, NOT BY LOOKING HARDER</span>
+    </div>
+  </section>
 
-    <section data-v="redesign" class="panel c-10" aria-label="Structural fence">
-      <div class="panel-hd">
-        <span class="panel-id">07</span>
-        <span class="panel-title">Structural fence</span>
-        <span class="u-spacer"></span>
-        <span class="panel-meta">LARRY PRINCIPLE</span>
-        <div class="panel-actions">
-          <span class="badge badge--up">ARMED</span>
-        </div>
-      </div>
-      <div class="panel-bd panel-bd--pad">
-        <div class="grid4">
-          <label class="field"><span class="field-lbl">Set this cycle</span>
-            <span class="stepper"><button class="step" data-dir="down">&minus;</button><input class="input" value="2" data-step="1"><button class="step" data-dir="up">+</button></span>
-          </label>
-          <label class="field"><span class="field-lbl">Max trades</span>
-            <span class="stepper"><button class="step" data-dir="down">&minus;</button><input class="input" value="3" data-step="1"><button class="step" data-dir="up">+</button></span>
-          </label>
-          <label class="field"><span class="field-lbl">Slice 1</span>
-            <span class="stepper"><button class="step" data-dir="down">&minus;</button><input class="input" value="18" data-step="1"><button class="step" data-dir="up">+</button></span>
-          </label>
-          <label class="field"><span class="field-lbl">Slice 2</span>
-            <span class="stepper"><button class="step" data-dir="down">&minus;</button><input class="input" value="5" data-step="1"><button class="step" data-dir="up">+</button></span>
-          </label>
-        </div>
-
-        <div style="margin-top:var(--sp-3)">
-          <div class="row-2" style="justify-content:space-between;margin-bottom:var(--sp-2)">
-            <span class="mono-9">BUDGET 23 ALLOCATED</span><span class="mono-9">CONFLICT CAP 0.90</span>
-          </div>
-          <span class="splitbar"><i class="a" style="width:78%"></i><i class="b" style="width:22%"></i></span>
-        </div>
-
-        <div class="form-grid form-grid--2" style="margin-top:var(--sp-3)">
-          <label class="field"><span class="field-lbl">SL window</span><input class="input num" value="08:00"></label>
-          <label class="field"><span class="field-lbl">TP window</span><input class="input num" value="23:59"></label>
-        </div>
-
-        <label class="field" style="margin-top:var(--sp-3)">
-          <span class="field-lbl">Strategy defensives</span>
-          <div class="seg" style="width:100%">
-            <button aria-pressed="false">ONLY ALLOWED</button>
-            <button aria-pressed="true">ALL ALIGNED</button>
-            <button aria-pressed="false">ONLY ALIGNED</button>
-          </div>
-        </label>
-
-        <p class="note" style="margin-top:var(--sp-3)">Disarm only by widening the slice next cycle. Changes persist atomically with SAVE.</p>
-      </div>
-      <div class="panel-ft">
-        <span class="mono-9">AGENT CAP 5</span>
-        <span class="u-spacer"></span>
-        <button class="btn btn--sm btn--quiet">SAVE FENCE</button>
-      </div>
-    </section>
-
-    <!-- ============ ZONE 5 · VAULT + AGENT ============ -->
-    <section data-v="redesign" class="panel c-16" aria-label="Venue and vault">
-      <div class="panel-hd">
-        <span class="panel-id">08</span>
-        <span class="panel-title">Venue &amp; vault</span>
-        <span class="u-spacer"></span>
-        <span class="panel-meta">AUD/USD &middot; CLOF 27TH PRECISION</span>
-        <div class="panel-actions">
-          <span class="badge badge--priv">PRIVILEGED</span>
-        </div>
-      </div>
-      <div class="panel-bd panel-bd--flush">
-        <div class="cred2">
-        <div class="cred">
-          <span class="cred-k">Venue</span>
-          <span class="cred-v">AUD/USD &middot; OANDA</span>
-          <span class="badge badge--up">CONNECTED</span>
-        </div>
-        <div class="cred">
-          <span class="cred-k">Model flavor</span>
-          <span class="cred-v">CLOF 27th Precision</span>
-          <button class="btn btn--sm btn--ghost">CHANGE</button>
-        </div>
-        <div class="cred">
-          <span class="cred-k">Account ID</span>
-          <span class="cred-v cred-v--masked">&#9679;&#9679;&#9679;&#9679; &#9679;&#9679;&#9679;&#9679; 3a2b</span>
-          <button class="btn btn--sm btn--ghost" data-reveal>REVEAL</button>
-        </div>
-        <div class="cred">
-          <span class="cred-k">Webhook secret</span>
-          <span class="cred-v cred-v--masked">&#9679;&#9679;&#9679;&#9679;&#9679;&#9679;&#9679;&#9679;&#9679;&#9679;&#9679;&#9679;</span>
-          <button class="btn btn--sm btn--ghost">ROTATE</button>
-        </div>
-        <div class="cred">
-          <span class="cred-k">Webhook URL</span>
-          <span class="cred-v">https://api.aeon-ltx.io/hooks/v1/audusd</span>
-          <button class="btn btn--sm btn--ghost">COPY</button>
-        </div>
-        <div class="cred">
-          <span class="cred-k">API key</span>
-          <span class="cred-v cred-v--masked">WRITE&#8209;ONLY &middot; STORED IN VAULT</span>
-          <span class="badge badge--mute">SEALED</span>
-        </div>
-        <div class="cred">
-          <span class="cred-k">Vault token</span>
-          <span class="cred-v">VALID 5H 12M</span>
-          <span class="badge badge--up">OK</span>
-        </div>
-        <div class="cred">
-          <span class="cred-k">Last rotation</span>
-          <span class="cred-v">2024&#8209;12&#8209;06 21:40 UTC</span>
-          <button class="btn btn--sm btn--ghost">LOG</button>
-        </div>
-        </div>
-      </div>
-      <div class="panel-ft" style="gap:var(--sp-2)">
-        <button class="btn btn--sm btn--primary">TEST CONNECTION</button>
-        <button class="btn btn--sm btn--ghost">ATTACH</button>
-        <span class="u-spacer"></span>
-        <button class="btn btn--sm btn--solid-danger" data-armed>WIPE FROM VAULT</button>
-      </div>
-    </section>
-
-    <section data-v="redesign" class="panel c-8" aria-label="Agent">
-      <div class="panel-hd">
-        <span class="panel-id">09</span>
-        <span class="panel-title">Agent</span>
-        <span class="u-spacer"></span>
-        <span class="panel-meta">CYCLE #13</span>
-        <div class="panel-actions">
-          <span class="status status--warn"><span class="dot"></span>
-          HELD
-          </span>
-        </div>
-      </div>
-      <div class="panel-bd panel-bd--flush">
-        <div class="statrow"><span class="statrow-k">Model</span><span class="statrow-v">claude-sonnet-4.6</span></div>
-        <div class="statrow"><span class="statrow-k">Agent ID</span><span class="statrow-v">ltx-audusd-07</span></div>
-        <div class="statrow"><span class="statrow-k">Last call</span><span class="statrow-v">18:16:38</span></div>
-        <div class="statrow"><span class="statrow-k">Latency</span><span class="statrow-v">842ms</span></div>
-        <div class="statrow"><span class="statrow-k">State</span><span class="statrow-v u-warn">ALL (S)FLASH</span></div>
-        <div class="statrow"><span class="statrow-k">Saved</span><span class="statrow-v">18:16:39</span></div>
-      </div>
-      <div class="panel-ft">
-        <span class="mono-9">AUTONOMY: ADVISORY &middot; NEVER EXECUTES ALONE</span>
-      </div>
-    </section>
-
-  <div class="view-end" data-v="console components patterns tokens spec redesign">
-    <span class="mono-9">AEON UI KIT &middot; 0.3.0 OPERATOR</span>
+  <div class="view-end" data-v="console components patterns tokens spec gate">
+    <span class="mono-9">AEON UI KIT &middot; 0.6.0 ENGINEERED</span>
     <span class="rule--v" style="height:9px"></span>
     <span class="mono-9">6 VIEWS &middot; CTRL+1&hellip;6</span>
     <span class="u-spacer"></span>
@@ -2238,7 +2018,7 @@
   <span class="u-spacer"></span>
   <span class="sb-hint"><span class="kbd">CTRL</span><span class="kbd">K</span> COMMAND</span>
   <span class="sb-hint"><span class="kbd">?</span> KEYS</span>
-  <span>AEON 0.6.0 &middot; BUILD 2b69b505</span>
+  <span>AEON 0.6.0 &middot; BUILD 254986d7</span>
 </footer>
 
 <!-- ======================================================================

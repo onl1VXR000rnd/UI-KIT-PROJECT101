@@ -61,9 +61,15 @@ def ratio(a, b):
 TEXT = [  # token, surface, minimum
     ("--fg-1", "--s-0", 4.5), ("--fg-2", "--s-0", 4.5), ("--fg-3", "--s-0", 4.5),
     ("--fg-1", "--s-1", 4.5), ("--fg-2", "--s-1", 4.5), ("--fg-3", "--s-1", 4.5),
+    # the five hues, each on the surface it is allowed to sit on. --lime and
+    # --amber were added in v0.6.0: the old table checked --orange and --gold,
+    # which by then were aliases for the same value, so it was checking one
+    # colour twice and two colours not at all.
     ("--green", "--s-0", 4.5), ("--red", "--s-0", 4.5),
-    ("--orange", "--s-0", 4.5), ("--gold", "--s-0", 4.5),
-    ("--blue", "--s-0", 4.5), ("--fg-inv", "--green", 4.5),
+    ("--blue", "--s-0", 4.5), ("--lime", "--s-0", 4.5), ("--amber", "--s-0", 4.5),
+    # focus is white and must stay unmistakable on every surface it can land on
+    ("--focus", "--s-0", 4.5), ("--focus", "--s-2", 4.5),
+    ("--fg-inv", "--green", 4.5),
 ]
 
 FORBID = [  # must stay below, because using it is the defect

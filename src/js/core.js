@@ -313,7 +313,7 @@ window.AEON = (function () {
      hiding, so the lab still reads with JavaScript off (it just stays on
      whichever view the markup defaults to). Hash keeps it linkable.
      -------------------------------------------------------------------- */
-  var VIEWS = ['console', 'components', 'patterns', 'tokens', 'spec', 'redesign'];
+  var VIEWS = ['console', 'components', 'patterns', 'tokens', 'spec', 'gate'];
 
   function setView(name, push) {
     if (VIEWS.indexOf(name) === -1) name = 'console';

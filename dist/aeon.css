@@ -1,7 +1,7 @@
 /*!
  * AEON Component UI Kit v0.6.0
  * Dark-only control surface. Zero radius, zero shadow, zero decoration.
- * build 2b69b505
+ * build 254986d7
  * Generated file - edit src/ and run ./build.sh
  */
 
@@ -4571,7 +4571,7 @@ body[data-view="components"] [data-v]:not([data-v~="components"]),
 body[data-view="patterns"]   [data-v]:not([data-v~="patterns"]),
 body[data-view="tokens"]     [data-v]:not([data-v~="tokens"]),
 body[data-view="spec"]       [data-v]:not([data-v~="spec"]),
-body[data-view="redesign"]   [data-v]:not([data-v~="redesign"]) {
+body[data-view="gate"]        [data-v]:not([data-v~="gate"]) {
   display: none !important;
 }
 
@@ -4773,7 +4773,7 @@ body[data-view="redesign"]   [data-v]:not([data-v~="redesign"]) {
    them. So only the composed views stretch. The rail row and the context
    strip are content-sized; the blotter, log and vault rows absorb the rest.
    ------------------------------------------------------------------------ */
-body[data-view="redesign"] .workspace {
+body[data-view="gate"] .workspace {
   min-height: calc(100vh - var(--bar-h) - var(--bar-h-2) - 34px);
   box-sizing: border-box;
   grid-template-rows: min-content min-content;
@@ -5029,3 +5029,96 @@ body[data-view="redesign"] .workspace {
   margin: 0;
 }
 .skin .btn { justify-self: start; }
+
+/* --- inventory: group, bar, count, members ------------------------------ */
+.inv-list { display: flex; flex-direction: column; border-top: var(--bd) solid var(--line); }
+.inv-row {
+  display: grid;
+  grid-template-columns: 120px 90px 34px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--sp-4);
+  height: 26px;
+  border-bottom: var(--bd) solid var(--line);
+  font-family: var(--font-mono);
+  font-size: var(--fs-10);
+}
+.inv-k { color: var(--fg-1); }
+.inv-b { height: 4px; background: var(--line); position: relative; }
+.inv-b i { position: absolute; inset: 0 auto 0 0; width: var(--w); background: var(--blue); }
+.inv-n { color: var(--fg-1); text-align: right; font-variant-numeric: tabular-nums; }
+.inv-w { color: var(--fg-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ==========================================================================
+   VIEW 06 · GATE — the evidence
+   Four blocks: the gates, the contrast matrix, the widths, and the defects the
+   gates caught. This view replaced the v0.5.0 "Trading OS" screen, which was
+   the previous workspace in the previous material - a page that contradicted
+   the system it sat in. A page that documents a claim is worth more than a page
+   that demonstrates a superseded one.
+   ========================================================================== */
+
+.gate-row {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 100px 60px;
+  align-items: center;
+  gap: var(--sp-4);
+  height: 40px;
+  padding: 0 var(--sp-3);
+  border-bottom: var(--bd) solid var(--line);
+}
+.gate-row:last-child { border-bottom: 0; }
+.gate-n {
+  font-family: var(--font-mono);
+  font-size: var(--fs-10);
+  color: var(--fg-4);
+}
+.gate-t { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.gate-t b {
+  font-family: var(--font-core);
+  font-size: var(--fs-12);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--fg-1);
+}
+.gate-t i {
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: var(--fs-10);
+  color: var(--fg-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gate-r {
+  font-family: var(--font-mono);
+  font-size: var(--fs-11);
+  color: var(--fg-2);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* the matrices are tables, but they are read as grids: no zebra, no hover */
+.gate-tbl tbody tr:hover { background: transparent; }
+.gate-tbl tbody tr:hover td { color: var(--fg-2); }
+.gate-tbl tbody tr:hover td.c-strong { color: var(--fg-1); }
+
+.caught { display: flex; flex-direction: column; }
+.caught-row {
+  display: grid;
+  grid-template-columns: 34px 90px minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--sp-4);
+  padding: var(--sp-2) var(--sp-3);
+  border-bottom: var(--bd) solid var(--line);
+  font-family: var(--font-mono);
+  font-size: var(--fs-10);
+  line-height: 1.5;
+}
+.caught-row:last-child { border-bottom: 0; }
+.caught-n { color: var(--fg-4); }
+.caught-g {
+  color: var(--amber);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.caught-t { color: var(--fg-2); }
