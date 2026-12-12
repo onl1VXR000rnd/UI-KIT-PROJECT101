@@ -1,7 +1,7 @@
 /*!
  * AEON Component UI Kit v0.7.1
  * Dark-only control surface. Zero radius, zero shadow, zero decoration.
- * build 52cee6ee
+ * build d1ef06d4
  * Generated file - edit src/ and run ./build.sh
  */
 
@@ -4032,6 +4032,9 @@ body[data-view="console"] .ticket-ft .btn--exec {
   padding: 0;
   width: calc(1854.4px + var(--u) * 36);
   background: var(--tos-page);
+  /* the mock's body colour, inherited by everything that does not name a
+     colour of its own - #f2f2f4, not the kit's --fg-1 */
+  color: var(--tos-text);
   font-family: var(--font-core);
   font-variant-numeric: tabular-nums;
   user-select: none;
@@ -4242,6 +4245,12 @@ body[data-view="console"] .ticket-ft .btn--exec {
   text-transform: uppercase;
   white-space: nowrap;
 }
+
+/* the mock hard-codes the TODAY PNL caption red with an inline style, so it
+   stays red on a green day. The caption follows the value instead: red when the
+   value is down, the normal caption colour otherwise. Same picture in the mock's
+   own state, correct in the other half of the week. */
+.pnl__c i:has(+ b.num--down) { color: var(--tos-red); }
 
 .pnl__c b {
   font-family: var(--font-display);
