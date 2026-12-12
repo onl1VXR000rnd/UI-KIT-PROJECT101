@@ -1,236 +1,270 @@
 /*!
- * AEON Component UI Kit v0.5.0
+ * AEON Component UI Kit v0.6.0
  * Dark-only control surface. Zero radius, zero shadow, zero decoration.
- * build b32bfc99
+ * build fa0e6260
  * Generated file - edit src/ and run ./build.sh
  */
 
 /* ===== tokens ===================================================== */
 /* ==========================================================================
    AEON COMPONENT UI KIT / tokens / color
-   Dark only. High chroma on small areas only.
+   v0.6.0 "ENGINEERED" — the two-value surface law.
+
+   THE LAW, and it is the whole file:
+
+       BLACK IS STRUCTURE. ONE GREY IS AGENCY.
+       #000000  every surface that holds information
+       #111111  every surface you can press, and nothing else
+
+   Why the old ladder is gone. v0.5.0 had six surface steps (#000000, #0A0A0C,
+   #101012, #17171A, #1F1F23, #28282D) and a 2.2% white sheen on every panel
+   header. Six steps of grey are six chances to fake depth: a fill lighter than
+   the page reads as "raised", and once a surface is raised the eye expects a
+   light source, so the header grew a gradient to justify itself and the panel
+   grew an inner rim to look machined. Three separate rules, none of them
+   decided, and together they produced a grey bevel on 12 panels.
+
+   With one value there is nothing to raise. A panel is a hole in the page
+   bounded by a rule. Depth is a value step and a rule, never a light.
+
+   HUE IS A SECONDARY CUE, NEVER THE ONLY ONE. At maximum chroma five hues
+   cannot all sit 40 degrees apart: lime sits 35 degrees from green and 36 from
+   amber. So every hue also owns a CHANNEL (edge only / text only / fill) and a
+   REGION (which part of the interface it may appear in), and every directional
+   value carries a glyph. That is why this palette is safe under deuteranopia
+   without deleting a single colour from the mock.
    ========================================================================== */
 
 :root {
-  /* --- surfaces: neutral, no hue -----------------------------------------
-     These used to be navy (#04040E is R4 G4 B14). A hue on every surface
-     means the background is speaking, and blue-as-interaction then has to
-     compete with a blue room. Now blue is the only blue on screen.
-     The ladder ORDERS surfaces; it does not separate them. Adjacent steps are
-     1.03-1.35:1, which is invisible as a fill difference and visible as a
-     1px seam. That is why --line is not optional.
+  /* --- surfaces: two values, no ladder ---------------------------------- */
+  --void:        #000000;   /* the page. Also the panel.                   */
+  --s-sunken:    #000000;   /* wells are black and bounded by a rule        */
+  --s-0:         #000000;   /* panel base                                   */
+  --s-1:         #000000;   /* header and footer: same value as the body    */
+  --s-2:         #111111;   /* AGENCY - hover, plate, anything pressable    */
+  --s-3:         #191919;   /* agency, pressed                              */
+  --s-4:         #000000;   /* overlay: black plus a rule, never a shadow   */
+
+  /* --- lines: the only thing that draws structure ----------------------- */
+  --line:        rgba(255, 255, 255, 0.14);
+  --line-2:      rgba(255, 255, 255, 0.26);
+  --line-3:      rgba(255, 255, 255, 0.42);
+
+  /* --- text ------------------------------------------------------------- */
+  --fg-1:        #EDEDF0;   /* 17.6:1 on black */
+  --fg-2:        #A8A8B0;   /*  9.0:1 */
+  --fg-3:        #8A8A92;   /*  6.1:1 - the floor for text */
+  --fg-4:        #4E4E57;   /*  2.5:1 - decorative only, never a fact */
+  --fg-inv:      #000000;
+
+  /* --- accents: five hues, five jobs, five regions ----------------------
+     Taken from the mock. Each one is stated with its channel and its region
+     because that, not the hex, is what makes the mapping unambiguous.
      ---------------------------------------------------------------------- */
-  --void:        #050506;   /* app backdrop, only behind panels           */
-  --s-sunken:    #000000;   /* input wells - true black is right on OLED  */
-  --s-0:         #0A0A0C;   /* panel base                                 */
-  --s-1:         #101012;   /* panel header, toolbar                      */
-  --s-2:         #17171A;   /* hover                                      */
-  --s-3:         #1F1F23;   /* active / pressed                           */
-  --s-4:         #28282D;   /* overlay / popover                          */
 
-  /* --- lines: near-white, never black ---------------------------------- */
-  --line:        rgba(205, 208, 216, 0.13);
-  --line-2:      rgba(205, 208, 216, 0.26);
-  --line-3:      rgba(205, 208, 216, 0.42);
+  /* MEASUREMENT - up. Text and glyph only, never an edge.               */
+  --green:       #1EE600;   /* 12.3:1 on black */
+  --green-hi:    #6BFF4D;
+  --green-dim:   rgba(30, 230, 0, 0.10);
+  --green-bd:    rgba(30, 230, 0, 0.55);
 
-  /* --- text: no pure white, it blooms on OLED --------------------------- */
-  --fg-1:        #EDEDF0;   /* 16.9:1 on --s-0 */
-  --fg-2:        #A8A8B0;   /*  8.4:1 */
-  --fg-3:        #7E7E88;   /*  4.9:1 - the floor for text */
-  --fg-4:        #4E4E57;   /*  2.4:1 - decorative only */
-  --fg-inv:      #08080A;
+  /* MEASUREMENT - down, and destruction. Text, edge, fill.              */
+  --red:         #FF1A1A;   /*  5.4:1 */
+  --red-hi:      #FF5C5C;
+  --red-dim:     rgba(255, 26, 26, 0.10);
 
-  /* --- accents: base / hi / dim, one hue one job ----------------------- */
-  --blue:        #2E7BFF;   /* 5.2:1  PRIMARY - interaction             */
-  --blue-hi:     #5A9BFF;
-  --blue-dim:    rgba(46, 123, 255, 0.14);
-  --blue-ghost:  rgba(46, 123, 255, 0.06);
+  /* ACTION - the things you do. Edge and fill; never a measurement.     */
+  --blue:        #0A84FF;   /*  5.8:1 */
+  --blue-hi:     #5AB0FF;
+  --blue-dim:    rgba(10, 132, 255, 0.10);
+  --blue-ghost:  rgba(10, 132, 255, 0.05);
 
-  /* hue 95: green enough to read as up, without lemon's warning-yellow cast
-     and without the terminal cosplay of matrix green at 112. 15.0:1 on --s-0.
-     Never a fill behind white text (1.32:1) - if a filled up-state is needed,
-     the label is black (15.9:1). */
-  --green:       #6AFF00;
-  --green-hi:    #9BFF4D;
-  --green-dim:   rgba(106, 255, 0, 0.12);
-  --green-bd:    rgba(106, 255, 0, 0.40);
+  /* PARAMETER - the values you SET before acting: lot, points, presets.
+     Controls and their values only. Never a P&L, never a price.         */
+  --lime:        #A9EF00;   /* 14.9:1 */
+  --lime-hi:     #C8FF4D;
+  --lime-dim:    rgba(169, 239, 0, 0.09);
+  --lime-bd:     rgba(169, 239, 0, 0.45);
 
-  --red:         #FF3B4E;   /* 5.8:1  down / destructive / breach       */
-  --red-hi:      #FF6B78;
-  --red-dim:     rgba(255, 59, 78, 0.12);
+  /* STATE - degraded and armed share one hue and are separated by TONE,
+     not by hue: armed is a solid block or a 2px edge, degraded is text or
+     a dashed edge. That is the "tonal" in Tonal Contrast Button System.  */
+  --amber:       #FFC53D;   /* 13.3:1 */
+  --amber-hi:    #FFD673;
+  --amber-dim:   rgba(255, 197, 61, 0.10);
 
-  --orange:      #FF8A1F;   /* 8.7:1  degraded / stale / partial        */
-  --orange-dim:  rgba(255, 138, 31, 0.12);
-
-  --gold:        #FFC53D;   /* 12.8:1 PRIVILEGED - focus / armed        */
+  /* retired names, kept as aliases so nothing silently loses its colour */
+  --gold:        #FFC53D;
   --gold-hi:     #FFD673;
   --gold-dim:    rgba(255, 197, 61, 0.10);
-
-  --navy:        #1B2A6B;   /* structure, not an accent                 */
+  --orange:      #FFC53D;
+  --orange-dim:  rgba(255, 197, 61, 0.10);
+  --navy:        #000000;
 
   /* --- semantic aliases ------------------------------------------------- */
   --accent:      var(--blue);
   --up:          var(--green);
   --down:        var(--red);
-  --warn:        var(--orange);
-  --priv:        var(--gold);
+  --warn:        var(--amber);
+  --priv:        var(--amber);
   --live:        var(--green);
-  --focus:       var(--gold);
+  --param:       var(--lime);
+  /* focus is an affordance, not a meaning: it does not get to spend a hue */
+  --focus:       #FFFFFF;
 
-  /* --- glow: exactly three states are allowed to glow ------------------- */
-  --glow-focus:  0 0 10px -3px rgba(255, 197, 61, 0.42);
-  --glow-crit:   0 0 12px -3px rgba(255, 59, 78, 0.55);
-  --glow-armed:  0 0 14px -4px rgba(255, 197, 61, 0.50);
+  /* --- glow: zero. There is no state that emits light in this system ----
+     v0.5.0 allowed three. A ring that glows is a ring that is pretending to
+     be a lamp; the edge already says what it needs to say.                */
+  --glow-focus:  none;
+  --glow-crit:   none;
+  --glow-armed:  none;
 
-  /* --- selection / caret ------------------------------------------------
-     Neutral, not blue: a blue wash on a blue-ish selection made the selected
-     row indistinguishable from the focused one.
-     ---------------------------------------------------------------------- */
   --sel:         rgba(255, 255, 255, 0.14);
 
-  /* --- value flash: a tint, not a glow (DECISIONS #9) -------------------
-     These lived in motion.css, which was wrong - they are colour, and a skin
-     that remaps --green has to remap its flash too.
-     ---------------------------------------------------------------------- */
-  --flash-up:    rgba(106, 255, 0, 0.10);
-  --flash-down:  rgba(255, 59, 78, 0.11);
+  /* --- value flash: a tint that decays, never a shadow ------------------ */
+  --flash-up:    rgba(30, 230, 0, 0.10);
+  --flash-down:  rgba(255, 26, 26, 0.11);
 }
 
 /* ==========================================================================
    SKIN: REDSHIFT
-   Long-wavelength monochrome. Every hue collapses into a 580-650nm band so
-   rhodopsin is preserved in dark rooms. Luminance carries all meaning.
+   Long-wavelength monochrome, 580-650nm. Luminance carries all meaning.
+   The surface law does not change between skins: a skin remaps hue, not
+   structure. That is what makes the law a law.
    ========================================================================== */
 [data-skin="redshift"] {
-  --void:        #0A0103;
-  --s-sunken:    #0D0104;
-  --s-0:         #100205;
-  --s-1:         #170408;
-  --s-2:         #1F060B;
-  --s-3:         #290A0F;
-  --s-4:         #341016;
+  --void:        #000000;
+  --s-sunken:    #000000;
+  --s-0:         #000000;
+  --s-1:         #000000;
+  --s-2:         #1A0508;
+  --s-3:         #24080C;
+  --s-4:         #000000;
 
   --line:        rgba(255, 120, 90, 0.16);
-  --line-2:      rgba(255, 120, 90, 0.28);
-  --line-3:      rgba(255, 120, 90, 0.44);
+  --line-2:      rgba(255, 120, 90, 0.30);
+  --line-3:      rgba(255, 120, 90, 0.46);
 
   --fg-1:        #F6E4DC;
   --fg-2:        #C6A69C;
-  --fg-3:        #95736A;
+  --fg-3:        #9A7A70;
   --fg-4:        #5E4640;
-  --fg-inv:      #120103;
+  --fg-inv:      #000000;
 
   --blue:        #FF6B3D;
   --blue-hi:     #FF8F6A;
-  --blue-dim:    rgba(255, 107, 61, 0.16);
-  --blue-ghost:  rgba(255, 107, 61, 0.07);
+  --blue-dim:    rgba(255, 107, 61, 0.14);
+  --blue-ghost:  rgba(255, 107, 61, 0.06);
 
   --green:       #FFB347;
   --green-hi:    #FFC978;
-  --green-dim:   rgba(255, 179, 71, 0.14);
-  --green-bd:    rgba(255, 179, 71, 0.40);
+  --green-dim:   rgba(255, 179, 71, 0.13);
+  --green-bd:    rgba(255, 179, 71, 0.45);
 
   --red:         #FF3B2F;
   --red-hi:      #FF6B5F;
-  --red-dim:     rgba(255, 59, 47, 0.14);
+  --red-dim:     rgba(255, 59, 47, 0.13);
 
-  --orange:      #FF8A4A;
-  --orange-dim:  rgba(255, 138, 74, 0.14);
+  --lime:        #FFE08A;
+  --lime-hi:     #FFEFC0;
+  --lime-dim:    rgba(255, 224, 138, 0.09);
+  --lime-bd:     rgba(255, 224, 138, 0.45);
+
+  --amber:       #FFD08A;
+  --amber-hi:    #FFE0B0;
+  --amber-dim:   rgba(255, 208, 138, 0.11);
 
   --gold:        #FFD08A;
   --gold-hi:     #FFE0B0;
-  --gold-dim:    rgba(255, 208, 138, 0.12);
+  --gold-dim:    rgba(255, 208, 138, 0.11);
+  --orange:      #FFD08A;
+  --orange-dim:  rgba(255, 208, 138, 0.11);
+  --navy:        #000000;
 
-  --navy:        #3A1208;
-
-  --glow-focus:  0 0 10px -3px rgba(255, 208, 138, 0.40);
-  --glow-crit:   0 0 12px -3px rgba(255, 59, 47, 0.50);
-  --glow-armed:  0 0 14px -4px rgba(255, 208, 138, 0.45);
-
+  --focus:       #FFFFFF;
   --sel:         rgba(255, 107, 61, 0.30);
-
   --flash-up:    rgba(255, 179, 71, 0.12);
   --flash-down:  rgba(255, 59, 47, 0.13);
 }
 
 /* ==========================================================================
    SKIN: EXTREME GRAYSCALE
-   Not `filter: grayscale(1)`. A filter throws away control exactly where it
-   matters: red and green P&L land on similar luminance, and a monochrome
-   terminal you cannot read direction from is not a terminal.
-
-   So this is a token remap, and colour's job is handed to three channels:
-     glyph      + / -  (or up/down), mandatory, never optional
-     weight     600 significant, 400 noise
-     luminance  7-step ladder preserved; up = brighter, down = dimmer
-
-   Side effect, not a coincidence: this doubles as a deuteranopia-safe mode.
-   Same problem, solved once.
+   A token remap, not `filter: grayscale(1)`. Colour's job goes to three
+   channels: glyph, weight, luminance. Side effect, not coincidence: this is
+   also the deuteranopia mode.
    ========================================================================== */
 [data-skin="grayscale"] {
   --void:      #000000;
-  --s-sunken:  #060606;
-  --s-0:       #0B0B0B;
-  --s-1:       #161616;
-  --s-2:       #212121;
-  --s-3:       #2C2C2C;
-  --s-4:       #383838;
+  --s-sunken:  #000000;
+  --s-0:       #000000;
+  --s-1:       #000000;
+  --s-2:       #1C1C1C;
+  --s-3:       #262626;
+  --s-4:       #000000;
 
   --line:      rgba(255, 255, 255, 0.16);
-  --line-2:    rgba(255, 255, 255, 0.30);
-  --line-3:    rgba(255, 255, 255, 0.48);
+  --line-2:    rgba(255, 255, 255, 0.32);
+  --line-3:    rgba(255, 255, 255, 0.50);
 
-  --fg-1:      #DEDEDE;   /* deliberately below white so "up" can outrank it */
+  --fg-1:      #DEDEDE;
   --fg-2:      #A6A6A6;
-  --fg-3:      #858585;   /* was #7C7C7C - 4.34:1 on --s-1, under AA */
+  --fg-3:      #8C8C8C;
   --fg-4:      #545454;
   --fg-inv:    #000000;
 
-  --blue:      #C6C6C6;   /* interaction: mid-light                       */
+  --blue:      #C6C6C6;
   --blue-hi:   #F0F0F0;
   --blue-dim:  rgba(255, 255, 255, 0.13);
   --blue-ghost:rgba(255, 255, 255, 0.05);
 
-  --green:     #FFFFFF;   /* up: max luminance                            */
+  --green:     #FFFFFF;
   --green-hi:  #FFFFFF;
   --green-dim: rgba(255, 255, 255, 0.16);
-  --green-bd:  rgba(255, 255, 255, 0.40);
+  --green-bd:  rgba(255, 255, 255, 0.45);
 
-  --red:       #7A7A7A;   /* down: dim + glyph + weight                   */
-  --red-hi:    #969696;
+  --red:       #8A8A8A;
+  --red-hi:    #A8A8A8;
   --red-dim:   rgba(255, 255, 255, 0.05);
 
-  --orange:    #BEBEBE;
-  --orange-dim:rgba(255, 255, 255, 0.09);
+  --lime:      #E4E4E4;
+  --lime-hi:   #F6F6F6;
+  --lime-dim:  rgba(255, 255, 255, 0.10);
+  --lime-bd:   rgba(255, 255, 255, 0.45);
 
-  --gold:      #FFFFFF;   /* focus: white, gold has no hue left to spend  */
+  --amber:     #D8D8D8;
+  --amber-hi:  #F0F0F0;
+  --amber-dim: rgba(255, 255, 255, 0.10);
+
+  --gold:      #FFFFFF;
   --gold-hi:   #FFFFFF;
   --gold-dim:  rgba(255, 255, 255, 0.10);
+  --orange:    #D8D8D8;
+  --orange-dim:rgba(255, 255, 255, 0.09);
+  --navy:      #000000;
 
-  --navy:      #3A3A3A;
-
-  --glow-focus: 0 0 0 1px rgba(255, 255, 255, 0.9);
-  --glow-crit:  0 0 0 1px rgba(255, 255, 255, 0.9);
-  --glow-armed: 0 0 0 1px rgba(255, 255, 255, 0.9);
-
-  --sel: rgba(255, 255, 255, 0.28);
-
-  /* the flash is luminance, not hue - a red tint in a grayscale skin would be
-     the one colour the skin exists to remove */
-  --flash-up:   rgba(255, 255, 255, 0.16);
-  --flash-down: rgba(255, 255, 255, 0.07);
+  --focus:     #FFFFFF;
+  --sel:       rgba(255, 255, 255, 0.28);
+  --flash-up:  rgba(255, 255, 255, 0.16);
+  --flash-down:rgba(255, 255, 255, 0.07);
 }
 
-/* hazard cannot be a hue — it becomes the highest-contrast block on screen */
+/* ==========================================================================
+   SKIN OVERRIDES THAT ARE NOT TOKENS
+   Hazard cannot be a hue in grayscale, so it becomes the highest-contrast
+   block on screen. Note what is NOT here any more: the grayscale panel border
+   used to be a stronger --line-2 drawn as an inset rim to replace the
+   separation hue. With one surface value the rim is gone in every skin, so
+   the exception is gone with it.
+   ========================================================================== */
+
 [data-skin="grayscale"] .btn--solid-danger,
 [data-skin="grayscale"] .btn--danger {
   background: #FFFFFF;
   color: #000000;
-  box-shadow: inset 0 0 0 2px #000000;
+  border-color: #FFFFFF;
   font-weight: 700;
 }
 
-/* severity needs three lanes, not one: fill / dash / tint replaces hue */
 [data-skin="grayscale"] .badge--down {
   background: #FFFFFF;
   color: #000000;
@@ -253,69 +287,91 @@
 [data-skin="grayscale"] .side-tag--long  { border-color: #FFFFFF; color: #FFFFFF; }
 [data-skin="grayscale"] .side-tag--short { border-color: #6A6A6A; color: #A0A0A0; }
 [data-skin="grayscale"] .meter i         { background: #E8E8E8; }
-
-/* borders lift a step to replace the separation hue used to provide.
-   The state exclusions are load-bearing: without them this two-class-plus-skin
-   selector paints over --armed, --crit and focus, and a grayscale operator
-   loses the one signal the skin still has. */
-[data-skin="grayscale"] .workspace > .panel:not(.panel--armed):not(.panel--crit):not(:focus-within),
-[data-skin="grayscale"] .workspace > .strip {
-  box-shadow: inset 0 0 0 1px var(--line-2);
-}
 /* ==========================================================================
    AEON COMPONENT UI KIT / tokens / type
-   Three families, three jobs. No serif: this is machine-issued copy.
+   v0.6.0 — the mock's trio, adopted, with the one rule that makes it safe.
+
+       Chakra Petch      the interface. Labels, chrome, captions, verbs.
+       Orbitron          display figures and large commands. Never a column.
+       Share Tech Mono   every number that sits next to another number.
+
+   Why the trio changed. v0.5.0 used Barlow for body and JetBrains Mono for
+   data. The mock used neither. Barlow is a humanist sans with a large
+   x-height: it reads as "modern SaaS", which is one of the four things this
+   release exists to not be. Chakra Petch is squared and technical; Share Tech
+   Mono has a slashed zero and a fixed advance; Orbitron is the only face here
+   that looks machined.
+
+   THE RULE THAT MAKES ORBITRON SAFE. Measured from the binary in this kit:
+   '1' advances 391 units and '8' advances 834 - a 2.1x difference - and GSUB
+   carries no `tnum`. So a figure set in Orbitron changes width when its digits
+   change. v0.5.0 answered that by banning Orbitron from numbers entirely,
+   which was the wrong lever: the mock wants Orbitron on the hero, and the
+   defect is not the face, it is the unconstrained box.
+
+   So the rule is positional, not typographic:
+
+       Orbitron may set a figure ONLY inside a fixed-width slot, right-aligned,
+       never in a column of other figures.
+
+   The slot holds the width; the digits move inside it. A panel whose hero
+   changes width on a tick is the defect. A hero whose digits change width
+   inside a slot that does not is a typeface doing its job.
    ========================================================================== */
 
 :root {
-  /* core  - chrome, nav, buttons, labels, section titles  (squared, technical) */
-  --font-core: "Chakra Petch", "Barlow", system-ui, sans-serif;
-  /* ui    - body copy, form values, descriptions                            */
-  --font-ui:   "Barlow", system-ui, -apple-system, sans-serif;
-  /* data  - prices, sizes, ids, timestamps, logs, terminal                  */
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  /* command - imperatives only. BUY / SELL / CLOSE ALL / ARMED / CONFIRM.
-     Never a price, a P&L, a balance, a lot size, a timestamp, or anything in
-     a column: Orbitron's digits differ 2.1x in advance width and it has no
-     tabular figures, so a number set in it jitters as it changes. The rule is
-     grammatical (words vs numerals), not a size threshold - a size threshold
-     would not survive the first mock that sets 11px caps.                   */
-  --font-command: "Orbitron", "Chakra Petch", system-ui, sans-serif;
+  --font-core: "Chakra Petch", system-ui, sans-serif;
+  --font-ui:   "Chakra Petch", system-ui, sans-serif;
+  --font-mono: "Share Tech Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: "Orbitron", "Chakra Petch", system-ui, sans-serif;
+  /* kept as the name the rest of the kit already uses */
+  --font-command: var(--font-display);
 
-  /* --- scale (rem so --ui-scale scales everything at once) --------------- */
-  --fs-9:  0.5625rem;   /*  9px  micro-label            */
-  --fs-10: 0.625rem;    /* 10px  nav, badge, table head */
-  --fs-11: 0.6875rem;   /* 11px  data, dense rows       */
-  --fs-12: 0.75rem;     /* 12px  UI base                */
-  --fs-13: 0.8125rem;   /* 13px  relaxed body           */
-  --fs-15: 0.9375rem;   /* 15px  prose                  */
-  --fs-18: 1.125rem;    /* 18px  panel hero             */
-  --fs-24: 1.5rem;      /* 24px  numeric hero           */
-  --fs-32: 2rem;        /* 32px  readout                */
+  /* --- scale ------------------------------------------------------------
+     One step tighter than v0.5.0 at the top, because the target is a 27"
+     2560x1440 panel wall and the mock's own scale lands at 30px for a hero,
+     not 32. Still a ladder: nine steps, no arbitrary sizes.
+     ---------------------------------------------------------------------- */
+  --fs-8:  0.5rem;      /*  8px  micro-label, registration marks */
+  --fs-9:  0.5625rem;   /*  9px  micro-label                     */
+  --fs-10: 0.625rem;    /* 10px  nav, badge, table head          */
+  --fs-11: 0.6875rem;   /* 11px  data, dense rows                */
+  --fs-12: 0.75rem;     /* 12px  UI base                         */
+  --fs-13: 0.8125rem;   /* 13px  relaxed body                    */
+  --fs-15: 0.875rem;    /* 14px  prose                           */
+  --fs-18: 1.0625rem;   /* 17px  panel hero                      */
+  --fs-24: 1.375rem;    /* 22px  numeric hero                    */
+  --fs-32: 1.875rem;    /* 30px  readout                         */
 
   --lh-tight: 1.15;
   --lh-ui:    1.40;
   --lh-prose: 1.60;
 
-  --tr-caps:  0.14em;   /* uppercase tracking  */
-  --tr-wide:  0.20em;   /* brand / section id  */
+  --tr-caps:  0.14em;
+  --tr-wide:  0.20em;
   --tr-num:   0.00em;
+
+  /* Share Tech Mono ships one weight. Synthetic bold on a mono at 9px is a
+     smear, so nothing in this kit asks it for 700 - emphasis is size, colour
+     or an inverse block. This token exists so the rule has a name. */
+  --fw-mono: 400;
 }
 
 /* --- roles --------------------------------------------------------------- */
 .t-core  { font-family: var(--font-core); }
-/* the only sanctioned use of --font-command: a verb, 18px or larger */
+.t-ui    { font-family: var(--font-ui); }
+.t-mono  { font-family: var(--font-mono); }
+
+/* a command: the verb on a block. Orbitron, uppercase, never a numeral */
 .t-cmd {
-  font-family: var(--font-command);
+  font-family: var(--font-display);
   font-weight: 700;
   font-size: var(--fs-18);
   letter-spacing: 0.02em;
   text-transform: uppercase;
 }
-.t-ui    { font-family: var(--font-ui); }
-.t-mono  { font-family: var(--font-mono); }
 
-/* micro-label: the single most used piece of typography in this kit */
+/* micro-label: the most used piece of typography in this kit */
 .lbl {
   font-family: var(--font-core);
   font-size: var(--fs-9);
@@ -328,7 +384,7 @@
 .lbl--dim { color: var(--fg-4); }
 .lbl--hi  { color: var(--fg-2); }
 
-/* data numerals: tabular + slashed zero, never let a column jitter */
+/* data numerals: tabular, slashed zero, never let a column jitter */
 .num {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums slashed-zero;
@@ -338,6 +394,17 @@
 .num--up   { color: var(--green); }
 .num--down { color: var(--red); }
 .num--flat { color: var(--fg-2); }
+
+/* Display figure: Orbitron inside a fixed slot, right-aligned. See the header
+   comment - the slot is what makes this legal, not the size. */
+.fig {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+  text-align: right;
+  display: block;
+}
 
 /* sign glyphs for redundant encoding (never colour alone) */
 .sign::before { content: "\2212"; margin-right: 1px; }
@@ -417,6 +484,43 @@
 [data-gutter="8"]  { --gutter: 8px;  --frame: 12px; }
 [data-gutter="12"] { --gutter: 12px; --frame: 16px; }
 [data-gutter="16"] { --gutter: 16px; --frame: 20px; }
+
+/* ==========================================================================
+   v0.6.0 — THE UNIT
+   Every distance in the operational workspace is a multiple of --u, and --u
+   is a function of the viewport. The mock built itself this way and it is the
+   single cheapest source of the "dynamic" quality the old layout lacked: at
+   2560 the whole composition breathes at 0.75px per unit, at 1920 at 0.80, and
+   below 1920 it does not shrink any further because 8px cells are not a
+   design decision, they are a readability failure.
+
+   So --u has a floor and the composition has a breakpoint. Shrinking is what a
+   fluid scale does well; reflowing is what it cannot do, and pretending
+   otherwise is how a dense interface becomes an unreadable one at 1440.
+   ========================================================================== */
+:root {
+  /* One unit is a fraction of the viewport, capped at 1px.
+     The mock used 100vw/2400 capped at 0.75 - a scale calibrated for a ~1800px
+     wall. At 2560 that cap kept the whole composition at 185px tall, which is
+     the height of a toolbar, not of a panel wall. Dividing by 2800 instead of
+     3413 raises the cap to 1px: at 2560 a module is ~305px tall and a label is
+     ~12.8px, which is dense and still readable on a 27" panel.
+     The floor matters more than the cap: below 0.62px a cell is 8px and a cell
+     is no longer a cell. */
+  --u: clamp(0.62px, calc(100vw / 2800), 1px);
+
+  /* module metrics, in units, so they scale with the composition */
+  --m-hd:   calc(var(--u) * 40);   /* module header band      */
+  --m-ft:   calc(var(--u) * 46);   /* module footer band      */
+  --m-pad:  calc(var(--u) * 14);   /* module inner padding    */
+  --m-gap:  calc(var(--u) * 12);   /* between modules         */
+  --m-rule: 1px;                   /* a rule is never a unit  */
+}
+
+/* Below 1920 the workspace reflows to 8 columns and stops shrinking. */
+@media (max-width: 2159px) {
+  :root { --u: 0.62px; }
+}
 /* ==========================================================================
    AEON COMPONENT UI KIT / tokens / motion
    Mechanical, never bouncy. Motion explains origin; it never performs.
@@ -760,6 +864,22 @@ textarea:focus-visible {
   font-display: swap;
   src: url(../fonts/jetbrains-mono-700-latin.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Share Tech Mono. 13.5KB, latin, one weight (400) and no bold. It is the
+   mock's data face: slashed zero, fixed advance, and letterforms that read as
+   instrument output rather than as code. Because there is no 700, the kit
+   never asks for one - see --fw-mono in type.css.
+   License: SIL OFL 1.1 (Share Tech Mono, Carrois). */
+@font-face {
+  font-family: 'Share Tech Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url(../fonts/share-tech-mono-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
 }
 /* --- reset.css --- */
 /* ==========================================================================
@@ -1398,194 +1518,300 @@ hr { border: 0; border-top: var(--bd) solid var(--line); margin: 0; }
 /* --- button.css --- */
 /* ==========================================================================
    AEON COMPONENT UI KIT / components / button
-   No candy fills. A primary button is a blue outline, not a blue slab.
-   The single commit action is gold, and gold is never used twice.
+   v0.6.0 — TCBS, the Tonal Contrast Button System.
+
+   TWO AXES, NEVER MIXED.
+
+       TONE   how much authority the control carries. Five levels, fixed.
+       HUE    what the control means. Five jobs, fixed, and a hue is never
+              used for decoration.
+
+   The reason this is a system and not a pile of variants: a group of buttons
+   must differ by at least TWO tones, so the dangerous one can never be the
+   fourth of five equals. That single rule is what makes a row of controls
+   readable at a glance instead of requiring a read of each label.
+
+   SOLID IS SINGULAR, TONAL IS PLURAL. A full-saturation fill is the loudest
+   thing on a dark screen, so there is at most one per panel - the action that
+   actually commits. Everything beside it is tonal: a 10% tint of the same hue
+   behind a saturated edge and a saturated label. Two solids side by side
+   destroy the hierarchy they exist to create, and blow the saturated-area
+   budget (one hue <= 4% of the viewport, all hues <= 10%).
+
+   WHAT IS NOT HERE, and will not come back: radius, gradient, shadow, glow,
+   and any transition on a property that fakes depth. A pressed button changes
+   value; it does not sink.
    ========================================================================== */
 
+/* --- the ladder ---------------------------------------------------------- */
+:root {
+  --tone-0-bg:      transparent;
+  --tone-0-bd:      transparent;
+  --tone-1-bd:      var(--line-2);
+  --tone-2-bg:      var(--s-2);
+  --tone-3-fill:    var(--blue-dim);
+  --tone-3-bd:      var(--blue);
+  --tone-4-fill:    var(--red-dim);
+  --tone-4-bd:      var(--red);
+  --btn-tint-hover: rgba(255, 255, 255, 0.06);
+}
+
+/* --- base: T1, outline ------------------------------------------------ */
 .btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--sp-2);
   height: var(--ctl-h);
-  padding: 0 var(--sp-3);
-  flex: 0 0 auto;
-  background: var(--s-1);
-  border: var(--bd) solid var(--line-2);
+  padding: 0 var(--sp-4);
+  border: var(--bd) solid var(--tone-1-bd);
+  border-radius: 0;
+  background: transparent;
   color: var(--fg-1);
   font-family: var(--font-core);
   font-size: var(--fs-10);
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  font-weight: 500;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   line-height: 1;
   white-space: nowrap;
-  user-select: none;
-  transition:
-    background var(--dur-1) var(--ease-out),
-    border-color var(--dur-1) var(--ease-out),
-    color var(--dur-1) var(--ease-out),
-    box-shadow var(--dur-1) var(--ease-out);
+  cursor: pointer;
+  transition: background-color var(--dur-1) var(--ease-out),
+              border-color var(--dur-1) var(--ease-out),
+              color var(--dur-1) var(--ease-out);
 }
 
-.btn:hover {
+/* focus is white, 2px, outside: an affordance does not spend a hue */
+.btn:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  border-color: var(--line);
+  color: var(--fg-4);
+  cursor: not-allowed;
+}
+
+/* --- T0, quiet: no edge until you touch it ---------------------------- */
+.btn--quiet,
+.btn--ghost {
+  border-color: transparent;
+  color: var(--fg-3);
+}
+.btn--quiet:hover,
+.btn--ghost:hover {
   background: var(--s-2);
-  border-color: var(--line-3);
-}
-.btn:active {
-  background: var(--s-3);
+  color: var(--fg-1);
 }
 
-/* --- variants ---------------------------------------------------------- */
+/* --- T1 hover: agency is grey, and grey only appears under the pointer -- */
+.btn:hover { border-color: var(--line-3); background: var(--s-2); }
+.btn:active { background: var(--s-3); }
+
+/* --- T2, plate: the default action, already grey ---------------------- */
+.btn--plate {
+  background: var(--tone-2-bg);
+  border-color: transparent;
+  color: var(--fg-1);
+}
+.btn--plate:hover { background: var(--s-3); }
+
+/* --- T3, primary: ACTION, tonal --------------------------------------- */
 .btn--primary {
-  background: transparent;
-  border-color: var(--blue);
+  background: var(--tone-3-fill);
+  border-color: var(--tone-3-bd);
   color: var(--blue);
 }
 .btn--primary:hover {
-  background: var(--blue-dim);
+  background: rgba(10, 132, 255, 0.20);
   border-color: var(--blue-hi);
   color: var(--blue-hi);
 }
-.btn--primary:active { background: rgba(46, 123, 255, 0.22); }
 
-.btn--ghost {
-  background: transparent;
-  border-color: transparent;
-  color: var(--fg-2);
+/* --- T3, solid: one per panel ----------------------------------------- */
+.btn--solid {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: var(--fg-inv);
+  font-weight: 700;
 }
-.btn--ghost:hover {
-  background: var(--s-2);
-  border-color: transparent;
-  color: var(--fg-1);
-}
+.btn--solid:hover { background: var(--blue-hi); border-color: var(--blue-hi); }
 
-.btn--quiet {
-  background: transparent;
-  border-color: transparent;
-  color: var(--fg-3);
-  letter-spacing: 0.06em;
-}
-.btn--quiet:hover {
-  background: var(--s-1);
-  color: var(--fg-1);
-}
-
+/* --- T4, hazard: tonal and solid -------------------------------------- */
 .btn--danger {
-  background: transparent;
-  border-color: var(--red);
+  background: var(--tone-4-fill);
+  border-color: var(--tone-4-bd);
   color: var(--red);
 }
 .btn--danger:hover {
-  background: var(--red-dim);
+  background: rgba(255, 26, 26, 0.20);
   border-color: var(--red-hi);
   color: var(--red-hi);
 }
-
-/* the commit action: one per screen, gold, and it glows when armed */
-.btn--exec {
-  background: transparent;
-  border-color: var(--gold);
-  color: var(--gold);
-  letter-spacing: 0.12em;
-}
-.btn--exec:hover {
-  background: var(--gold-dim);
-  border-color: var(--gold-hi);
-  color: var(--gold-hi);
-  box-shadow: var(--glow-armed);
-}
-.btn--exec[data-armed="true"] {
-  background: var(--gold-dim);
-  box-shadow: var(--glow-armed);
-}
-
-/* solid: reserved for destructive confirmation only */
 .btn--solid-danger {
   background: var(--red);
   border-color: var(--red);
   color: var(--fg-inv);
+  font-weight: 700;
 }
-.btn--solid-danger:hover {
-  background: var(--red-hi);
-  border-color: var(--red-hi);
-  color: var(--fg-inv);
+.btn--solid-danger:hover { background: var(--red-hi); border-color: var(--red-hi); }
+
+/* --- armed: amber, tonal. No glow. ------------------------------------ */
+.btn--armed {
+  background: var(--amber-dim);
+  border-color: var(--amber);
+  color: var(--amber);
+}
+.btn--armed:hover {
+  background: rgba(255, 197, 61, 0.20);
+  border-color: var(--amber-hi);
+  color: var(--amber-hi);
 }
 
-/* --- sizes ------------------------------------------------------------- */
-.btn--sm {
-  height: var(--ctl-h-sm);
-  padding: 0 var(--sp-2);
-  font-size: var(--fs-9);
-  letter-spacing: 0.08em;
+/* --- parameter: lime, for the things you SET -------------------------- */
+.btn--param {
+  background: var(--lime-dim);
+  border-color: var(--lime-bd);
+  color: var(--lime);
 }
-.btn--lg {
-  height: var(--ctl-h-lg);
-  padding: 0 var(--sp-4);
-  font-size: var(--fs-11);
+.btn--param:hover {
+  background: rgba(169, 239, 0, 0.16);
+  border-color: var(--lime);
+  color: var(--lime-hi);
 }
-.btn--block { width: 100%; }
 
-.btn--icon {
-  width: var(--ctl-h);
-  padding: 0;
-}
+/* --- sizes ------------------------------------------------------------ */
+.btn--sm { height: var(--ctl-h-sm); padding: 0 var(--sp-3); font-size: var(--fs-9); }
+.btn--lg { height: var(--ctl-h-lg); padding: 0 var(--sp-6); font-size: var(--fs-11); }
+.btn--block { display: flex; width: 100%; }
+.btn--icon { width: var(--ctl-h); padding: 0; }
 .btn--icon.btn--sm { width: var(--ctl-h-sm); }
 .btn--icon.btn--lg { width: var(--ctl-h-lg); }
 
-/* --- states ------------------------------------------------------------ */
-.btn:disabled,
-.btn[aria-disabled="true"] {
-  opacity: 0.34;
-  pointer-events: none;
+/* --- the group: one edge, internal seams ------------------------------
+   Not a row of separate chips. A group is one block divided by 1px rules,
+   so it reads as a segmented control - which is what it is.               */
+.btn-group { display: inline-flex; }
+.btn-group > .btn { border-right-width: 0; }
+.btn-group > .btn:last-child { border-right-width: var(--bd); }
+
+/* ==========================================================================
+   THE EXEC BLOCK — the signature.
+   A verb, its role, and optionally the number it will send, in one block.
+   The seam is 1px of pure black between the verb zone and the data zone:
+   a verb can never be mistaken for a number, and a number never has to be
+   read to know which button you are on.
+   ========================================================================== */
+.btn--exec {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1px minmax(0, auto);
+  align-items: stretch;
+  height: calc(var(--u) * 96);
+  padding: 0;
+  border-width: var(--bd);
+  text-align: left;
 }
-
-.btn[aria-busy="true"] { pointer-events: none; }
-
-/* --- spinner ----------------------------------------------------------- */
-.spin {
-  width: 9px; height: 9px;
-  border: 1.5px solid currentColor;
-  border-top-color: transparent;
-  animation: aeon-spin 0.65s linear infinite;
-  flex: 0 0 auto;
-}
-@keyframes aeon-spin { to { transform: rotate(360deg); } }
-
-/* --- keyboard hint ----------------------------------------------------- */
-.kbd {
-  display: inline-flex;
+.btn--exec .btn__main {
+  display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-width: 13px;
-  height: 13px;
-  padding: 0 3px;
-  border: var(--bd) solid var(--line-3);
-  background: var(--s-2);
-  color: var(--fg-2);
-  font-family: var(--font-mono);
-  font-size: var(--fs-9);
-  font-weight: 500;
-  letter-spacing: 0;
-  line-height: 1;
+  gap: calc(var(--u) * 5);
+  padding: 0 calc(var(--u) * 8);
+  min-width: 0;
 }
-.btn .kbd {
-  border-color: currentColor;
-  background: transparent;
-  opacity: 0.5;
-  height: 12px;
-  min-width: 12px;
+.btn--exec .btn__verb {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(var(--u) * 24);
+  letter-spacing: 0.06em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.btn--exec .btn__role {
+  font-family: var(--font-core);
+  font-size: calc(var(--u) * 11);
+  font-weight: 400;
+  letter-spacing: 0.07em;
+  line-height: 1;
+  text-transform: uppercase;
+  opacity: 0.62;
+  white-space: nowrap;
+}
+.btn--exec .btn__seam {
+  background: var(--void);
+  width: 1px;
+}
+.btn--exec .btn__data {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: calc(var(--u) * 4);
+  padding: 0 calc(var(--u) * 10);
+  min-width: 0;
+}
+.btn--exec .btn__data b {
+  font-family: var(--font-mono);
+  font-size: calc(var(--u) * 15);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.btn--exec .btn__data i {
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: calc(var(--u) * 11);
+  letter-spacing: 0.02em;
+  line-height: 1;
+  opacity: 0.70;
+  white-space: nowrap;
 }
 
-/* --- button group ------------------------------------------------------ */
-.btn-group {
-  display: inline-flex;
+/* no data: the block is a centred stack, and the seam column collapses */
+.btn--exec:not(:has(.btn__data)) { grid-template-columns: minmax(0, 1fr); }
+.btn--exec:not(:has(.btn__data)) .btn__seam { display: none; }
+
+/* direction: the only place hue and glyph are both mandatory */
+.btn--long {
+  background: var(--green-dim);
+  border-color: var(--green-bd);
+  color: var(--green);
 }
-.btn-group > .btn {
-  border-right-width: 0;
+.btn--long:hover { background: rgba(30, 230, 0, 0.18); border-color: var(--green); }
+.btn--long .btn__seam { background: var(--green); opacity: 0.35; }
+
+.btn--short {
+  background: var(--red-dim);
+  border-color: var(--red);
+  color: var(--red);
 }
-.btn-group > .btn:last-child { border-right-width: var(--bd); }
-.btn-group > .btn:hover { position: relative; z-index: 1; }
+.btn--short:hover { background: rgba(255, 26, 26, 0.18); border-color: var(--red-hi); }
+.btn--short .btn__seam { background: var(--red); opacity: 0.35; }
+
+/* the one solid block on the panel: it commits */
+.btn--commit {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--fg-inv);
+}
+.btn--commit .btn__verb { font-weight: 700; }
+.btn--commit .btn__role { opacity: 0.72; }
+.btn--commit .btn__seam { background: var(--fg-inv); opacity: 0.9; }
+.btn--commit:hover { background: var(--green-hi); border-color: var(--green-hi); }
+
+/* a destructive commit is still a commit: same weight, different job */
+.btn--commit-danger {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--fg-inv);
+}
+.btn--commit-danger .btn__role { opacity: 0.78; }
+.btn--commit-danger .btn__seam { background: var(--fg-inv); opacity: 0.9; }
+.btn--commit-danger:hover { background: var(--red-hi); border-color: var(--red-hi); }
 /* --- cred.css --- */
 /* ==========================================================================
    AEON COMPONENT UI KIT / components / cred
@@ -1968,117 +2194,6 @@ hr { border: 0; border-top: var(--bd) solid var(--line); margin: 0; }
 }
 .form-grid--2 { grid-template-columns: 1fr 1fr; }
 .form-grid--3 { grid-template-columns: 1fr 1fr 1fr; }
-/* --- matrix.css --- */
-/* ==========================================================================
-   AEON COMPONENT UI KIT / components / matrix
-   A fixed-ratio grid of label/value pairs. Not a table, not a card grid:
-   there are no columns to sort and no rows to select, so it is neither.
-   It is a block of measurements you scan once and then stop looking at.
-
-   Three rules, and they are the whole component:
-
-   1. THE VALUE OUTRANKS ITS LABEL. Always. --fs-13 against --fs-9,
-      --fg-1 against --fg-3. The mock had this inverted: a 21:1 caption
-      over a 7:1 value, so the eye landed on "WIN STREAK" and had to hunt
-      for the 8 (INTAKE 4.3). A matrix whose captions are louder than its
-      numbers is a list of headings.
-
-   2. DIRECTION IS NEVER COLOUR ALONE. The arrow ships with the hue in the
-      markup, not as an option. DECISIONS 5: the pair is only legible
-      because every delta carries a glyph, and in GRAYSCALE the glyph is
-      the entire signal.
-
-   3. A CELL DOES NOT RESIZE WHEN A NUMBER GAINS A DIGIT. min-width: 0 plus
-      tabular figures, and the grid columns are equal fractions. If the
-      matrix reflows on a tick, it stops being a matrix and becomes a
-      paragraph that moves.
-
-   No outer border. The hairlines are the gaps: the container is painted in
-   --line and the cells sit on top of it, so a rule exists only BETWEEN two
-   cells. That is the same construction the table and the footer cell form
-   use, and it is why nothing here needs a box-shadow to look built.
-   ========================================================================== */
-
-.matrix {
-  --matrix-cols: 5;
-  display: grid;
-  grid-template-columns: repeat(var(--matrix-cols), minmax(0, 1fr));
-  /* rows are at least one row-height, then share whatever the panel body
-     hands them. A stretched panel distributes the extra height into the
-     cells instead of pooling it below the last row as a void
-     (PANEL-FRAME 3). */
-  grid-auto-rows: minmax(var(--row-h), 1fr);
-  gap: var(--bd);
-  background: var(--line);
-  min-width: 0;
-  min-height: 100%;
-}
-
-.matrix__cell {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: var(--sp-1);
-  min-width: 0;
-  padding: var(--sp-2) var(--sp-3);
-  background: var(--s-0);
-}
-
-/* the caption: quiet, small, uppercase, and never the thing you read first */
-.matrix__k {
-  font-family: var(--font-core);
-  font-size: var(--fs-9);
-  font-weight: 500;
-  letter-spacing: var(--tr-caps);
-  text-transform: uppercase;
-  color: var(--fg-3);
-  line-height: 1;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-/* the measurement: two steps larger, two steps brighter, tabular */
-.matrix__v {
-  font-family: var(--font-mono);
-  font-size: var(--fs-13);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums slashed-zero;
-  letter-spacing: 0;
-  color: var(--fg-1);
-  line-height: 1.15;
-  white-space: nowrap;
-}
-
-/* --- direction ----------------------------------------------------------
-   The arrow is 7px and sits on the baseline of a 13px number. Smaller than
-   the glyph it precedes, because it is a qualifier and not a value: at the
-   same size it reads as part of the figure.
-   ---------------------------------------------------------------------- */
-.matrix__arw {
-  font-size: 7px;
-  line-height: 1;
-  font-style: normal;
-  margin-right: 2px;
-  vertical-align: 1px;
-}
-
-.matrix__cell--up .matrix__v   { color: var(--green); }
-.matrix__cell--down .matrix__v { color: var(--red); }
-/* flat is not a third state of the data, it is the absence of one: no hue,
-   no arrow, and the value steps back to --fg-2 so a column of zeroes does
-   not compete with the two cells that moved. */
-.matrix__cell--flat .matrix__v { color: var(--fg-2); }
-
-/* --- empty --------------------------------------------------------------
-   A zero is a measurement. A dash is an absence. Rendering "0" for "no
-   trades yet" is the component lying about what it knows, so the markup
-   sets [data-empty] and the component draws the dash itself.
-   ---------------------------------------------------------------------- */
-.matrix__v[data-empty]::before {
-  content: "\2014";
-  color: var(--fg-4);
-}
 /* --- meter.css --- */
 /* ==========================================================================
    AEON COMPONENT UI KIT / components / meter + gauge + sparkline + kpi
@@ -2471,13 +2586,15 @@ hr { border: 0; border-top: var(--bd) solid var(--line); margin: 0; }
   min-width: 0;
   min-height: 0;
   background: var(--s-0);
-  /* The panel's own edge. It used to live on `.workspace > .panel`, which is
-     two classes and therefore beat every one-class state rule below: --armed,
-     --crit and :focus-within were all being painted and then overpainted by a
-     13% hairline. A state that never renders is worse than a missing state,
-     because the markup says it works. */
-  box-shadow: inset 0 0 0 1px var(--line);
-  transition: box-shadow var(--dur-2) var(--ease-out);
+  /* The edge is a BORDER, not an inset shadow, since v0.6.0.
+     An inset shadow is a light drawn inside the shape: on a surface lighter
+     than the page it reads as a machined rim, and a uniform light rim around a
+     raised plate is a bevel. On #000 over #000 there is no plate to raise, so
+     the same line reads as what it is - a rule. A border also cannot be
+     confused with a state, which is how --armed and --crit were being lost
+     before P3.3. */
+  border: var(--bd) solid var(--line);
+  transition: border-color var(--dur-2) var(--ease-out);
 }
 
 /* corner ticks */
@@ -2495,16 +2612,15 @@ hr { border: 0; border-top: var(--bd) solid var(--line); margin: 0; }
 .panel::before { top: 0; left: 0; border-top-width: 1px; border-left-width: 1px; }
 .panel::after  { bottom: 0; right: 0; border-bottom-width: 1px; border-right-width: 1px; }
 
-/* The panel you are interacting with is marked gold.
-   The ring is an outline, not an inset shadow, for one reason: an inset shadow
-   is painted under the panel's own children, and the header is an opaque
-   --s-1 band across the top - so the ring would arrive with its top edge
-   missing. Outlines are painted last, over descendants, which is what a focus
-   indicator has to be. The glow stays a box-shadow, because it is outside. */
+/* The panel you are interacting with is marked WHITE, not gold.
+   Focus is an affordance, not a meaning: it does not get to spend a hue, so
+   it spends contrast instead. And it does not glow - a ring that emits light
+   is a ring pretending to be a lamp, and the edge already says what it needs
+   to say. */
 .panel:focus-within {
-  outline: var(--bd) solid var(--gold);
+  outline: var(--bd) solid var(--focus);
   outline-offset: -1px;
-  box-shadow: var(--glow-focus);
+  border-color: var(--line-3);
   z-index: 4;
 }
 .panel:focus-within::before,
@@ -2523,8 +2639,12 @@ hr { border: 0; border-top: var(--bd) solid var(--line); margin: 0; }
   padding: 0 var(--sp-3);
   background: var(--s-1);
   border-bottom: var(--bd) solid var(--line);
-  /* gradient #1 of 4: a 2% sheen, just enough to separate from the body */
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.022), transparent);
+  /* No sheen. The 2.2% white gradient that lived here was gradient #1 of the
+     four this kit permitted, and it was the visible cause of the grey header
+     band: #101012 lifted to rgb(21,21,23) at the top, which a colour picker
+     reads as a gradient and an eye reads as a surface pretending to be lit.
+     Header and body are the same value now; the rule between them is the only
+     separator, and a rule does not need to be justified by a light. */
 }
 
 .panel-title {
@@ -2668,18 +2788,22 @@ hr { border: 0; border-top: var(--bd) solid var(--line); margin: 0; }
 }
 
 /* --- states ------------------------------------------------------------ */
+/* Armed and critical are 2px edges, not 1px edges plus light.
+   The glow is gone (v0.6.0). A state that emits light is a state that is
+   competing with the data for attention; a doubled edge is louder than a
+   halo precisely because it stays inside the geometry. */
 .panel--armed {
-  outline: var(--bd) solid var(--gold);
-  outline-offset: -1px;
-  box-shadow: var(--glow-armed);
+  outline: 2px solid var(--amber);
+  outline-offset: -2px;
+  border-color: var(--amber);
 }
 .panel--armed::before,
-.panel--armed::after { border-color: var(--gold); opacity: 1; }
+.panel--armed::after { border-color: var(--amber); opacity: 1; }
 
 .panel--crit {
-  outline: var(--bd) solid var(--red);
-  outline-offset: -1px;
-  box-shadow: var(--glow-crit);
+  outline: 2px solid var(--red);
+  outline-offset: -2px;
+  border-color: var(--red);
 }
 .panel--crit::before,
 .panel--crit::after { border-color: var(--red); opacity: 1; }
@@ -2716,12 +2840,11 @@ hr { border: 0; border-top: var(--bd) solid var(--line); margin: 0; }
   letter-spacing: 0.06em;
 }
 .closegrid .btn:not(.btn--solid-danger) {
-  background: var(--s-1);
-  box-shadow: inset 0 0 0 1px var(--line-2);
+  border-color: var(--line-2);
 }
 .closegrid .btn:not(.btn--solid-danger):hover {
   background: var(--s-2);
-  box-shadow: inset 0 0 0 1px var(--line-3);
+  border-color: var(--line-3);
 }
 
 /* --- numeric group -------------------------------------------------------
@@ -2747,9 +2870,8 @@ hr { border: 0; border-top: var(--bd) solid var(--line); margin: 0; }
    -------------------------------------------------------------------------- */
 
 .btn.is-armed {
-  color: var(--gold);
-  box-shadow: inset 0 0 0 1px var(--gold), var(--glow-armed);
-  animation: armed-pulse 900ms steps(2) infinite;
+  color: var(--amber);
+  border-color: var(--amber);
 }
 @keyframes armed-pulse { 50% { opacity: 0.55; } }
 
@@ -2762,141 +2884,6 @@ hr { border: 0; border-top: var(--bd) solid var(--line); margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   .btn.is-armed { animation: none; }
 }
-/* --- readout.css --- */
-/* ==========================================================================
-   AEON COMPONENT UI KIT / components / readout
-   One figure, set as large as the system allows, with its sub-figures under
-   it. The balance panel is the reason this exists; anything with a single
-   number the operator watches belongs in the same shape.
-
-   THE VALUE IS --font-mono. NEVER --font-command.
-
-   Orbitron's 1 advances 391 units and its 8 advances 834 - a 2.1x difference
-   - and it carries no tnum at all. "$10,542.50" is 6521 units; "$11,111.11"
-   is 3979. At --fs-32 that is an 81px swing, a quarter of a 326px panel, on
-   every tick (INTAKE 7.3). A hero figure in Orbitron is not a style choice,
-   it is a defect. The military voice in this panel comes from the header and
-   the tracking, not from the number.
-
-   There is no data-len stepping. One size. The mock dropped 40u to 36u when
-   the string passed ten characters, which is 29.3px - 18% off both --fs-24
-   and --fs-32, and it was triggered by string length, so a currency symbol
-   silently resized the hero (INTAKE 4.2). Type size is never a function of
-   content. If the string overflows, the formatter compacts it.
-   ========================================================================== */
-
-.readout {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-1);
-  min-width: 0;
-}
-
-.readout__label {
-  font-family: var(--font-core);
-  font-size: var(--fs-9);
-  font-weight: 500;
-  letter-spacing: var(--tr-caps);
-  text-transform: uppercase;
-  color: var(--fg-3);
-  line-height: 1;
-}
-
-.readout__value {
-  font-family: var(--font-mono);
-  font-size: var(--fs-32);
-  font-weight: 500;
-  font-variant-numeric: tabular-nums slashed-zero;
-  letter-spacing: -0.01em;
-  color: var(--fg-1);
-  line-height: 1;
-  /* the flash tints the box, so the box needs a hair of its own air or the
-     tint stops 1px from the glyph and reads as a smudge */
-  display: inline-block;
-  align-self: flex-start;
-  padding: 0 2px;
-  margin: 0 -2px;
-}
-
-/* the account is not a delta, so it is not green. Blue owns "this is the
-   instrument reading", and it is the only place blue touches a figure. */
-.readout--accent .readout__value { color: var(--blue); }
-
-/* --- flash --------------------------------------------------------------
-   A tint that decays, not a glow (DECISIONS 9 as amended). text-shadow was
-   the mock's medium: legible on a 32px hero, a smear on an 11px cell, and
-   glow outside the three permitted states. The keyframes are shared with
-   the table cell flash - one medium, one duration, one name.
-   ---------------------------------------------------------------------- */
-.readout__value.is-flash-up   { animation: aeon-flash-up var(--dur-4) var(--ease-out); }
-.readout__value.is-flash-down { animation: aeon-flash-down var(--dur-4) var(--ease-out); }
-
-/* --- sub-readouts -------------------------------------------------------
-   Three up, divided by the same hairline the panel uses. Each is a caption
-   and a figure, and the figure is one step below the hero so the hierarchy
-   survives being read in a glance order.
-   ---------------------------------------------------------------------- */
-.readout__row {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
-  gap: var(--bd);
-  background: var(--line);
-  border-top: var(--bd) solid var(--line);
-  margin-top: var(--sp-2);
-}
-
-.readout__sub {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-1);
-  min-width: 0;
-  padding: var(--sp-2) var(--sp-3) 0 0;
-  background: var(--s-0);
-}
-
-.readout__k {
-  font-family: var(--font-core);
-  font-size: var(--fs-9);
-  font-weight: 500;
-  letter-spacing: var(--tr-caps);
-  text-transform: uppercase;
-  color: var(--fg-3);
-  line-height: 1;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.readout__v {
-  font-family: var(--font-mono);
-  font-size: var(--fs-15);
-  font-weight: 500;
-  font-variant-numeric: tabular-nums slashed-zero;
-  letter-spacing: 0;
-  color: var(--fg-1);
-  line-height: 1.1;
-  white-space: nowrap;
-}
-
-.readout__v--up   { color: var(--green); }
-.readout__v--down { color: var(--red); }
-
-/* --- a sub-fact that is a proportion ------------------------------------
-   A ratio with a bar next to it is read in one glance; the same ratio as a
-   number is read in two. The bar is the kit's own meter, so it already
-   carries --blue and the transition, and it stretches because .meter is
-   flex: 1 1 auto.
-   ---------------------------------------------------------------------- */
-.readout__meter {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-3);
-}
-.readout__meter .readout__k { flex: 0 0 auto; }
-/* the value in a meter row is a qualifier, not a reading: one step down from
-   the sub-readout figure so it does not compete with the row above it */
-.readout__meter .readout__v { font-size: var(--fs-11); }
 /* --- stat-row.css --- */
 /* ==========================================================================
    AEON COMPONENT UI KIT / components / stat-row
@@ -3284,290 +3271,6 @@ hr { border: 0; border-top: var(--bd) solid var(--line); margin: 0; }
   justify-content: flex-end;
 }
 .exp-cell .meter { width: 26px; flex: 0 0 auto; }
-/* --- cmdpad.css --- */
-/* ==========================================================================
-   AEON COMPONENT UI KIT / patterns / cmdpad
-   The command pad: the one surface in this kit where a mis-click costs money.
-   Everything else is read; this is the part you press.
-
-   Grid: size / side / presets / commit. Four bands, top to bottom, in the
-   order the hand moves - choose how much, choose which way, constrain it,
-   then commit. No band may be reordered, and none of them scrolls.
-
-   What the mock gets right and is kept verbatim:
-
-   1. A LOGARITHMIC lot slider. 0.01 to 10 over 1000 positions, snapping to
-      0.01 below one lot and 0.1 above. Linear would spend 90% of the travel
-      between 1 and 10 and give 0.05 lots a single pixel; position size is
-      perceived in ratios, so the control is built in ratios.
-
-   2. Arrow keys step ONE LOT, not one slider position. One position is
-      0.0009 lots at the bottom of the scale - a key that does nothing. The
-      handler is in cmdpad.js, because this cannot be expressed in CSS.
-
-   3. A pre-trade rejection, not a post-trade error. The size is checked
-      against the notional cap and the free margin before the button is
-      armed, the field goes aria-invalid, and the reason is printed where
-      the number is. An order that will be refused should not be pressable.
-
-   4. Prices on the side buttons, with the lot. The operator must never have
-      to look away from the button they are about to press to check what it
-      will send.
-
-   THE BLOCK IS .cmdpad, NOT .ticket. `.ticket` is already a component - the
-   manual order ticket in views 01 and 06, defined in ladder.css - and a second
-   block with the same name is not a variant, it is a collision: the first
-   draft of this file restyled that ticket from 201px to 231px in a view it was
-   never meant to touch. The pattern is an order ticket; the block is the
-   command pad, which is what the panel is called.
-
-   Three things changed from the mock, all of them documented decisions:
-
-   - The P&L filter row (ALL / PROFIT / LOSS) is gone (C8). A view filter
-     silently changed what CLOSE ALL closed; a filter is not an order
-     parameter, and a destructive button whose scope depends on a control
-     two rows above it is the exact failure DECISIONS 15 was written for.
-   - CLOSE ALL is armed: two steps, three seconds, and the count and P&L of
-     the affected set printed on the button itself.
-   - The range fill is --blue-dim and the thumb --blue-hi. The mock used
-     #821800 and #FF3000: orange and red-orange doing interaction, which is
-     a third accent on a control and a hue that already means "degraded".
-   ========================================================================== */
-
-.cmdpad {
-  display: grid;
-  gap: var(--sp-3);
-  padding: var(--sp-3);
-  min-width: 0;
-}
-
-/* --- size --------------------------------------------------------------- */
-.cmdpad__size {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-2);
-  min-width: 0;
-}
-
-.cmdpad__size-hd {
-  display: flex;
-  align-items: baseline;
-  gap: var(--sp-2);
-}
-
-/* the figure the whole band exists for: 18px, tabular, mono. Not command
-   type - a lot size is a measurement, and Orbitron's digits would move it
-   by 2.1x per character. */
-.cmdpad__lots {
-  display: flex;
-  align-items: baseline;
-  gap: 3px;
-}
-.cmdpad__lots b {
-  font-family: var(--font-mono);
-  font-size: var(--fs-18);
-  font-weight: 500;
-  font-variant-numeric: tabular-nums slashed-zero;
-  letter-spacing: 0;
-  color: var(--fg-1);
-  line-height: 1;
-}
-.cmdpad__lots i {
-  font-style: normal;
-  font-family: var(--font-core);
-  font-size: var(--fs-9);
-  font-weight: 500;
-  letter-spacing: var(--tr-caps);
-  text-transform: uppercase;
-  color: var(--fg-3);
-}
-
-/* --- the scale ----------------------------------------------------------
-   The fill is a separate 2px element behind the input, not a gradient on the
-   track: DECISIONS 10 permits a gradient in exactly four places and a
-   progress bar is not one of them. A solid --blue-dim rule with a --blue
-   leading edge is also simply more legible at 2px.
-   ---------------------------------------------------------------------- */
-.cmdpad__scale {
-  position: relative;
-  display: flex;
-  align-items: center;
-  height: 14px;
-}
-
-.cmdpad__fill {
-  position: absolute;
-  left: 0;
-  top: 50%;
-  width: var(--p, 0%);
-  height: 2px;
-  margin-top: -1px;
-  /* --blue-dim is 14% alpha: correct as a wash behind text, invisible as a
-     2px rule. The fill is the same hue at a strength that can be seen. */
-  background: var(--blue);
-  opacity: 0.45;
-  pointer-events: none;
-}
-
-.cmdpad__range {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  margin: 0;
-}
-/* the kit's .range paints its own track; here the fill is the track */
-.cmdpad__range::-webkit-slider-runnable-track { height: 2px; background: transparent; }
-.cmdpad__range::-webkit-slider-thumb {
-  width: 8px; height: 12px;
-  margin-top: -5px;
-  background: var(--blue-hi);
-}
-.cmdpad__range::-moz-range-track { height: 2px; background: transparent; }
-.cmdpad__range::-moz-range-thumb {
-  width: 8px; height: 12px;
-  border: 0;
-  background: var(--blue-hi);
-}
-.cmdpad__range:focus-visible {
-  outline: var(--bd) solid var(--gold);
-  outline-offset: 3px;
-  box-shadow: var(--glow-focus);
-}
-
-/* 0.01 · 0.1 · 1 · 10 are evenly spaced because the scale is exactly three
-   decades. If the range ever changes, these labels move with it or they lie. */
-.cmdpad__ticks {
-  display: flex;
-  justify-content: space-between;
-  font-family: var(--font-mono);
-  font-size: var(--fs-9);
-  color: var(--fg-4);
-  letter-spacing: 0.04em;
-}
-
-/* --- side ---------------------------------------------------------------
-   Two targets, each holding a verb and the exact order it will send. The
-   divider is the container showing through a 1px gap, so there is one line
-   between them and none anywhere else.
-   ---------------------------------------------------------------------- */
-.cmdpad__side {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--bd);
-  background: var(--line);
-  border: var(--bd) solid var(--line-2);
-}
-
-.cmdpad__b {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  height: calc(var(--ctl-h-lg) * 2);
-  padding: 0 var(--sp-2);
-  background: var(--s-1);
-  border: 0;
-  color: var(--fg-2);
-  transition:
-    background var(--dur-2) var(--ease-out),
-    color var(--dur-2) var(--ease-out),
-    box-shadow var(--dur-2) var(--ease-out);
-}
-.cmdpad__b:hover { background: var(--s-2); color: var(--fg-1); }
-
-.cmdpad__b .t-cmd { line-height: 1; }
-
-.cmdpad__px {
-  font-family: var(--font-mono);
-  font-size: var(--fs-10);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0;
-  color: var(--fg-2);
-  white-space: nowrap;
-}
-
-/* selected: the fill says which side is live, the 2px underline repeats it
-   without hue (the .seg idiom), and the verb takes the side colour. */
-.cmdpad__b[aria-pressed="true"] {
-  background: var(--s-2);
-  box-shadow: inset 0 -2px 0 var(--fg-3);
-}
-.cmdpad__b--buy[aria-pressed="true"] {
-  background: var(--green-dim);
-  box-shadow: inset 0 -2px 0 var(--green);
-}
-.cmdpad__b--buy[aria-pressed="true"] .t-cmd { color: var(--green); }
-.cmdpad__b--sell[aria-pressed="true"] {
-  background: var(--red-dim);
-  box-shadow: inset 0 -2px 0 var(--red);
-}
-.cmdpad__b--sell[aria-pressed="true"] .t-cmd { color: var(--red); }
-
-.cmdpad__b:disabled {
-  opacity: 0.34;
-  pointer-events: none;
-}
-
-/* --- presets ------------------------------------------------------------
-   Three selects, on the kit's form contract. Nothing bespoke: a select that
-   looks different here than in a settings panel is a second vocabulary for
-   the same control.
-   ---------------------------------------------------------------------- */
-
-/* --- rejection ----------------------------------------------------------
-   The reason replaces the scale labels rather than pushing the layout down:
-   one line out, one line in, and the ticket does not resize when an order is
-   refused. It is a live region, so a screen reader hears the refusal once
-   instead of on every tick of the slider.
-   ---------------------------------------------------------------------- */
-.cmdpad--reject .cmdpad__ticks { display: none; }
-
-.cmdpad__err {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--sp-2);
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: var(--fs-9);
-  line-height: 1.35;
-  color: var(--red);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-/* display:flex would otherwise beat the [hidden] attribute */
-.cmdpad__err[hidden] { display: none; }
-
-.cmdpad--reject .cmdpad__fill {
-  background: var(--red);
-  opacity: 0.55;
-}
-
-/* --- commit -------------------------------------------------------------
-   Three actions, one of them destructive, sharing hairlines as a group. The
-   row is the last thing in the panel because it is the last thing you do.
-   ---------------------------------------------------------------------- */
-.cmdpad__commit .btn { height: var(--ctl-h-lg); }
-
-/* Armed: the row collapses to the single confirmation. CLOSE BUY and CLOSE
-   SELL step out of the way so the only target left on screen is the one you
-   meant, carrying the count and the P&L of what it will close. The glow is
-   the panel's (.panel--armed) - one halo per armed moment, not two 20px
-   apart, which is what happens when a button and its container both glow. */
-.cmdpad__commit.is-arming > .btn:not(.is-armed) { display: none; }
-.cmdpad__commit.is-arming > .btn.is-armed {
-  flex: 1 1 auto;
-  border-right-width: var(--bd);
-}
-
-.cmdpad__commit .btn.is-armed {
-  background: var(--red);
-  border-color: var(--red);
-  color: var(--fg-inv);
-  font-weight: 700;
-  letter-spacing: 0.10em;
-}
 /* --- ladder.css --- */
 /* ==========================================================================
    AEON COMPONENT UI KIT / patterns / depth ladder
@@ -3695,6 +3398,636 @@ hr { border: 0; border-top: var(--bd) solid var(--line); margin: 0; }
   border-top: var(--bd) solid var(--line-2);
   background: var(--s-1);
 }
+/* --- ops.css --- */
+/* ==========================================================================
+   AEON COMPONENT UI KIT / patterns / ops
+   v0.6.0 — the operational workspace: four modules that never appear apart.
+
+   Why one file and not four components. These blocks are not general: the
+   account tile is not used anywhere but here, the P&L summary is this
+   composition's centre of gravity, and the command pad's left/right split only
+   makes sense beside them. A component earns its own file when something else
+   can use it. Nothing else uses these.
+
+   WHAT MAKES THIS NOT A SAAS DASHBOARD:
+     - no header band on any module. A title sits inside the body where the
+       content needs it, not in a 40px strip that every panel pays for.
+     - modules are separated by 1px rules and by span, not by gaps and shadows.
+     - the composition is asymmetric on purpose: 3 / 8 / 8 / 5 of 24.
+     - every distance is a multiple of --u, so the whole wall breathes with the
+       viewport instead of stepping between density presets.
+   ========================================================================== */
+
+.mod {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--void);
+  border: var(--bd) solid var(--line);
+}
+
+/* module index: a tab in the corner, drawn from rules, not from a shadow.
+   Not decoration - it is how an operator says "module 03" instead of "the one
+   with the lot slider", and it makes the top-right of the wall a column. */
+.mod::before {
+  content: attr(data-mod);
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 2;
+  padding: calc(var(--u) * 4) calc(var(--u) * 7);
+  border-left: var(--bd) solid var(--line);
+  border-bottom: var(--bd) solid var(--line);
+  background: var(--void);
+  font-family: var(--font-mono);
+  font-size: var(--fs-8);
+  line-height: 1;
+  letter-spacing: 0.08em;
+  color: var(--fg-4);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   01 · ACCOUNT
+   Five facts, and the hero is the one the operator watches. Orbitron inside a
+   fixed-width block: the slot holds the width, the digits move inside it.
+   ========================================================================== */
+.acct {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: calc(var(--u) * 18);
+  padding: calc(var(--u) * 18) calc(var(--u) * 21);
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.acct__label {
+  font-family: var(--font-core);
+  font-size: calc(var(--u) * 16);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  color: var(--fg-2);
+  text-transform: uppercase;
+}
+
+.acct__fig {
+  display: block;
+  width: 100%;
+  height: calc(var(--u) * 48);
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: calc(var(--u) * 44);
+  letter-spacing: -0.02em;
+  line-height: calc(var(--u) * 48);
+  color: var(--blue);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.acct__row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(var(--u) * 10);
+  border-top: var(--bd) solid var(--line);
+  padding-top: calc(var(--u) * 10);
+}
+
+.acct__k {
+  display: block;
+  font-family: var(--font-core);
+  font-size: calc(var(--u) * 12);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: var(--fg-3);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.acct__v {
+  display: block;
+  margin-top: calc(var(--u) * 7);
+  font-family: var(--font-mono);
+  font-size: calc(var(--u) * 17);
+  line-height: 1;
+  color: var(--fg-1);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   02 · P&L SUMMARY
+   The centre of gravity, and the only block in the kit with three different
+   row densities on purpose: 3 cells, 3 inline pairs, 4 cells, then a bar of
+   five parameter items. The 0.62 middle row is what stops the grid reading as
+   a table - uniform rows are what "stiff" looks like.
+   ========================================================================== */
+.pnl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.pnl__rail {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: calc(var(--u) * 14);
+  padding: calc(var(--u) * 14) calc(var(--u) * 18);
+}
+
+.pnl__title {
+  font-family: var(--font-core);
+  font-size: calc(var(--u) * 17);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  color: var(--fg-2);
+  text-transform: uppercase;
+}
+
+.pnl__pers {
+  display: grid;
+  grid-template-columns: repeat(3, max-content);
+  justify-content: space-between;
+  gap: calc(var(--u) * 8);
+}
+
+.pnl__per i {
+  display: block;
+  font-family: var(--font-core);
+  font-style: normal;
+  font-size: calc(var(--u) * 13);
+  line-height: 1;
+  color: var(--fg-3);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.pnl__per b {
+  display: block;
+  margin-top: calc(var(--u) * 7);
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: calc(var(--u) * 19);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.pnl__grid {
+  display: grid;
+  /* the 1 : 0.62 : 1 ratio, as numbers rather than fr: a ratio expressed in
+     fr collapses when the container height is indefinite, and this grid is
+     always inside an auto-height module. */
+  grid-template-rows: calc(var(--u) * 60) calc(var(--u) * 36) calc(var(--u) * 60);
+  min-width: calc(var(--u) * 482);
+  border-left: var(--bd) solid var(--line);
+}
+
+.pnl__r { display: grid; border-bottom: var(--bd) solid var(--line); }
+.pnl__r:last-child { border-bottom: 0; }
+.pnl__r--a,
+.pnl__r--b { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) calc(var(--u) * 120); }
+.pnl__r--c { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) calc(var(--u) * 122); }
+
+.pnl__c {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: calc(var(--u) * 6);
+  padding: calc(var(--u) * 8) calc(var(--u) * 12);
+  border-left: var(--bd) solid var(--line);
+  min-width: 0;
+}
+.pnl__c:first-child { border-left: 0; }
+
+/* VALUE OUTRANKS ITS CAPTION. The mock has this the other way round in the
+   cells - label #fff, value #9a9aa2 - while the bar under it has the value
+   brighter. One of the two is a mistake; the bar is the one that reads, so the
+   cells follow the bar. Flipping it back is one declaration. */
+.pnl__c i {
+  font-family: var(--font-core);
+  font-style: normal;
+  font-size: calc(var(--u) * 12);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  color: var(--fg-3);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.pnl__c b {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: calc(var(--u) * 16);
+  line-height: 1;
+  color: var(--fg-1);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* row b: an inline pair, one line, no stack - the middle density */
+.pnl__tw {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--u) * 6);
+  padding: 0 calc(var(--u) * 12);
+  border-left: var(--bd) solid var(--line);
+  font-family: var(--font-core);
+  font-size: calc(var(--u) * 12);
+  letter-spacing: 0.08em;
+  color: var(--fg-3);
+  text-transform: uppercase;
+  white-space: nowrap;
+  min-width: 0;
+}
+.pnl__tw:first-child { border-left: 0; }
+.pnl__tw b {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: calc(var(--u) * 15);
+  color: var(--fg-1);
+}
+
+/* the parameter bar: five items, icon + label + value */
+.pnl__bar {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: calc(var(--u) * 140) repeat(3, minmax(0, 1fr)) calc(var(--u) * 140);
+  border-top: var(--bd) solid var(--line);
+}
+
+.pnl__it {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--u) * 9);
+  padding: calc(var(--u) * 9) calc(var(--u) * 6);
+  border-left: var(--bd) solid var(--line);
+  min-width: 0;
+}
+.pnl__it:first-child { border-left: 0; }
+
+.pnl__it svg {
+  width: calc(var(--u) * 20);
+  height: calc(var(--u) * 20);
+  flex: none;
+  fill: none;
+  stroke: var(--fg-2);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pnl__it i {
+  display: block;
+  font-family: var(--font-core);
+  font-style: normal;
+  font-size: calc(var(--u) * 12);
+  line-height: 1;
+  color: var(--fg-3);
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.pnl__it b {
+  display: block;
+  margin-top: calc(var(--u) * 5);
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: calc(var(--u) * 15);
+  line-height: 1;
+  color: var(--fg-1);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   03 · TIMEFRAME STRIP
+   Ten tabs, one selected. Lime, because a timeframe is a PARAMETER - a value
+   you set before acting - and the mock's red here would have spent the
+   destructive hue on a control that destroys nothing.
+   ========================================================================== */
+.tfstrip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(var(--u) * 8) calc(var(--u) * 12);
+}
+
+.tfstrip__b {
+  height: calc(var(--u) * 30);
+  padding: 0 calc(var(--u) * 8);
+  border: var(--bd) solid transparent;
+  border-radius: 0;
+  background: transparent;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(var(--u) * 13);
+  letter-spacing: 0.02em;
+  color: var(--fg-4);
+  cursor: pointer;
+  transition: color var(--dur-1) var(--ease-out);
+}
+.tfstrip__b:hover { color: var(--fg-2); }
+.tfstrip__b[aria-selected="true"] {
+  background: var(--lime-dim);
+  border-color: var(--lime-bd);
+  color: var(--lime);
+}
+
+/* ==========================================================================
+   04 · COMMAND PAD
+   Left column: what you are setting. Right column: what you are sending.
+   Two columns, not four bands - the hand reads down one side and commits on
+   the other, and the eye never has to cross the panel to find the button.
+   ========================================================================== */
+.cmd {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-rows: auto auto auto;
+  align-content: space-between;
+  gap: calc(var(--u) * 14) calc(var(--u) * 22);
+  padding: calc(var(--u) * 16) calc(var(--u) * 18);
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.cmd__hd { display: flex; align-items: center; gap: calc(var(--u) * 12); min-width: 0; }
+
+.cmd__mode {
+  padding: calc(var(--u) * 8) calc(var(--u) * 15);
+  border: var(--bd) solid var(--amber);
+  color: var(--amber);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: calc(var(--u) * 14);
+  letter-spacing: 0.04em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.cmd__bar { align-self: stretch; width: 1px; background: var(--amber); }
+
+.cmd__t {
+  font-family: var(--font-core);
+  font-size: calc(var(--u) * 14);
+  letter-spacing: 0.03em;
+  line-height: 1;
+  color: var(--fg-1);
+  white-space: nowrap;
+}
+.cmd__t small {
+  display: block;
+  margin-top: calc(var(--u) * 6);
+  font-size: calc(var(--u) * 12);
+  color: var(--fg-3);
+  letter-spacing: 0.08em;
+}
+
+.cmd__lotrow { display: flex; align-items: center; gap: calc(var(--u) * 14); }
+
+.cmd__lotlbl {
+  font-family: var(--font-core);
+  font-size: calc(var(--u) * 13);
+  letter-spacing: 0.08em;
+  color: var(--fg-3);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* The rail is a rule, not a fill: on #000 a black track is invisible, so the
+   track is the line colour and the fill is the parameter hue. No gradient -
+   the fill is a separate 2px element, per the surface law. */
+.cmd__range {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: calc(var(--u) * 32);
+  display: flex;
+  align-items: center;
+}
+.cmd__range::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  height: calc(var(--u) * 4);
+  background: var(--line-2);
+}
+.cmd__fill {
+  position: absolute;
+  left: 0;
+  height: calc(var(--u) * 4);
+  width: var(--p, 26%);
+  background: var(--lime);
+  pointer-events: none;
+}
+.cmd__range input[type="range"] {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+.cmd__range input[type="range"]::-webkit-slider-runnable-track {
+  height: calc(var(--u) * 4);
+  background: transparent;
+  border: 0;
+}
+.cmd__range input[type="range"]::-moz-range-track {
+  height: calc(var(--u) * 4);
+  background: transparent;
+  border: 0;
+}
+.cmd__range input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: calc(var(--u) * 6);
+  height: calc(var(--u) * 14);
+  margin-top: calc(var(--u) * -5);
+  border: 0;
+  border-radius: 0;
+  background: var(--lime);
+}
+.cmd__range input[type="range"]::-moz-range-thumb {
+  width: calc(var(--u) * 6);
+  height: calc(var(--u) * 14);
+  border: 0;
+  border-radius: 0;
+  background: var(--lime);
+}
+.cmd__range input[type="range"]:focus-visible { outline: none; }
+.cmd__range input[type="range"]:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+.cmd__range input[type="range"]:focus-visible::-moz-range-thumb {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.cmd__lotv {
+  font-family: var(--font-mono);
+  font-size: calc(var(--u) * 15);
+  line-height: 1;
+  color: var(--fg-1);
+  min-width: calc(var(--u) * 46);
+  text-align: right;
+}
+
+.cmd__filters {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr 1fr;
+  gap: calc(var(--u) * 6);
+  align-self: start;
+}
+.cmd__filters .btn { height: calc(var(--u) * 34); font-size: calc(var(--u) * 13); }
+
+.cmd__exec {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(var(--u) * 76) minmax(0, 1fr);
+  gap: calc(var(--u) * 6);
+}
+
+.cmd__mid { display: flex; flex-direction: column; gap: calc(var(--u) * 6); }
+
+.cmd__swap {
+  text-align: center;
+  font-family: var(--font-core);
+  font-size: calc(var(--u) * 10);
+  letter-spacing: 0.02em;
+  color: var(--fg-4);
+  padding-top: calc(var(--u) * 3);
+  white-space: nowrap;
+}
+
+.cmd__tpsl { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 4); }
+.cmd__tpsl .btn { height: auto; font-size: calc(var(--u) * 12); padding: 0 2px; }
+
+.cmd__params {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr 1fr;
+  gap: calc(var(--u) * 8);
+  align-self: end;
+}
+
+.cmd__cap {
+  display: block;
+  margin-bottom: calc(var(--u) * 5);
+  font-family: var(--font-core);
+  font-size: calc(var(--u) * 12);
+  letter-spacing: 0.08em;
+  color: var(--fg-3);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.sel { position: relative; height: calc(var(--u) * 34); }
+.sel select {
+  width: 100%;
+  height: 100%;
+  padding: 0 calc(var(--u) * 10);
+  border: var(--bd) solid var(--line-2);
+  border-radius: 0;
+  background: var(--void);
+  color: var(--lime);
+  font-family: var(--font-core);
+  font-size: calc(var(--u) * 14);
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+.sel select:hover { border-color: var(--lime-bd); }
+.sel select:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.sel::after {
+  content: "";
+  position: absolute;
+  right: calc(var(--u) * 10);
+  top: 50%;
+  margin-top: -2px;
+  width: 0; height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid var(--lime);
+  pointer-events: none;
+}
+
+.cmd__close {
+  display: grid;
+  grid-template-columns: 1fr calc(var(--u) * 76) 1fr;
+  gap: calc(var(--u) * 6);
+  align-self: end;
+}
+.cmd__close .btn { height: calc(var(--u) * 38); font-size: calc(var(--u) * 13); }
+
+/* the one solid block in the workspace appears only when it is armed */
+.cmd__close .btn--commit { display: none; }
+.cmd__close.is-armed .btn--commit { display: flex; grid-column: 1 / -1; }
+.cmd__close.is-armed .btn:not(.btn--commit) { display: none; }
+
+/* ==========================================================================
+   TELEMETRY LOG - preview only, four rows, never sizes the wall
+   ========================================================================== */
+.opslog {
+  display: flex;
+  flex-direction: column;
+  height: calc(6.4em + 18px);
+  min-height: calc(6.4em + 18px);
+  overflow: hidden;
+  padding: 8px 12px;
+  background: var(--void);
+  border: var(--bd) solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--fg-3);
+}
+.opslog__line {
+  flex: 0 0 1.6em;
+  height: 1.6em;
+  min-width: 0;
+  overflow: hidden;
+  line-height: 1.6;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   REFLOW — below 1920 the wall changes shape, it does not shrink.
+   Eight columns: account and P&L on the first row, command pad and the side
+   rail on the second. A fluid scale cannot reflow, and pretending otherwise
+   is how a dense interface becomes an unreadable one at 1440.
+   ========================================================================== */
+.mod--side {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 12);
+  min-width: 0;
+}
+
+@media (max-width: 2159px) {
+  /* two classes, so these beat the .c-N span utility that shell.css loads
+     after this file. A one-class selector here would lose the cascade and the
+     wall would keep its 24-column spans at 1440. */
+  .workspace .mod--acct { grid-column: span 8; }
+  .workspace .mod--pnl  { grid-column: span 16; }
+  .workspace .mod--cmd  { grid-column: span 16; }
+  .workspace .mod--side { grid-column: span 8; }
+}
 /* --- shell.css --- */
 /* ==========================================================================
    AEON COMPONENT UI KIT / patterns / shell
@@ -3720,7 +4053,7 @@ hr { border: 0; border-top: var(--bd) solid var(--line); margin: 0; }
    and :focus-within on every panel in the grid. A strip has no states, so
    its edge can live here. */
 .workspace > .strip {
-  box-shadow: inset 0 0 0 1px var(--line);
+  border: var(--bd) solid var(--line);
 }
 
 /* Gutter 1 = the v0.1 welded look: the gap IS the line, panels carry no edge. */
@@ -3819,9 +4152,10 @@ body[data-view="redesign"]   [data-v]:not([data-v~="redesign"]) {
 .sw:hover { background: var(--s-1); }
 .sw-chip {
   height: 26px;
-  /* the darkest steps are almost the page colour; without a visible edge
-     they read as an empty cell instead of a swatch */
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  /* #000 is the page. A swatch of #000 with no edge is not a swatch, it is a
+     hole - so this one carries a border, which is also what the surface law
+     says a boundary is. */
+  border: var(--bd) solid var(--line-2);
 }
 .sw-info {
   padding: 3px var(--sp-2) 4px;

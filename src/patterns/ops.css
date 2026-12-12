@@ -1,0 +1,629 @@
+/* ==========================================================================
+   AEON COMPONENT UI KIT / patterns / ops
+   v0.6.0 — the operational workspace: four modules that never appear apart.
+
+   Why one file and not four components. These blocks are not general: the
+   account tile is not used anywhere but here, the P&L summary is this
+   composition's centre of gravity, and the command pad's left/right split only
+   makes sense beside them. A component earns its own file when something else
+   can use it. Nothing else uses these.
+
+   WHAT MAKES THIS NOT A SAAS DASHBOARD:
+     - no header band on any module. A title sits inside the body where the
+       content needs it, not in a 40px strip that every panel pays for.
+     - modules are separated by 1px rules and by span, not by gaps and shadows.
+     - the composition is asymmetric on purpose: 3 / 8 / 8 / 5 of 24.
+     - every distance is a multiple of --u, so the whole wall breathes with the
+       viewport instead of stepping between density presets.
+   ========================================================================== */
+
+.mod {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--void);
+  border: var(--bd) solid var(--line);
+}
+
+/* module index: a tab in the corner, drawn from rules, not from a shadow.
+   Not decoration - it is how an operator says "module 03" instead of "the one
+   with the lot slider", and it makes the top-right of the wall a column. */
+.mod::before {
+  content: attr(data-mod);
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 2;
+  padding: calc(var(--u) * 4) calc(var(--u) * 7);
+  border-left: var(--bd) solid var(--line);
+  border-bottom: var(--bd) solid var(--line);
+  background: var(--void);
+  font-family: var(--font-mono);
+  font-size: var(--fs-8);
+  line-height: 1;
+  letter-spacing: 0.08em;
+  color: var(--fg-4);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   01 · ACCOUNT
+   Five facts, and the hero is the one the operator watches. Orbitron inside a
+   fixed-width block: the slot holds the width, the digits move inside it.
+   ========================================================================== */
+.acct {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: calc(var(--u) * 18);
+  padding: calc(var(--u) * 18) calc(var(--u) * 21);
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.acct__label {
+  font-family: var(--font-core);
+  font-size: calc(var(--u) * 16);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  color: var(--fg-2);
+  text-transform: uppercase;
+}
+
+.acct__fig {
+  display: block;
+  width: 100%;
+  height: calc(var(--u) * 48);
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: calc(var(--u) * 44);
+  letter-spacing: -0.02em;
+  line-height: calc(var(--u) * 48);
+  color: var(--blue);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.acct__row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(var(--u) * 10);
+  border-top: var(--bd) solid var(--line);
+  padding-top: calc(var(--u) * 10);
+}
+
+.acct__k {
+  display: block;
+  font-family: var(--font-core);
+  font-size: calc(var(--u) * 12);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: var(--fg-3);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.acct__v {
+  display: block;
+  margin-top: calc(var(--u) * 7);
+  font-family: var(--font-mono);
+  font-size: calc(var(--u) * 17);
+  line-height: 1;
+  color: var(--fg-1);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   02 · P&L SUMMARY
+   The centre of gravity, and the only block in the kit with three different
+   row densities on purpose: 3 cells, 3 inline pairs, 4 cells, then a bar of
+   five parameter items. The 0.62 middle row is what stops the grid reading as
+   a table - uniform rows are what "stiff" looks like.
+   ========================================================================== */
+.pnl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.pnl__rail {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: calc(var(--u) * 14);
+  padding: calc(var(--u) * 14) calc(var(--u) * 18);
+}
+
+.pnl__title {
+  font-family: var(--font-core);
+  font-size: calc(var(--u) * 17);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  color: var(--fg-2);
+  text-transform: uppercase;
+}
+
+.pnl__pers {
+  display: grid;
+  grid-template-columns: repeat(3, max-content);
+  justify-content: space-between;
+  gap: calc(var(--u) * 8);
+}
+
+.pnl__per i {
+  display: block;
+  font-family: var(--font-core);
+  font-style: normal;
+  font-size: calc(var(--u) * 13);
+  line-height: 1;
+  color: var(--fg-3);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.pnl__per b {
+  display: block;
+  margin-top: calc(var(--u) * 7);
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: calc(var(--u) * 19);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.pnl__grid {
+  display: grid;
+  /* the 1 : 0.62 : 1 ratio, as numbers rather than fr: a ratio expressed in
+     fr collapses when the container height is indefinite, and this grid is
+     always inside an auto-height module. */
+  grid-template-rows: calc(var(--u) * 60) calc(var(--u) * 36) calc(var(--u) * 60);
+  min-width: calc(var(--u) * 482);
+  border-left: var(--bd) solid var(--line);
+}
+
+.pnl__r { display: grid; border-bottom: var(--bd) solid var(--line); }
+.pnl__r:last-child { border-bottom: 0; }
+.pnl__r--a,
+.pnl__r--b { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) calc(var(--u) * 120); }
+.pnl__r--c { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) calc(var(--u) * 122); }
+
+.pnl__c {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: calc(var(--u) * 6);
+  padding: calc(var(--u) * 8) calc(var(--u) * 12);
+  border-left: var(--bd) solid var(--line);
+  min-width: 0;
+}
+.pnl__c:first-child { border-left: 0; }
+
+/* VALUE OUTRANKS ITS CAPTION. The mock has this the other way round in the
+   cells - label #fff, value #9a9aa2 - while the bar under it has the value
+   brighter. One of the two is a mistake; the bar is the one that reads, so the
+   cells follow the bar. Flipping it back is one declaration. */
+.pnl__c i {
+  font-family: var(--font-core);
+  font-style: normal;
+  font-size: calc(var(--u) * 12);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  color: var(--fg-3);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.pnl__c b {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: calc(var(--u) * 16);
+  line-height: 1;
+  color: var(--fg-1);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* row b: an inline pair, one line, no stack - the middle density */
+.pnl__tw {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--u) * 6);
+  padding: 0 calc(var(--u) * 12);
+  border-left: var(--bd) solid var(--line);
+  font-family: var(--font-core);
+  font-size: calc(var(--u) * 12);
+  letter-spacing: 0.08em;
+  color: var(--fg-3);
+  text-transform: uppercase;
+  white-space: nowrap;
+  min-width: 0;
+}
+.pnl__tw:first-child { border-left: 0; }
+.pnl__tw b {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: calc(var(--u) * 15);
+  color: var(--fg-1);
+}
+
+/* the parameter bar: five items, icon + label + value */
+.pnl__bar {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: calc(var(--u) * 140) repeat(3, minmax(0, 1fr)) calc(var(--u) * 140);
+  border-top: var(--bd) solid var(--line);
+}
+
+.pnl__it {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--u) * 9);
+  padding: calc(var(--u) * 9) calc(var(--u) * 6);
+  border-left: var(--bd) solid var(--line);
+  min-width: 0;
+}
+.pnl__it:first-child { border-left: 0; }
+
+.pnl__it svg {
+  width: calc(var(--u) * 20);
+  height: calc(var(--u) * 20);
+  flex: none;
+  fill: none;
+  stroke: var(--fg-2);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pnl__it i {
+  display: block;
+  font-family: var(--font-core);
+  font-style: normal;
+  font-size: calc(var(--u) * 12);
+  line-height: 1;
+  color: var(--fg-3);
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.pnl__it b {
+  display: block;
+  margin-top: calc(var(--u) * 5);
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: calc(var(--u) * 15);
+  line-height: 1;
+  color: var(--fg-1);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   03 · TIMEFRAME STRIP
+   Ten tabs, one selected. Lime, because a timeframe is a PARAMETER - a value
+   you set before acting - and the mock's red here would have spent the
+   destructive hue on a control that destroys nothing.
+   ========================================================================== */
+.tfstrip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(var(--u) * 8) calc(var(--u) * 12);
+}
+
+.tfstrip__b {
+  height: calc(var(--u) * 30);
+  padding: 0 calc(var(--u) * 8);
+  border: var(--bd) solid transparent;
+  border-radius: 0;
+  background: transparent;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(var(--u) * 13);
+  letter-spacing: 0.02em;
+  color: var(--fg-4);
+  cursor: pointer;
+  transition: color var(--dur-1) var(--ease-out);
+}
+.tfstrip__b:hover { color: var(--fg-2); }
+.tfstrip__b[aria-selected="true"] {
+  background: var(--lime-dim);
+  border-color: var(--lime-bd);
+  color: var(--lime);
+}
+
+/* ==========================================================================
+   04 · COMMAND PAD
+   Left column: what you are setting. Right column: what you are sending.
+   Two columns, not four bands - the hand reads down one side and commits on
+   the other, and the eye never has to cross the panel to find the button.
+   ========================================================================== */
+.cmd {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-rows: auto auto auto;
+  align-content: space-between;
+  gap: calc(var(--u) * 14) calc(var(--u) * 22);
+  padding: calc(var(--u) * 16) calc(var(--u) * 18);
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.cmd__hd { display: flex; align-items: center; gap: calc(var(--u) * 12); min-width: 0; }
+
+.cmd__mode {
+  padding: calc(var(--u) * 8) calc(var(--u) * 15);
+  border: var(--bd) solid var(--amber);
+  color: var(--amber);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: calc(var(--u) * 14);
+  letter-spacing: 0.04em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.cmd__bar { align-self: stretch; width: 1px; background: var(--amber); }
+
+.cmd__t {
+  font-family: var(--font-core);
+  font-size: calc(var(--u) * 14);
+  letter-spacing: 0.03em;
+  line-height: 1;
+  color: var(--fg-1);
+  white-space: nowrap;
+}
+.cmd__t small {
+  display: block;
+  margin-top: calc(var(--u) * 6);
+  font-size: calc(var(--u) * 12);
+  color: var(--fg-3);
+  letter-spacing: 0.08em;
+}
+
+.cmd__lotrow { display: flex; align-items: center; gap: calc(var(--u) * 14); }
+
+.cmd__lotlbl {
+  font-family: var(--font-core);
+  font-size: calc(var(--u) * 13);
+  letter-spacing: 0.08em;
+  color: var(--fg-3);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* The rail is a rule, not a fill: on #000 a black track is invisible, so the
+   track is the line colour and the fill is the parameter hue. No gradient -
+   the fill is a separate 2px element, per the surface law. */
+.cmd__range {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: calc(var(--u) * 32);
+  display: flex;
+  align-items: center;
+}
+.cmd__range::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  height: calc(var(--u) * 4);
+  background: var(--line-2);
+}
+.cmd__fill {
+  position: absolute;
+  left: 0;
+  height: calc(var(--u) * 4);
+  width: var(--p, 26%);
+  background: var(--lime);
+  pointer-events: none;
+}
+.cmd__range input[type="range"] {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+.cmd__range input[type="range"]::-webkit-slider-runnable-track {
+  height: calc(var(--u) * 4);
+  background: transparent;
+  border: 0;
+}
+.cmd__range input[type="range"]::-moz-range-track {
+  height: calc(var(--u) * 4);
+  background: transparent;
+  border: 0;
+}
+.cmd__range input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: calc(var(--u) * 6);
+  height: calc(var(--u) * 14);
+  margin-top: calc(var(--u) * -5);
+  border: 0;
+  border-radius: 0;
+  background: var(--lime);
+}
+.cmd__range input[type="range"]::-moz-range-thumb {
+  width: calc(var(--u) * 6);
+  height: calc(var(--u) * 14);
+  border: 0;
+  border-radius: 0;
+  background: var(--lime);
+}
+.cmd__range input[type="range"]:focus-visible { outline: none; }
+.cmd__range input[type="range"]:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+.cmd__range input[type="range"]:focus-visible::-moz-range-thumb {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.cmd__lotv {
+  font-family: var(--font-mono);
+  font-size: calc(var(--u) * 15);
+  line-height: 1;
+  color: var(--fg-1);
+  min-width: calc(var(--u) * 46);
+  text-align: right;
+}
+
+.cmd__filters {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr 1fr;
+  gap: calc(var(--u) * 6);
+  align-self: start;
+}
+.cmd__filters .btn { height: calc(var(--u) * 34); font-size: calc(var(--u) * 13); }
+
+.cmd__exec {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(var(--u) * 76) minmax(0, 1fr);
+  gap: calc(var(--u) * 6);
+}
+
+.cmd__mid { display: flex; flex-direction: column; gap: calc(var(--u) * 6); }
+
+.cmd__swap {
+  text-align: center;
+  font-family: var(--font-core);
+  font-size: calc(var(--u) * 10);
+  letter-spacing: 0.02em;
+  color: var(--fg-4);
+  padding-top: calc(var(--u) * 3);
+  white-space: nowrap;
+}
+
+.cmd__tpsl { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 4); }
+.cmd__tpsl .btn { height: auto; font-size: calc(var(--u) * 12); padding: 0 2px; }
+
+.cmd__params {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr 1fr;
+  gap: calc(var(--u) * 8);
+  align-self: end;
+}
+
+.cmd__cap {
+  display: block;
+  margin-bottom: calc(var(--u) * 5);
+  font-family: var(--font-core);
+  font-size: calc(var(--u) * 12);
+  letter-spacing: 0.08em;
+  color: var(--fg-3);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.sel { position: relative; height: calc(var(--u) * 34); }
+.sel select {
+  width: 100%;
+  height: 100%;
+  padding: 0 calc(var(--u) * 10);
+  border: var(--bd) solid var(--line-2);
+  border-radius: 0;
+  background: var(--void);
+  color: var(--lime);
+  font-family: var(--font-core);
+  font-size: calc(var(--u) * 14);
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+.sel select:hover { border-color: var(--lime-bd); }
+.sel select:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.sel::after {
+  content: "";
+  position: absolute;
+  right: calc(var(--u) * 10);
+  top: 50%;
+  margin-top: -2px;
+  width: 0; height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid var(--lime);
+  pointer-events: none;
+}
+
+.cmd__close {
+  display: grid;
+  grid-template-columns: 1fr calc(var(--u) * 76) 1fr;
+  gap: calc(var(--u) * 6);
+  align-self: end;
+}
+.cmd__close .btn { height: calc(var(--u) * 38); font-size: calc(var(--u) * 13); }
+
+/* the one solid block in the workspace appears only when it is armed */
+.cmd__close .btn--commit { display: none; }
+.cmd__close.is-armed .btn--commit { display: flex; grid-column: 1 / -1; }
+.cmd__close.is-armed .btn:not(.btn--commit) { display: none; }
+
+/* ==========================================================================
+   TELEMETRY LOG - preview only, four rows, never sizes the wall
+   ========================================================================== */
+.opslog {
+  display: flex;
+  flex-direction: column;
+  height: calc(6.4em + 18px);
+  min-height: calc(6.4em + 18px);
+  overflow: hidden;
+  padding: 8px 12px;
+  background: var(--void);
+  border: var(--bd) solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--fg-3);
+}
+.opslog__line {
+  flex: 0 0 1.6em;
+  height: 1.6em;
+  min-width: 0;
+  overflow: hidden;
+  line-height: 1.6;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   REFLOW — below 1920 the wall changes shape, it does not shrink.
+   Eight columns: account and P&L on the first row, command pad and the side
+   rail on the second. A fluid scale cannot reflow, and pretending otherwise
+   is how a dense interface becomes an unreadable one at 1440.
+   ========================================================================== */
+.mod--side {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 12);
+  min-width: 0;
+}
+
+@media (max-width: 2159px) {
+  /* two classes, so these beat the .c-N span utility that shell.css loads
+     after this file. A one-class selector here would lose the cascade and the
+     wall would keep its 24-column spans at 1440. */
+  .workspace .mod--acct { grid-column: span 8; }
+  .workspace .mod--pnl  { grid-column: span 16; }
+  .workspace .mod--cmd  { grid-column: span 16; }
+  .workspace .mod--side { grid-column: span 8; }
+}

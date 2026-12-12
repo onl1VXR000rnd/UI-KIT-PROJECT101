@@ -10,7 +10,7 @@
 <!-- ?v= is the content hash of src/, written by hand, checked by build.sh.
      It binds this markup to the stylesheet it was drawn against: if this
      document is new, the CSS it loads is new. Do not remove it. -->
-<link rel="stylesheet" href="dist/aeon.css?v=b32bfc99">
+<link rel="stylesheet" href="dist/aeon.css?v=fa0e6260">
 </head>
 
 <body data-view="console">
@@ -22,7 +22,7 @@
   <div class="brand">
     <span class="brand-mark" aria-hidden="true"></span>
     <span class="brand-name">AEON <span>/ UI</span></span>
-    <span class="brand-build">0.5.0</span>
+    <span class="brand-build">0.6.0</span>
   </div>
 
   <nav class="nav" aria-label="Primary">
@@ -928,236 +928,231 @@
     </div>
   </section>
 
-  <!-- ==================== v0.5.0 · P3 SPECIMENS ====================
-       Three new components, in the catalog rather than in view 06: view 06 is
-       the frame's acceptance target, not a home for new work. Each panel is
-       the component at its real size with real fixtures, so the specimen and
-       the composition cannot drift apart.
-       ============================================================== -->
+  <!-- ==================== v0.6.0 · THE OPERATIONAL WORKSPACE ====================
+       Four modules, 3 / 8 / 8 / 5 of 24. No header bands: a title lives inside
+       the body where the content needs it. Every element of the source mock is
+       present - the ledger is docs/MOCK-INVENTORY.md, 57 rows, and
+       preview/measure.py fails if one goes missing without a written reason.
+       ======================================================================= -->
 
-  <!-- ---------------- READOUT ---------------- -->
-  <section data-v="components" class="panel c-6" aria-label="Readout">
-    <div class="panel-hd">
-      <span class="panel-title">Account</span>
-      <span class="u-spacer"></span>
-      <span class="panel-meta">USD &middot; LIVE</span>
-      <div class="panel-actions">
-        <button class="btn btn--sm btn--ghost" data-readout-tick>TICK</button>
-      </div>
-    </div>
-    <div class="panel-bd panel-bd--pad panel-bd--spread">
-      <div class="readout readout--accent" data-readout>
-        <span class="readout__label">Balance</span>
-        <span class="readout__value num" data-readout-value>$100,802.46</span>
-      </div>
-      <div class="readout__row">
-        <div class="readout__sub">
-          <span class="readout__k">Equity</span>
-          <span class="readout__v num">101,924.46</span>
+  <!-- ---------------- 01 · ACCOUNT ---------------- -->
+  <section data-v="components" class="mod mod--acct c-3" data-mod="01" aria-label="Account">
+    <div class="acct">
+      <div class="acct__label">Balance</div>
+      <div class="acct__fig" data-acct="balance">$10,542.50</div>
+      <div class="acct__row">
+        <div>
+          <span class="acct__k">Equity</span>
+          <span class="acct__v" data-acct="equity">$10,612.30</span>
         </div>
-        <div class="readout__sub">
-          <span class="readout__k">Free margin</span>
-          <span class="readout__v num">100,394.46</span>
+        <div>
+          <span class="acct__k">Margin</span>
+          <span class="acct__v" data-acct="margin">$1,245.00</span>
         </div>
-        <div class="readout__sub">
-          <span class="readout__k">Floating</span>
-          <span class="readout__v num readout__v--up">+1,122.00</span>
+        <div>
+          <span class="acct__k">Free margin</span>
+          <span class="acct__v" data-acct="free">$9,367.30</span>
         </div>
-      </div>
-      <div class="readout__row">
-        <div class="readout__sub">
-          <span class="readout__k">Realized today</span>
-          <span class="readout__v num readout__v--up">+2,840.10</span>
-        </div>
-        <div class="readout__sub">
-          <span class="readout__k">Swap</span>
-          <span class="readout__v num readout__v--down">&minus;1.08</span>
-        </div>
-        <div class="readout__sub">
-          <span class="readout__k">PoR</span>
-          <span class="readout__v num">1.0111</span>
-        </div>
-      </div>
-      <div class="readout__meter">
-        <span class="readout__k">Gross exposure</span>
-        <span class="meter"><i style="--v:53%"></i></span>
-        <span class="readout__v num">4,240.00</span>
-      </div>
-    </div>
-    <div class="panel-ft">
-      <span>SYNC 14:32:07</span><span class="u-spacer"></span><span>OANDA</span>
-    </div>
-  </section>
-
-  <!-- ---------------- MATRIX ---------------- -->
-  <section data-v="components" class="panel c-10" aria-label="P&amp;L matrix">
-    <div class="panel-hd">
-      <span class="panel-title">P&amp;L summary</span>
-      <span class="u-spacer"></span>
-      <span class="panel-meta">10 TRADES</span>
-      <div class="panel-actions">
-        <span class="badge badge--mute">MTD</span>
-      </div>
-    </div>
-    <div class="panel-bd panel-bd--flush">
-      <div class="matrix">
-        <div class="matrix__cell matrix__cell--up">
-          <span class="matrix__k">Total P&amp;L</span>
-          <span class="matrix__v num"><i class="matrix__arw">&#9650;</i>+1,122.00</span>
-        </div>
-        <div class="matrix__cell">
-          <span class="matrix__k">Trades</span>
-          <span class="matrix__v num">10</span>
-        </div>
-        <div class="matrix__cell">
-          <span class="matrix__k">Win rate</span>
-          <span class="matrix__v num">60%</span>
-        </div>
-        <div class="matrix__cell matrix__cell--up">
-          <span class="matrix__k">Avg win</span>
-          <span class="matrix__v num"><i class="matrix__arw">&#9650;</i>+214.00</span>
-        </div>
-        <div class="matrix__cell matrix__cell--down">
-          <span class="matrix__k">Avg loss</span>
-          <span class="matrix__v num"><i class="matrix__arw">&#9660;</i>&minus;97.50</span>
-        </div>
-        <div class="matrix__cell matrix__cell--up">
-          <span class="matrix__k">Best</span>
-          <span class="matrix__v num"><i class="matrix__arw">&#9650;</i>+780.00</span>
-        </div>
-        <div class="matrix__cell matrix__cell--down">
-          <span class="matrix__k">Worst</span>
-          <span class="matrix__v num"><i class="matrix__arw">&#9660;</i>&minus;390.00</span>
-        </div>
-        <div class="matrix__cell">
-          <span class="matrix__k">Streak</span>
-          <span class="matrix__v num">3</span>
-        </div>
-        <div class="matrix__cell matrix__cell--up">
-          <span class="matrix__k">Expectancy</span>
-          <span class="matrix__v num"><i class="matrix__arw">&#9650;</i>+112.20</span>
-        </div>
-        <div class="matrix__cell matrix__cell--flat">
-          <span class="matrix__k">Open</span>
-          <span class="matrix__v num" data-empty></span>
-        </div>
-        <div class="matrix__cell matrix__cell--down">
-          <span class="matrix__k">Fees</span>
-          <span class="matrix__v num"><i class="matrix__arw">&#9660;</i>&minus;24.00</span>
-        </div>
-        <div class="matrix__cell matrix__cell--down">
-          <span class="matrix__k">Swap</span>
-          <span class="matrix__v num"><i class="matrix__arw">&#9660;</i>&minus;3.55</span>
-        </div>
-        <div class="matrix__cell">
-          <span class="matrix__k">Profit factor</span>
-          <span class="matrix__v num">2.4</span>
-        </div>
-        <div class="matrix__cell matrix__cell--down">
-          <span class="matrix__k">Max dd</span>
-          <span class="matrix__v num"><i class="matrix__arw">&#9660;</i>&minus;420.00</span>
-        </div>
-        <div class="matrix__cell">
-          <span class="matrix__k">Avg hold</span>
-          <span class="matrix__v num">47 MIN</span>
-        </div>
-      </div>
-    </div>
-    <div class="panel-ft panel-ft--cells">
-      <div class="cell">
-        <svg class="cell__i" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1 9h10M6 9V4M3 4h6"/></svg>
-        <span class="cell__k">Leverage</span>
-        <span class="cell__v num">1:30</span>
-      </div>
-      <div class="cell">
-        <svg class="cell__i" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="6" cy="6" r="1.8"/><path d="M6 1v2M6 9v2M1 6h2M9 6h2"/></svg>
-        <span class="cell__k">Point</span>
-        <span class="cell__v num">10.00</span>
-      </div>
-      <div class="cell">
-        <svg class="cell__i" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 2H2v8h1M9 2h1v8H9"/></svg>
-        <span class="cell__k">Margin</span>
-        <span class="cell__v num">1,530.00</span>
-      </div>
-      <div class="cell">
-        <svg class="cell__i" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 9V5M6 9V3M10 9V7"/></svg>
-        <span class="cell__k">R:R</span>
-        <span class="cell__v num">1.8</span>
       </div>
     </div>
   </section>
 
-  <!-- ---------------- COMMAND PAD ---------------- -->
-  <section data-v="components" class="panel c-8" aria-label="Command pad">
-    <div class="panel-hd">
-      <span class="panel-title">Command pad</span>
-      <span class="u-spacer"></span>
-      <span class="panel-meta">MANUAL EXEC</span>
-      <div class="panel-actions">
-        <span class="badge badge--info">MTD</span>
-      </div>
-    </div>
-    <div class="panel-bd panel-bd--flush">
-      <div class="cmdpad" data-cmdpad data-lots="0.50"
-           data-price="0.65920" data-spread="0.00050" data-contract="100000"
-           data-leverage="30" data-cap="250000" data-free="100394.46" data-fee="0.0001">
-
-        <div class="cmdpad__size">
-          <div class="cmdpad__size-hd">
-            <span class="field-lbl">Size</span>
-            <span class="u-spacer"></span>
-            <span class="cmdpad__lots"><b class="num" data-cmdpad-lots>0.50</b><i>LOT</i></span>
+  <!-- ---------------- 02 · P&L SUMMARY ---------------- -->
+  <section data-v="components" class="mod mod--pnl c-8" data-mod="02" aria-label="P&amp;L summary">
+    <div class="pnl">
+      <div class="pnl__rail">
+        <div class="pnl__title">PnL Summary</div>
+        <div class="pnl__pers">
+          <div class="pnl__per">
+            <i>Today</i><b class="num--up" data-pnl="day">+$72.30</b>
           </div>
-          <div class="cmdpad__scale">
-            <span class="cmdpad__fill" data-cmdpad-fill></span>
-            <input class="range cmdpad__range" type="range" min="0" max="1000" value="566"
-                   data-cmdpad-range aria-label="Position size in lots" aria-describedby="tk-err">
+          <div class="pnl__per">
+            <i>Week</i><b class="num--up" data-pnl="week">+$245.10</b>
           </div>
-          <div class="cmdpad__ticks"><span>0.01</span><span>0.1</span><span>1</span><span>10</span></div>
-          <p class="cmdpad__err" id="tk-err" role="status" aria-live="polite" hidden></p>
+          <div class="pnl__per">
+            <i>Month</i><b class="num--down" data-pnl="month">-$120.50</b>
+          </div>
         </div>
+      </div>
 
-        <div class="cmdpad__side" role="group" aria-label="Side">
-          <button class="cmdpad__b cmdpad__b--buy" aria-pressed="true" data-side="buy">
-            <span class="t-cmd">BUY</span>
-            <span class="cmdpad__px num" data-cmdpad-px data-side="buy">0.65920 &middot; 0.50 LOT</span>
-          </button>
-          <button class="cmdpad__b cmdpad__b--sell" aria-pressed="false" data-side="sell">
-            <span class="t-cmd">SELL</span>
-            <span class="cmdpad__px num" data-cmdpad-px data-side="sell">0.65870 &middot; 0.50 LOT</span>
-          </button>
+      <div class="pnl__grid">
+        <div class="pnl__r pnl__r--a">
+          <div class="pnl__c"><i>Win streak</i><b data-pnl="ws">8</b></div>
+          <div class="pnl__c"><i>Loss streak</i><b data-pnl="ls">2</b></div>
+          <div class="pnl__c"><i>Avg WS</i><b data-pnl="aw">75%</b></div>
         </div>
-
-        <div class="cmdpad__presets form-grid form-grid--3">
-          <label class="field">
-            <span class="field-lbl">Type</span>
-            <select class="select"><option>MARKET</option><option>LIMIT</option><option>STOP</option></select>
-          </label>
-          <label class="field">
-            <span class="field-lbl">TIF</span>
-            <select class="select"><option>GTC</option><option>IOC</option><option>FOK</option></select>
-          </label>
-          <label class="field">
-            <span class="field-lbl">Slippage</span>
-            <select class="select"><option>0.10%</option><option>0.25%</option><option>0.50%</option></select>
-          </label>
+        <div class="pnl__r pnl__r--b">
+          <div class="pnl__tw">Trade<b data-pnl="trade">10</b></div>
+          <div class="pnl__tw">Win<b data-pnl="win">8</b></div>
+          <div class="pnl__tw">Loss<b data-pnl="loss">2</b></div>
         </div>
+        <div class="pnl__r pnl__r--c">
+          <div class="pnl__c"><i>Profit</i><b data-pnl="pp">$ 5.71</b></div>
+          <div class="pnl__c"><i>Loss</i><b data-pnl="pl">$ 3.11</b></div>
+          <div class="pnl__c"><i>Margin</i><b data-pnl="pg">$ 10.83</b></div>
+          <div class="pnl__c"><i>Today PnL</i><b class="num--down" data-pnl="pt">$ -2.05</b></div>
+        </div>
+      </div>
 
-        <div class="cmdpad__commit btn-group">
-          <button class="btn" data-close="buy">CLOSE BUY</button>
-          <button class="btn btn--danger" data-arm-close data-count="3" data-pnl="&minus;182.40">CLOSE ALL</button>
-          <button class="btn" data-close="sell">CLOSE SELL</button>
+      <div class="pnl__bar">
+        <div class="pnl__it">
+          <svg viewBox="0 0 48 48"><path d="M24 5 8 11v12c0 10 7 17 16 20 9-3 16-10 16-20V11z"/></svg>
+          <div><i>Leverage</i><b class="num--up" data-pnl="lv">1:2000</b></div>
+        </div>
+        <div class="pnl__it">
+          <svg viewBox="0 0 48 48"><path d="M20 28a8 8 0 0 0 11 0l8-8a8 8 0 0 0-11-11l-3 3"/><path d="M28 20a8 8 0 0 0-11 0l-8 8a8 8 0 0 0 11 11l3-3"/></svg>
+          <div><i>Point value</i><b data-pnl="pv">0.1 $</b></div>
+        </div>
+        <div class="pnl__it">
+          <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="11"/><path d="M24 4v8M24 36v8M4 24h8M36 24h8"/></svg>
+          <div><i>Margin</i><b data-pnl="mr">24.20 $</b></div>
+        </div>
+        <div class="pnl__it">
+          <svg viewBox="0 0 48 48"><path d="M5 9h38L24 41z"/></svg>
+          <div><i>Gain / Loss</i><b class="num--down" data-pnl="gl">-/-</b></div>
+        </div>
+        <div class="pnl__it">
+          <svg viewBox="0 0 48 48"><path d="M6 15V6h9M33 6h9v9M42 33v9h-9M15 42H6v-9"/><circle cx="24" cy="24" r="5"/></svg>
+          <div><i>R:R</i><b data-pnl="rr">1:1</b></div>
         </div>
       </div>
     </div>
-    <div class="panel-ft" style="gap:var(--sp-6)">
-      <span class="mono-9">NOTIONAL <b class="num u-hi" data-cmdpad-notional>32,960.00</b></span>
-      <span class="mono-9">MARGIN <b class="num u-hi" data-cmdpad-margin>1,098.67</b></span>
-      <span class="mono-9">FEE <b class="num u-hi" data-cmdpad-fee>3.30</b></span>
-      <span class="u-spacer"></span>
-      <span class="mono-9">CAP 250,000</span>
+  </section>
+
+  <!-- ---------------- 04 · COMMAND PAD ---------------- -->
+  <section data-v="components" class="mod mod--cmd c-8" data-mod="04" aria-label="Command pad">
+    <div class="cmd" data-cmd data-lot="0.04" data-mid="90258.45" data-spread="33.3"
+         data-margin-per-lot="605" data-point="0.1" data-pv-per-lot="2.5">
+
+      <div class="cmd__hd">
+        <span class="cmd__mode">MTD</span>
+        <span class="cmd__bar"></span>
+        <span class="cmd__t">Command pad — quick trade<small>Manual execution order</small></span>
+      </div>
+
+      <div class="cmd__lotrow">
+        <span class="cmd__lotlbl">Lot size</span>
+        <div class="cmd__range">
+          <span class="cmd__fill" data-cmd-fill></span>
+          <input type="range" min="0" max="1000" step="1" value="201"
+                 aria-label="Lot size" data-cmd-range>
+        </div>
+        <span class="cmd__lotv" data-cmd-lot>0.04</span>
+      </div>
+
+      <div class="cmd__filters" role="group" aria-label="Close filter">
+        <button class="btn btn--sm" data-cmd-filter="all" aria-pressed="false">All PnL</button>
+        <button class="btn btn--sm btn--param" data-cmd-filter="profit" aria-pressed="true">Profit</button>
+        <button class="btn btn--sm" data-cmd-filter="loss" aria-pressed="false">Loss</button>
+      </div>
+
+      <div class="cmd__exec">
+        <button class="btn btn--exec btn--long" data-cmd-side="buy">
+          <span class="btn__main">
+            <span class="btn__verb">Buy</span>
+            <span class="btn__role">Execute long</span>
+          </span>
+          <span class="btn__seam"></span>
+          <span class="btn__data">
+            <b data-cmd-px="buy">90,275.1</b>
+            <i data-cmd-lot2="buy">0.04L</i>
+          </span>
+        </button>
+
+        <div class="cmd__mid">
+          <div class="cmd__swap" data-cmd-swap>Swap −1.0756</div>
+          <div class="cmd__tpsl">
+            <button class="btn btn--sm" data-cmd-toggle="tp" aria-pressed="false">TP</button>
+            <button class="btn btn--sm" data-cmd-toggle="sl" aria-pressed="false">SL</button>
+          </div>
+        </div>
+
+        <button class="btn btn--exec btn--short" data-cmd-side="sell">
+          <span class="btn__main">
+            <span class="btn__verb">Sell</span>
+            <span class="btn__role">Execute short</span>
+          </span>
+          <span class="btn__seam"></span>
+          <span class="btn__data">
+            <b data-cmd-px="sell">90,241.8</b>
+            <i data-cmd-lot2="sell">0.04L</i>
+          </span>
+        </button>
+      </div>
+
+      <div class="cmd__params">
+        <div>
+          <span class="cmd__cap">TP/SL presets</span>
+          <div class="sel">
+            <select data-cmd-preset aria-label="TP/SL presets">
+              <option value="100|50">Scalp 100 / 50</option>
+              <option value="300|150" selected>Intraday 300 / 150</option>
+              <option value="600|300">Swing 600 / 300</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <span class="cmd__cap">TP points</span>
+          <div class="sel">
+            <select data-cmd-tp aria-label="TP points">
+              <option>100</option><option>200</option><option selected>300</option>
+              <option>500</option><option>800</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <span class="cmd__cap">SL points</span>
+          <div class="sel">
+            <select data-cmd-sl aria-label="SL points">
+              <option>50</option><option>100</option><option selected>150</option>
+              <option>250</option><option>400</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="cmd__close" data-cmd-close>
+        <button class="btn" data-cmd-close-side="buy">Close buy</button>
+        <button class="btn btn--danger" data-cmd-close-all>Close all</button>
+        <button class="btn" data-cmd-close-side="sell">Close sell</button>
+        <button class="btn btn--exec btn--short btn--commit btn--commit-danger" data-cmd-confirm>
+          <span class="btn__main">
+            <span class="btn__verb">Confirm</span>
+            <span class="btn__role" data-cmd-confirm-role>Close all</span>
+          </span>
+          <span class="btn__seam"></span>
+          <span class="btn__data">
+            <b data-cmd-confirm-count>0 POS</b>
+            <i data-cmd-confirm-pnl>+0.00</i>
+          </span>
+        </button>
+      </div>
     </div>
   </section>
+
+  <!-- ---------------- 03 · TIMEFRAME + LOG (the side rail) ---------------- -->
+  <div class="mod--side c-5">
+    <section class="mod" data-mod="03" aria-label="Timeframe">
+      <div class="tfstrip" role="tablist" aria-label="Timeframe" data-tf>
+        <button class="tfstrip__b" role="tab" aria-selected="true" tabindex="0">M1</button>
+        <button class="tfstrip__b" role="tab" aria-selected="false" tabindex="-1">M5</button>
+        <button class="tfstrip__b" role="tab" aria-selected="false" tabindex="-1">M15</button>
+        <button class="tfstrip__b" role="tab" aria-selected="false" tabindex="-1">M30</button>
+        <button class="tfstrip__b" role="tab" aria-selected="false" tabindex="-1">H1</button>
+        <button class="tfstrip__b" role="tab" aria-selected="false" tabindex="-1">H4</button>
+        <button class="tfstrip__b" role="tab" aria-selected="false" tabindex="-1">H8</button>
+        <button class="tfstrip__b" role="tab" aria-selected="false" tabindex="-1">H12</button>
+        <button class="tfstrip__b" role="tab" aria-selected="false" tabindex="-1">D1</button>
+        <button class="tfstrip__b" role="tab" aria-selected="false" tabindex="-1">W1</button>
+      </div>
+    </section>
+    <div class="opslog" role="log" aria-label="Telemetry log" aria-live="polite" data-log>
+      <div class="opslog__line">[--:--:--] simulation online</div>
+      <div class="opslog__line">[--:--:--] venue connected · USD</div>
+      <div class="opslog__line">[--:--:--] risk gate armed</div>
+      <div class="opslog__line">[--:--:--] awaiting order</div>
+    </div>
+  </div>
 
   <!-- ---------------- OVERLAYS ---------------- -->
   <section data-v="components" class="panel c-8" aria-label="Overlays">
@@ -1903,7 +1898,7 @@
   <span class="u-spacer"></span>
   <span class="sb-hint"><span class="kbd">CTRL</span><span class="kbd">K</span> COMMAND</span>
   <span class="sb-hint"><span class="kbd">?</span> KEYS</span>
-  <span>AEON 0.5.0 &middot; BUILD b32bfc99</span>
+  <span>AEON 0.6.0 &middot; BUILD fa0e6260</span>
 </footer>
 
 <!-- ======================================================================
@@ -1957,7 +1952,7 @@
 <div class="toast-zone" aria-live="polite"></div>
 
 <script src="src/js/core.js"></script>
-<script src="src/js/cmdpad.js"></script>
+<script src="src/js/cmd.js"></script>
 <script src="src/js/lab.js"></script>
 </body>
 </html>

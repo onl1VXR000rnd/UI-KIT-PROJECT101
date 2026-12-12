@@ -1,190 +1,296 @@
 /* ==========================================================================
    AEON COMPONENT UI KIT / components / button
-   No candy fills. A primary button is a blue outline, not a blue slab.
-   The single commit action is gold, and gold is never used twice.
+   v0.6.0 — TCBS, the Tonal Contrast Button System.
+
+   TWO AXES, NEVER MIXED.
+
+       TONE   how much authority the control carries. Five levels, fixed.
+       HUE    what the control means. Five jobs, fixed, and a hue is never
+              used for decoration.
+
+   The reason this is a system and not a pile of variants: a group of buttons
+   must differ by at least TWO tones, so the dangerous one can never be the
+   fourth of five equals. That single rule is what makes a row of controls
+   readable at a glance instead of requiring a read of each label.
+
+   SOLID IS SINGULAR, TONAL IS PLURAL. A full-saturation fill is the loudest
+   thing on a dark screen, so there is at most one per panel - the action that
+   actually commits. Everything beside it is tonal: a 10% tint of the same hue
+   behind a saturated edge and a saturated label. Two solids side by side
+   destroy the hierarchy they exist to create, and blow the saturated-area
+   budget (one hue <= 4% of the viewport, all hues <= 10%).
+
+   WHAT IS NOT HERE, and will not come back: radius, gradient, shadow, glow,
+   and any transition on a property that fakes depth. A pressed button changes
+   value; it does not sink.
    ========================================================================== */
 
+/* --- the ladder ---------------------------------------------------------- */
+:root {
+  --tone-0-bg:      transparent;
+  --tone-0-bd:      transparent;
+  --tone-1-bd:      var(--line-2);
+  --tone-2-bg:      var(--s-2);
+  --tone-3-fill:    var(--blue-dim);
+  --tone-3-bd:      var(--blue);
+  --tone-4-fill:    var(--red-dim);
+  --tone-4-bd:      var(--red);
+  --btn-tint-hover: rgba(255, 255, 255, 0.06);
+}
+
+/* --- base: T1, outline ------------------------------------------------ */
 .btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--sp-2);
   height: var(--ctl-h);
-  padding: 0 var(--sp-3);
-  flex: 0 0 auto;
-  background: var(--s-1);
-  border: var(--bd) solid var(--line-2);
+  padding: 0 var(--sp-4);
+  border: var(--bd) solid var(--tone-1-bd);
+  border-radius: 0;
+  background: transparent;
   color: var(--fg-1);
   font-family: var(--font-core);
   font-size: var(--fs-10);
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  font-weight: 500;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   line-height: 1;
   white-space: nowrap;
-  user-select: none;
-  transition:
-    background var(--dur-1) var(--ease-out),
-    border-color var(--dur-1) var(--ease-out),
-    color var(--dur-1) var(--ease-out),
-    box-shadow var(--dur-1) var(--ease-out);
+  cursor: pointer;
+  transition: background-color var(--dur-1) var(--ease-out),
+              border-color var(--dur-1) var(--ease-out),
+              color var(--dur-1) var(--ease-out);
 }
 
-.btn:hover {
+/* focus is white, 2px, outside: an affordance does not spend a hue */
+.btn:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  border-color: var(--line);
+  color: var(--fg-4);
+  cursor: not-allowed;
+}
+
+/* --- T0, quiet: no edge until you touch it ---------------------------- */
+.btn--quiet,
+.btn--ghost {
+  border-color: transparent;
+  color: var(--fg-3);
+}
+.btn--quiet:hover,
+.btn--ghost:hover {
   background: var(--s-2);
-  border-color: var(--line-3);
-}
-.btn:active {
-  background: var(--s-3);
+  color: var(--fg-1);
 }
 
-/* --- variants ---------------------------------------------------------- */
+/* --- T1 hover: agency is grey, and grey only appears under the pointer -- */
+.btn:hover { border-color: var(--line-3); background: var(--s-2); }
+.btn:active { background: var(--s-3); }
+
+/* --- T2, plate: the default action, already grey ---------------------- */
+.btn--plate {
+  background: var(--tone-2-bg);
+  border-color: transparent;
+  color: var(--fg-1);
+}
+.btn--plate:hover { background: var(--s-3); }
+
+/* --- T3, primary: ACTION, tonal --------------------------------------- */
 .btn--primary {
-  background: transparent;
-  border-color: var(--blue);
+  background: var(--tone-3-fill);
+  border-color: var(--tone-3-bd);
   color: var(--blue);
 }
 .btn--primary:hover {
-  background: var(--blue-dim);
+  background: rgba(10, 132, 255, 0.20);
   border-color: var(--blue-hi);
   color: var(--blue-hi);
 }
-.btn--primary:active { background: rgba(46, 123, 255, 0.22); }
 
-.btn--ghost {
-  background: transparent;
-  border-color: transparent;
-  color: var(--fg-2);
+/* --- T3, solid: one per panel ----------------------------------------- */
+.btn--solid {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: var(--fg-inv);
+  font-weight: 700;
 }
-.btn--ghost:hover {
-  background: var(--s-2);
-  border-color: transparent;
-  color: var(--fg-1);
-}
+.btn--solid:hover { background: var(--blue-hi); border-color: var(--blue-hi); }
 
-.btn--quiet {
-  background: transparent;
-  border-color: transparent;
-  color: var(--fg-3);
-  letter-spacing: 0.06em;
-}
-.btn--quiet:hover {
-  background: var(--s-1);
-  color: var(--fg-1);
-}
-
+/* --- T4, hazard: tonal and solid -------------------------------------- */
 .btn--danger {
-  background: transparent;
-  border-color: var(--red);
+  background: var(--tone-4-fill);
+  border-color: var(--tone-4-bd);
   color: var(--red);
 }
 .btn--danger:hover {
-  background: var(--red-dim);
+  background: rgba(255, 26, 26, 0.20);
   border-color: var(--red-hi);
   color: var(--red-hi);
 }
-
-/* the commit action: one per screen, gold, and it glows when armed */
-.btn--exec {
-  background: transparent;
-  border-color: var(--gold);
-  color: var(--gold);
-  letter-spacing: 0.12em;
-}
-.btn--exec:hover {
-  background: var(--gold-dim);
-  border-color: var(--gold-hi);
-  color: var(--gold-hi);
-  box-shadow: var(--glow-armed);
-}
-.btn--exec[data-armed="true"] {
-  background: var(--gold-dim);
-  box-shadow: var(--glow-armed);
-}
-
-/* solid: reserved for destructive confirmation only */
 .btn--solid-danger {
   background: var(--red);
   border-color: var(--red);
   color: var(--fg-inv);
+  font-weight: 700;
 }
-.btn--solid-danger:hover {
-  background: var(--red-hi);
-  border-color: var(--red-hi);
-  color: var(--fg-inv);
+.btn--solid-danger:hover { background: var(--red-hi); border-color: var(--red-hi); }
+
+/* --- armed: amber, tonal. No glow. ------------------------------------ */
+.btn--armed {
+  background: var(--amber-dim);
+  border-color: var(--amber);
+  color: var(--amber);
+}
+.btn--armed:hover {
+  background: rgba(255, 197, 61, 0.20);
+  border-color: var(--amber-hi);
+  color: var(--amber-hi);
 }
 
-/* --- sizes ------------------------------------------------------------- */
-.btn--sm {
-  height: var(--ctl-h-sm);
-  padding: 0 var(--sp-2);
-  font-size: var(--fs-9);
-  letter-spacing: 0.08em;
+/* --- parameter: lime, for the things you SET -------------------------- */
+.btn--param {
+  background: var(--lime-dim);
+  border-color: var(--lime-bd);
+  color: var(--lime);
 }
-.btn--lg {
-  height: var(--ctl-h-lg);
-  padding: 0 var(--sp-4);
-  font-size: var(--fs-11);
+.btn--param:hover {
+  background: rgba(169, 239, 0, 0.16);
+  border-color: var(--lime);
+  color: var(--lime-hi);
 }
-.btn--block { width: 100%; }
 
-.btn--icon {
-  width: var(--ctl-h);
-  padding: 0;
-}
+/* --- sizes ------------------------------------------------------------ */
+.btn--sm { height: var(--ctl-h-sm); padding: 0 var(--sp-3); font-size: var(--fs-9); }
+.btn--lg { height: var(--ctl-h-lg); padding: 0 var(--sp-6); font-size: var(--fs-11); }
+.btn--block { display: flex; width: 100%; }
+.btn--icon { width: var(--ctl-h); padding: 0; }
 .btn--icon.btn--sm { width: var(--ctl-h-sm); }
 .btn--icon.btn--lg { width: var(--ctl-h-lg); }
 
-/* --- states ------------------------------------------------------------ */
-.btn:disabled,
-.btn[aria-disabled="true"] {
-  opacity: 0.34;
-  pointer-events: none;
+/* --- the group: one edge, internal seams ------------------------------
+   Not a row of separate chips. A group is one block divided by 1px rules,
+   so it reads as a segmented control - which is what it is.               */
+.btn-group { display: inline-flex; }
+.btn-group > .btn { border-right-width: 0; }
+.btn-group > .btn:last-child { border-right-width: var(--bd); }
+
+/* ==========================================================================
+   THE EXEC BLOCK — the signature.
+   A verb, its role, and optionally the number it will send, in one block.
+   The seam is 1px of pure black between the verb zone and the data zone:
+   a verb can never be mistaken for a number, and a number never has to be
+   read to know which button you are on.
+   ========================================================================== */
+.btn--exec {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1px minmax(0, auto);
+  align-items: stretch;
+  height: calc(var(--u) * 96);
+  padding: 0;
+  border-width: var(--bd);
+  text-align: left;
 }
-
-.btn[aria-busy="true"] { pointer-events: none; }
-
-/* --- spinner ----------------------------------------------------------- */
-.spin {
-  width: 9px; height: 9px;
-  border: 1.5px solid currentColor;
-  border-top-color: transparent;
-  animation: aeon-spin 0.65s linear infinite;
-  flex: 0 0 auto;
-}
-@keyframes aeon-spin { to { transform: rotate(360deg); } }
-
-/* --- keyboard hint ----------------------------------------------------- */
-.kbd {
-  display: inline-flex;
+.btn--exec .btn__main {
+  display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-width: 13px;
-  height: 13px;
-  padding: 0 3px;
-  border: var(--bd) solid var(--line-3);
-  background: var(--s-2);
-  color: var(--fg-2);
-  font-family: var(--font-mono);
-  font-size: var(--fs-9);
-  font-weight: 500;
-  letter-spacing: 0;
-  line-height: 1;
+  gap: calc(var(--u) * 5);
+  padding: 0 calc(var(--u) * 8);
+  min-width: 0;
 }
-.btn .kbd {
-  border-color: currentColor;
-  background: transparent;
-  opacity: 0.5;
-  height: 12px;
-  min-width: 12px;
+.btn--exec .btn__verb {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(var(--u) * 24);
+  letter-spacing: 0.06em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.btn--exec .btn__role {
+  font-family: var(--font-core);
+  font-size: calc(var(--u) * 11);
+  font-weight: 400;
+  letter-spacing: 0.07em;
+  line-height: 1;
+  text-transform: uppercase;
+  opacity: 0.62;
+  white-space: nowrap;
+}
+.btn--exec .btn__seam {
+  background: var(--void);
+  width: 1px;
+}
+.btn--exec .btn__data {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: calc(var(--u) * 4);
+  padding: 0 calc(var(--u) * 10);
+  min-width: 0;
+}
+.btn--exec .btn__data b {
+  font-family: var(--font-mono);
+  font-size: calc(var(--u) * 15);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.btn--exec .btn__data i {
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: calc(var(--u) * 11);
+  letter-spacing: 0.02em;
+  line-height: 1;
+  opacity: 0.70;
+  white-space: nowrap;
 }
 
-/* --- button group ------------------------------------------------------ */
-.btn-group {
-  display: inline-flex;
+/* no data: the block is a centred stack, and the seam column collapses */
+.btn--exec:not(:has(.btn__data)) { grid-template-columns: minmax(0, 1fr); }
+.btn--exec:not(:has(.btn__data)) .btn__seam { display: none; }
+
+/* direction: the only place hue and glyph are both mandatory */
+.btn--long {
+  background: var(--green-dim);
+  border-color: var(--green-bd);
+  color: var(--green);
 }
-.btn-group > .btn {
-  border-right-width: 0;
+.btn--long:hover { background: rgba(30, 230, 0, 0.18); border-color: var(--green); }
+.btn--long .btn__seam { background: var(--green); opacity: 0.35; }
+
+.btn--short {
+  background: var(--red-dim);
+  border-color: var(--red);
+  color: var(--red);
 }
-.btn-group > .btn:last-child { border-right-width: var(--bd); }
-.btn-group > .btn:hover { position: relative; z-index: 1; }
+.btn--short:hover { background: rgba(255, 26, 26, 0.18); border-color: var(--red-hi); }
+.btn--short .btn__seam { background: var(--red); opacity: 0.35; }
+
+/* the one solid block on the panel: it commits */
+.btn--commit {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--fg-inv);
+}
+.btn--commit .btn__verb { font-weight: 700; }
+.btn--commit .btn__role { opacity: 0.72; }
+.btn--commit .btn__seam { background: var(--fg-inv); opacity: 0.9; }
+.btn--commit:hover { background: var(--green-hi); border-color: var(--green-hi); }
+
+/* a destructive commit is still a commit: same weight, different job */
+.btn--commit-danger {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--fg-inv);
+}
+.btn--commit-danger .btn__role { opacity: 0.78; }
+.btn--commit-danger .btn__seam { background: var(--fg-inv); opacity: 0.9; }
+.btn--commit-danger:hover { background: var(--red-hi); border-color: var(--red-hi); }
