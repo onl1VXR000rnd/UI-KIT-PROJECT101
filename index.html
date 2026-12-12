@@ -10,7 +10,7 @@
 <!-- ?v= is the content hash of src/, written by hand, checked by build.sh.
      It binds this markup to the stylesheet it was drawn against: if this
      document is new, the CSS it loads is new. Do not remove it. -->
-<link rel="stylesheet" href="dist/aeon.css?v=79a0076b">
+<link rel="stylesheet" href="dist/aeon.css?v=2b69b505">
 </head>
 
 <body data-view="console">
@@ -747,92 +747,144 @@
        ==================================================================== -->
 
   <!-- ---------------- SURFACES ---------------- -->
-  <section data-v="tokens" class="panel c-12" aria-label="Surfaces">
+  <section data-v="tokens" class="panel c-10" aria-label="Surfaces">
     <div class="panel-hd">
-      <span class="panel-title">Surface Ladder</span>
-      <span class="panel-meta">7 STEPS &middot; 1.03&#8211;1.35:1 &middot; ORDER, NOT SEPARATION</span>
+      <span class="panel-id">01</span>
+      <span class="panel-title">Surface law</span>
+      <span class="panel-meta">TWO VALUES &middot; 68 REFERENCES &middot; 0 GRADIENTS</span>
       <span class="u-spacer"></span>
-      <span class="panel-meta">CANONICAL VALUES &middot; SKIN OVERRIDES AT RUNTIME</span>
+      <span class="panel-meta">BLACK IS STRUCTURE &middot; GREY IS AGENCY</span>
     </div>
+
     <div class="panel-bd panel-bd--pad">
-      <div class="sw-grid" style="grid-template-columns:repeat(7,1fr)">
-        <button class="sw" data-hex="#050506" data-name="void">
-          <span class="sw-chip" style="background:var(--void)"></span>
-          <span class="sw-info"><span class="sw-n">Void</span><span class="sw-h">#050506</span></span>
-        </button>
-        <button class="sw" data-hex="#000000" data-name="sunken">
-          <span class="sw-chip" style="background:var(--s-sunken)"></span>
-          <span class="sw-info"><span class="sw-n">Sunken</span><span class="sw-h">#000000</span></span>
-        </button>
-        <button class="sw" data-hex="#0A0A0C" data-name="s-0">
-          <span class="sw-chip" style="background:var(--s-0)"></span>
-          <span class="sw-info"><span class="sw-n">S-0</span><span class="sw-h">#0A0A0C</span></span>
-        </button>
-        <button class="sw" data-hex="#101012" data-name="s-1">
-          <span class="sw-chip" style="background:var(--s-1)"></span>
-          <span class="sw-info"><span class="sw-n">S-1</span><span class="sw-h">#101012</span></span>
-        </button>
-        <button class="sw" data-hex="#17171A" data-name="s-2">
-          <span class="sw-chip" style="background:var(--s-2)"></span>
-          <span class="sw-info"><span class="sw-n">S-2</span><span class="sw-h">#17171A</span></span>
-        </button>
-        <button class="sw" data-hex="#1F1F23" data-name="s-3">
-          <span class="sw-chip" style="background:var(--s-3)"></span>
-          <span class="sw-info"><span class="sw-n">S-3</span><span class="sw-h">#1F1F23</span></span>
-        </button>
-        <button class="sw" data-hex="#28282D" data-name="s-4">
-          <span class="sw-chip" style="background:var(--s-4)"></span>
-          <span class="sw-info"><span class="sw-n">S-4</span><span class="sw-h">#28282D</span></span>
-        </button>
+      <div class="surf">
+        <div class="surf__v">
+          <span class="surf__chip" style="background:#000000"></span>
+          <div class="surf__txt">
+            <span class="surf__n">Structure</span>
+            <span class="surf__h">#000000</span>
+          </div>
+          <span class="surf__c">48</span>
+          <span class="surf__r">The page, every panel, every well. A surface that holds information does not need a value of its own.</span>
+        </div>
+        <div class="surf__v">
+          <span class="surf__chip" style="background:#111111"></span>
+          <div class="surf__txt">
+            <span class="surf__n">Agency</span>
+            <span class="surf__h">#111111</span>
+          </div>
+          <span class="surf__c">12</span>
+          <span class="surf__r">Only what you can press. Hover, plate, row under the cursor. If it is grey, it is a verb.</span>
+        </div>
+        <div class="surf__v">
+          <span class="surf__chip" style="background:#191919"></span>
+          <div class="surf__txt">
+            <span class="surf__n">Agency, pressed</span>
+            <span class="surf__h">#191919</span>
+          </div>
+          <span class="surf__c">8</span>
+          <span class="surf__r">The same verb, one step in. Never used at rest.</span>
+        </div>
       </div>
 
-      <div class="spec-note" style="margin-top:var(--sp-3)">
-        Hierarchy comes from luminance, never from shadow. Lines are near-white at 13 / 26 / 42% &#8212;
-        a black border on a near-black surface is invisible, and invisible structure is not structure.
+      <div class="spec-hd" style="margin-top:var(--sp-4)">
+        <span class="lbl">Lines</span>
+        <span class="u-spacer"></span>
+        <span class="mono-9">the only thing that draws structure</span>
+      </div>
+      <div class="line-row">
+        <span class="line-row__sw" style="background:rgba(255,255,255,.14)"></span>
+        <span class="mono-9">--line</span><span class="mono-9 u-dim">14% &middot; default hairline</span>
+        <span class="line-row__sw" style="background:rgba(255,255,255,.26)"></span>
+        <span class="mono-9">--line-2</span><span class="mono-9 u-dim">26% &middot; header and footer rules</span>
+        <span class="line-row__sw" style="background:rgba(255,255,255,.42)"></span>
+        <span class="mono-9">--line-3</span><span class="mono-9 u-dim">42% &middot; the edge of a control</span>
+      </div>
+
+      <div class="spec-note spec-note--wide" style="margin-top:auto">
+        v0.5.0 shipped six surface steps &mdash; <s>#000000 #0A0A0C #101012 #17171A #1F1F23 #28282D</s> &mdash;
+        used 63 times, plus a 2.2% white gradient on every panel header and a 1px light rim inside
+        every edge. Six steps of grey are six chances to fake depth: a fill lighter than the page reads
+        as raised, a raised surface expects a light source, so the header grew a gradient to justify
+        itself. Three rules, none of them decided, and together a grey bevel on twelve panels.
+        With one value there is nothing to raise.
       </div>
     </div>
   </section>
 
   <!-- ---------------- ACCENTS ---------------- -->
-  <section data-v="tokens" class="panel c-12" aria-label="Accents">
+  <section data-v="tokens" class="panel c-14" aria-label="Accents">
     <div class="panel-hd">
-      <span class="panel-title">Accent Family</span>
-      <span class="panel-meta">ONE HUE &middot; ONE JOB</span>
+      <span class="panel-id">02</span>
+      <span class="panel-title">Hue map</span>
+      <span class="panel-meta">FIVE HUES &middot; FIVE CHANNELS &middot; FIVE REGIONS</span>
       <span class="u-spacer"></span>
-      <span class="panel-meta">AREA BUDGET &le; 5%</span>
+      <span class="panel-meta">HUE IS A SECONDARY CUE, NEVER THE ONLY ONE</span>
     </div>
     <div class="panel-bd panel-bd--pad">
       <div class="acc-strip" aria-hidden="true">
-        <i style="background:var(--blue)"></i><i style="background:var(--green)"></i><i style="background:var(--red)"></i><i style="background:var(--orange)"></i><i style="background:var(--gold)"></i><i style="background:var(--navy)"></i>
+        <i style="background:var(--green)"></i><i style="background:var(--red)"></i><i style="background:var(--blue)"></i><i style="background:var(--lime)"></i><i style="background:var(--amber)"></i><i style="background:var(--focus)"></i>
       </div>
 
       <div class="acc-list">
-        <div class="acc-row"><span class="acc-chip" style="background:var(--blue)"></span><span class="acc-name">Blue</span><span class="acc-hex">#2E7BFF</span><span class="acc-cr">5.1:1</span><span class="acc-role">Interaction &#8212; focus border, active tab, selection, link</span></div>
-        <div class="acc-row"><span class="acc-chip" style="background:var(--green)"></span><span class="acc-name">Green</span><span class="acc-hex">#6AFF00</span><span class="acc-cr">15.0:1</span><span class="acc-role">Live feed, streaming, connected, positive P&amp;L</span></div>
-        <div class="acc-row"><span class="acc-chip" style="background:var(--red)"></span><span class="acc-name">Red</span><span class="acc-hex">#FF3B4E</span><span class="acc-cr">5.6:1</span><span class="acc-role">Negative P&amp;L, destructive action, limit breach</span></div>
-        <div class="acc-row"><span class="acc-chip" style="background:var(--orange)"></span><span class="acc-name">Orange</span><span class="acc-hex">#FF8A1F</span><span class="acc-cr">8.4:1</span><span class="acc-role">Degraded &#8212; latency, stale quote, partial fill</span></div>
-        <div class="acc-row"><span class="acc-chip" style="background:var(--gold)"></span><span class="acc-name">Gold</span><span class="acc-hex">#FFC53D</span><span class="acc-cr">12.5:1</span><span class="acc-role">Privileged &#8212; focus ring, armed state, EXECUTE only</span></div>
-        <div class="acc-row"><span class="acc-chip" style="background:var(--navy)"></span><span class="acc-name" style="color:var(--fg-3)">Navy</span><span class="acc-hex">#1B2A6B</span><span class="acc-cr">struct</span><span class="acc-role">Structure, not signal &#8212; heatmap, chart grid, cell band</span></div>
-      </div>
+        <div class="acc-hd"><span></span><span>Hue</span><span>Hex</span><span>CR</span><span>Channel</span><span>Region</span></div>
+        <div class="acc-row"><span class="acc-chip" style="background:var(--green)"></span><span class="acc-name">Green</span><span class="acc-hex">#1EE600</span><span class="acc-cr">12.3</span><span class="acc-ch">text + glyph</span><span class="acc-role">Measurement up &mdash; P&amp;L, live feed, filled</span></div>
+        <div class="acc-row"><span class="acc-chip" style="background:var(--red)"></span><span class="acc-name">Red</span><span class="acc-hex">#FF1A1A</span><span class="acc-cr">5.4</span><span class="acc-ch">text &middot; edge &middot; fill</span><span class="acc-role">Measurement down, and destruction</span></div>
+        <div class="acc-row"><span class="acc-chip" style="background:var(--blue)"></span><span class="acc-name">Blue</span><span class="acc-hex">#0A84FF</span><span class="acc-cr">5.8</span><span class="acc-ch">edge &middot; fill</span><span class="acc-role">Action &mdash; selection, active tab, links</span></div>
+        <div class="acc-row"><span class="acc-chip" style="background:var(--lime)"></span><span class="acc-name">Lime</span><span class="acc-hex">#A9EF00</span><span class="acc-cr">14.9</span><span class="acc-ch">edge &middot; fill</span><span class="acc-role">Parameter &mdash; lot, points, presets, timeframe</span></div>
+        <div class="acc-row"><span class="acc-chip" style="background:var(--amber)"></span><span class="acc-name">Amber</span><span class="acc-hex">#FFC53D</span><span class="acc-cr">13.3</span><span class="acc-ch">2px edge &middot; fill</span><span class="acc-role">State &mdash; armed (solid) and degraded (dashed)</span></div>
+        <div class="acc-row"><span class="acc-chip acc-chip--w" style="background:var(--focus)"></span><span class="acc-name">White</span><span class="acc-hex">#FFFFFF</span><span class="acc-cr">21.0</span><span class="acc-ch">edge only</span><span class="acc-role">Focus &mdash; an affordance, not a meaning</span></div>
       </div>
 
-      <div class="spec-row" style="margin-top:var(--sp-3);gap:var(--sp-4)">
-        <span class="status status--live"><span class="dot"></span>GREEN = LIVE / UP</span>
-        <span class="status status--dead"><span class="dot"></span>RED = DOWN / BREACH</span>
-        <span class="status status--warn"><span class="dot"></span>ORANGE = DEGRADED</span>
-        <span class="status" style="color:var(--gold)"><span class="dot"></span>GOLD = FOCUS / ARMED</span>
-        <span class="status" style="color:var(--blue)"><span class="dot"></span>BLUE = INTERACTION</span>
+      <div class="spec-note spec-note--wide" style="margin-top:var(--sp-4)">
+        At maximum chroma five hues cannot all sit 40&deg; apart: lime is 35&deg; from green and 36&deg;
+        from amber. So hue alone is not allowed to carry a meaning &mdash; every hue also owns a channel
+        (edge only / text only / fill) and a region (which part of the interface it may appear in), and
+        every directional value carries a glyph. That is why the palette survives deuteranopia without
+        deleting a colour from the mock. Gold left because it was 11&deg; from amber &mdash; it was the
+        hue this kit invented, not one the mock asked for.
       </div>
+    </div>
+    <div class="panel-ft">
+      <span>SIGN + GLYPH MANDATORY ON EVERY DELTA</span>
+      <span class="u-spacer"></span>
+      <span>ONE SOLID BLOCK PER PANEL, MAXIMUM</span>
     </div>
   </section>
 
   <!-- ---------------- TYPOGRAPHY ---------------- -->
   <section data-v="tokens" class="panel c-24" aria-label="Typography">
     <div class="panel-hd">
-      <span class="panel-title">Type System</span>
-      <span class="panel-meta">CHAKRA PETCH / BARLOW / JETBRAINS MONO</span>
+      <span class="panel-id">03</span>
+      <span class="panel-title">Type</span>
+      <span class="panel-meta">CHAKRA PETCH / ORBITRON / SHARE TECH MONO &middot; 32.4 KB TOTAL &middot; SELF-HOSTED</span>
+      <span class="u-spacer"></span>
+      <span class="panel-meta">THREE FACES, THREE JOBS, NO FOURTH</span>
     </div>
     <div class="panel-bd panel-bd--pad">
+      <div class="face-grid">
+        <div class="face">
+          <div class="face__hd"><b>Chakra Petch</b><span>core &middot; 400 / 500 / 600 / 700</span></div>
+          <div class="face__spec" style="font-family:var(--font-core);font-weight:600;font-size:var(--fs-18);letter-spacing:0.02em">POSITION MANAGEMENT</div>
+          <div class="face__note">Titles, labels, verbs, table symbols. Squared terminals, small counters, and a 600 that is a real weight rather than a synthesised one.</div>
+        </div>
+        <div class="face">
+          <div class="face__hd"><b>Orbitron</b><span>display &middot; 600 &middot; fixed slot only</span></div>
+          <div class="face__spec" style="font-family:var(--font-display);font-weight:600;font-size:var(--fs-32);letter-spacing:-0.02em;text-align:right">10,542.50</div>
+          <div class="face__note">Display figures only: inside a fixed-width slot, right-aligned, never in a column. Its digits differ 2.1&times; in advance width and it has no tabular figures &mdash; so the slot holds the width and the digits move inside it.</div>
+        </div>
+        <div class="face">
+          <div class="face__hd"><b>Share Tech Mono</b><span>data &middot; 400 only &middot; 13.5 KB</span></div>
+          <div class="face__spec" style="font-family:var(--font-mono);font-size:var(--fs-18);font-variant-numeric:tabular-nums">64,120.50 &nbsp; +269 &nbsp; 14:32:08</div>
+          <div class="face__note">Every numeral in a column. One weight, so the kit never asks it for 700 &mdash; emphasis is size, colour or an inverted block, never a fake bold at 9px.</div>
+        </div>
+      </div>
+
+      <div class="spec-hd" style="margin-top:var(--sp-4)">
+        <span class="lbl">Ladder</span>
+        <span class="u-spacer"></span>
+        <span class="mono-9">catalog views use these fixed sizes; composed views use --u, because their density is a function of the viewport</span>
+      </div>
       <div class="type-row">
         <div class="type-meta"><b>CHAKRA 18</b>core<br>600 / 0.02em</div>
         <div style="font-family:var(--font-core);font-size:var(--fs-18);font-weight:600;letter-spacing:0.02em">POSITION MANAGEMENT</div>
@@ -846,10 +898,6 @@
         <div class="lbl" style="font-size:var(--fs-9);color:var(--fg-2)">GROSS EXPOSURE &middot; REALISED P&amp;L &middot; MARGIN RATIO</div>
       </div>
       <div class="type-row">
-        <div class="type-meta"><b>BARLOW 12</b>ui<br>400 / 1.6</div>
-        <div class="p" style="max-width:none">Barlow carries running copy and form values. It is the only humanist voice in the system, and it is deliberately quiet.</div>
-      </div>
-      <div class="type-row">
         <div class="type-meta"><b>MONO 11</b>data<br>400 / tabular</div>
         <div class="num" style="font-size:var(--fs-11);color:var(--fg-1)">64,120.50 &nbsp; 0.42 &nbsp; +269 &nbsp; 14:32:08 &nbsp; #88214</div>
       </div>
@@ -860,10 +908,125 @@
     </div>
     <div class="panel-ft">
       <span>9 / 10 / 11 / 12 / 13 / 15 / 18 / 24 / 32</span>
-      <span class="u-spacer"></span><span>TABULAR &middot; SLASHED ZERO</span>
+      <span class="u-spacer"></span><span>TABULAR &middot; SLASHED ZERO &middot; NO SYNTHETIC BOLD</span>
     </div>
   </section>
 
+  <!-- ---------------- MOTION ---------------- -->
+  <section data-v="tokens" class="panel c-12" aria-label="Motion">
+    <div class="panel-hd">
+      <span class="panel-id">04</span>
+      <span class="panel-title">Motion</span>
+      <span class="panel-meta">FOUR DURATIONS &middot; TWO CURVES &middot; NO BOUNCE</span>
+      <span class="u-spacer"></span>
+      <span class="panel-meta">MOTION EXPLAINS ORIGIN, IT NEVER PERFORMS</span>
+    </div>
+    <div class="panel-bd panel-bd--pad">
+      <div class="motion-list">
+        <div class="motion-row"><span class="motion-k">--dur-1</span><span class="motion-v">80 ms</span><i style="--w:8%"></i><span class="motion-u">state colour flips</span></div>
+        <div class="motion-row"><span class="motion-k">--dur-2</span><span class="motion-v">120 ms</span><i style="--w:14%"></i><span class="motion-u">hover, press</span></div>
+        <div class="motion-row"><span class="motion-k">--dur-3</span><span class="motion-v">180 ms</span><i style="--w:24%"></i><span class="motion-u">panel and overlay enter</span></div>
+        <div class="motion-row"><span class="motion-k">--dur-4</span><span class="motion-v">300 ms</span><i style="--w:42%"></i><span class="motion-u">value flash decay &mdash; the ceiling</span></div>
+      </div>
+
+      <div class="spec-hd" style="margin-top:var(--sp-4)">
+        <span class="lbl">Curves</span><span class="u-spacer"></span><span class="mono-9">both decelerate; neither overshoots</span>
+      </div>
+      <div class="mono-10" style="line-height:1.9;color:var(--fg-3)">
+        <div><span class="u-hi">--ease-out</span> &nbsp; cubic-bezier(0.2, 0, 0, 1) &nbsp;&mdash; anything that enters</div>
+        <div><span class="u-hi">--ease-inout</span> &nbsp; cubic-bezier(0.4, 0, 0.2, 1) &nbsp;&mdash; anything that moves and stays</div>
+      </div>
+
+      <div class="spec-note spec-note--wide" style="margin-top:auto">
+        A flash is a tint that decays, not a glow: it changes a background for 300 ms and leaves no
+        residue. Under <span class="u-hi">prefers-reduced-motion</span> every duration collapses to 0.01 ms,
+        so the state still changes and only the transition is gone.
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------- FORBIDDEN ---------------- -->
+  <section data-v="tokens" class="panel c-12" aria-label="Material law">
+    <div class="panel-hd">
+      <span class="panel-id">05</span>
+      <span class="panel-title">Material law</span>
+      <span class="panel-meta">8 RULES &middot; 0 BREACHES &middot; BUILD FAILS ON A HIT</span>
+      <span class="u-spacer"></span>
+      <span class="mono-9">tools/law.py</span>
+    </div>
+    <div class="panel-bd panel-bd--pad">
+      <div class="law-list">
+        <div class="law-row"><span class="law-n">01</span><span class="law-k">text-shadow</span><span class="law-w">a figure that glows is competing with its label</span><span class="law-c">0</span></div>
+        <div class="law-row"><span class="law-n">02</span><span class="law-k">backdrop-filter</span><span class="law-w">blur is a material this kit does not have</span><span class="law-c">0</span></div>
+        <div class="law-row"><span class="law-n">03</span><span class="law-k">filter</span><span class="law-w">throws away control exactly where it matters</span><span class="law-c">0</span></div>
+        <div class="law-row"><span class="law-n">04</span><span class="law-k">radial-gradient</span><span class="law-w">no radial light, no vignette, no lamp</span><span class="law-c">0</span></div>
+        <div class="law-row"><span class="law-n">05</span><span class="law-k">linear-gradient</span><span class="law-w">fake light; separate a surface with a rule</span><span class="law-c">0</span></div>
+        <div class="law-row"><span class="law-n">06</span><span class="law-k">inset 0 0 0 1px</span><span class="law-w">a uniform rim inside a shape is a bevel</span><span class="law-c">0</span></div>
+        <div class="law-row"><span class="law-n">07</span><span class="law-k">border-radius</span><span class="law-w">strict orthogonal geometry: 0, or 50% for a dot</span><span class="law-c">0</span></div>
+        <div class="law-row"><span class="law-n">08</span><span class="law-k">--glow-*</span><span class="law-w">no state emits light; a doubled edge is louder</span><span class="law-c">0</span></div>
+      </div>
+
+      <div class="spec-note spec-note--wide" style="margin-top:auto">
+        One documented exception: <span class="u-hi">repeating-linear-gradient</span> in the segmented meter,
+        because twenty hard blocks are a pattern rather than a light. The exception is named in the tool's
+        output, not hidden in a comment. The grey bevel that shipped in v0.5.0 was none of these eight rules
+        on its own &mdash; it was three of them meeting, which is why the check exists.
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------- SKINS ---------------- -->
+  <section data-v="tokens" class="panel c-24" aria-label="Skins">
+    <div class="panel-hd">
+      <span class="panel-id">06</span>
+      <span class="panel-title">Skins</span>
+      <span class="panel-meta">THREE &middot; TOKEN REMAPS, NEVER FILTERS &middot; THE SURFACE LAW DOES NOT CHANGE</span>
+      <span class="u-spacer"></span>
+      <span class="mono-9">data-skin on &lt;body&gt;</span>
+    </div>
+    <div class="panel-bd panel-bd--pad">
+      <div class="skin-grid">
+        <div class="skin">
+          <div class="skin__hd"><b>AEON</b><span>default</span></div>
+          <div class="skin__rows">
+            <div><i style="background:#1EE600"></i>measurement up<b>#1EE600</b></div>
+            <div><i style="background:#FF1A1A"></i>measurement down<b>#FF1A1A</b></div>
+            <div><i style="background:#0A84FF"></i>action<b>#0A84FF</b></div>
+            <div><i style="background:#A9EF00"></i>parameter<b>#A9EF00</b></div>
+            <div><i style="background:#FFC53D"></i>state<b>#FFC53D</b></div>
+          </div>
+          <p class="skin__note">Five hues, each with a channel and a region. Saturation bounded by area: one hue never exceeds 4% of the viewport, all solid blocks 10%.</p>
+          <button class="btn btn--sm" data-skin-set="aeon" aria-pressed="true">APPLY AEON</button>
+        </div>
+
+        <div class="skin">
+          <div class="skin__hd"><b>REDSHIFT</b><span>580&ndash;650 nm</span></div>
+          <div class="skin__rows">
+            <div><i style="background:#FFB347"></i>measurement up<b>#FFB347</b></div>
+            <div><i style="background:#FF3B2F"></i>measurement down<b>#FF3B2F</b></div>
+            <div><i style="background:#FF6B3D"></i>action<b>#FF6B3D</b></div>
+            <div><i style="background:#FFE08A"></i>parameter<b>#FFE08A</b></div>
+            <div><i style="background:#FFD08A"></i>state<b>#FFD08A</b></div>
+          </div>
+          <p class="skin__note">Every hue collapses into one long-wavelength band so rhodopsin survives a dark room &mdash; the principle behind red cabin lighting, not an astrophysics reference. Luminance becomes the only carrier, which is why every delta already carries a sign and an arrow.</p>
+          <button class="btn btn--sm" data-skin-set="redshift" aria-pressed="false">APPLY REDSHIFT</button>
+        </div>
+
+        <div class="skin">
+          <div class="skin__hd"><b>EXTREME GRAYSCALE</b><span>deuteranopia mode</span></div>
+          <div class="skin__rows">
+            <div><i style="background:#FFFFFF"></i>measurement up<b>#FFFFFF</b></div>
+            <div><i style="background:#8A8A8A"></i>measurement down<b>#8A8A8A</b></div>
+            <div><i style="background:#C6C6C6"></i>action<b>#C6C6C6</b></div>
+            <div><i style="background:#E4E4E4"></i>parameter<b>#E4E4E4</b></div>
+            <div><i style="background:#D8D8D8"></i>state<b>#D8D8D8</b></div>
+          </div>
+          <p class="skin__note">A token remap, not <span class="u-hi">filter: grayscale(1)</span>. A filter destroys the one semantic that matters &mdash; direction &mdash; because it flattens the luminance split that carries it. Colour's job goes to three channels instead: glyph, weight, luminance.</p>
+          <button class="btn btn--sm" data-skin-set="grayscale" aria-pressed="false">APPLY GRAYSCALE</button>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- ---------------- BUTTONS ---------------- -->
   <section data-v="components" class="panel c-12" aria-label="Buttons">
@@ -2075,7 +2238,7 @@
   <span class="u-spacer"></span>
   <span class="sb-hint"><span class="kbd">CTRL</span><span class="kbd">K</span> COMMAND</span>
   <span class="sb-hint"><span class="kbd">?</span> KEYS</span>
-  <span>AEON 0.6.0 &middot; BUILD 79a0076b</span>
+  <span>AEON 0.6.0 &middot; BUILD 2b69b505</span>
 </footer>
 
 <!-- ======================================================================

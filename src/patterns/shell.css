@@ -262,3 +262,251 @@ body[data-view="redesign"] .workspace {
      container has a min-height. auto tracks still stretch to fill it. */
   grid-auto-rows: auto;
 }
+
+/* ==========================================================================
+   v0.6.0 — the tokens view
+   Three panels that document the system rather than sample it. They are lab
+   furniture, not kit components: nothing here ships in a product screen.
+   ========================================================================== */
+
+/* --- surface law: three rows, one column of numbers --------------------- */
+.surf { display: flex; flex-direction: column; border-top: var(--bd) solid var(--line); }
+
+.surf__v {
+  display: grid;
+  grid-template-columns: 46px 130px 46px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--sp-4);
+  padding: var(--sp-3) 0;
+  border-bottom: var(--bd) solid var(--line);
+}
+
+.surf__chip {
+  width: 46px;
+  height: 34px;
+  border: var(--bd) solid var(--line-2);
+}
+
+.surf__txt { display: flex; flex-direction: column; gap: 2px; }
+.surf__n {
+  font-family: var(--font-core);
+  font-size: var(--fs-11);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fg-1);
+}
+.surf__h {
+  font-family: var(--font-mono);
+  font-size: var(--fs-10);
+  color: var(--fg-3);
+}
+.surf__c {
+  font-family: var(--font-mono);
+  font-size: var(--fs-18);
+  font-variant-numeric: tabular-nums;
+  color: var(--fg-1);
+  text-align: right;
+}
+.surf__r {
+  font-family: var(--font-mono);
+  font-size: var(--fs-11);
+  line-height: 1.55;
+  color: var(--fg-3);
+}
+
+/* --- line ladder: one row, three groups -------------------------------- */
+.line-row {
+  display: grid;
+  grid-template-columns: 22px 60px 1fr 22px 60px 1fr 22px 60px 1fr;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-3);
+  padding: var(--sp-3) 0;
+}
+.line-row__sw { height: 3px; width: 22px; }
+
+/* --- hue map: six columns ---------------------------------------------- */
+.acc-row,
+.acc-hd {
+  display: grid;
+  grid-template-columns: 12px 78px 74px 40px 120px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--sp-4);
+  height: var(--row-h);
+  border-bottom: var(--bd) solid var(--line);
+  font-size: var(--fs-11);
+}
+.acc-hd {
+  height: 20px;
+  border-bottom-color: var(--line-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-9);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fg-4);
+}
+.acc-row:last-child { border-bottom: 0; }
+.acc-ch {
+  font-family: var(--font-mono);
+  font-size: var(--fs-10);
+  color: var(--fg-3);
+  white-space: nowrap;
+}
+.acc-chip--w { border: var(--bd) solid var(--line-3); }
+
+/* --- three faces ------------------------------------------------------- */
+.face-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: var(--bd) solid var(--line);
+}
+/* three faces, three fixed rows: the header, a 58px specimen slot, the note.
+   Without the fixed slot the three specimens sit on three different baselines
+   and the panel reads as three unrelated boxes. */
+.face {
+  display: grid;
+  grid-template-rows: auto 58px minmax(0, 1fr);
+  gap: var(--sp-3);
+  padding: var(--sp-4);
+  background: var(--void);
+}
+.face__hd {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  border-bottom: var(--bd) solid var(--line);
+  padding-bottom: var(--sp-2);
+}
+.face__hd b {
+  font-family: var(--font-core);
+  font-size: var(--fs-12);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--fg-1);
+  text-transform: uppercase;
+}
+.face__hd span {
+  font-family: var(--font-mono);
+  font-size: var(--fs-9);
+  color: var(--fg-3);
+  white-space: nowrap;
+}
+.face__spec {
+  display: flex;
+  align-items: center;
+  color: var(--fg-1);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.face__note {
+  font-family: var(--font-mono);
+  font-size: var(--fs-11);
+  line-height: 1.65;
+  color: var(--fg-3);
+}
+
+/* A note that documents a 1500px panel should not wrap at 78ch: the measure
+   rule exists to keep prose readable, and a six-line column of 9px mono at the
+   left of an empty panel is the opposite of readable. */
+.spec-note--wide {
+  max-width: none;
+  font-size: var(--fs-11);
+  line-height: 1.65;
+  color: var(--fg-3);
+}
+
+/* --- motion ladder ------------------------------------------------------ */
+.motion-list { display: flex; flex-direction: column; border-top: var(--bd) solid var(--line); }
+.motion-row {
+  display: grid;
+  grid-template-columns: 72px 56px 120px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--sp-4);
+  height: 26px;
+  border-bottom: var(--bd) solid var(--line);
+  font-family: var(--font-mono);
+  font-size: var(--fs-10);
+}
+.motion-k { color: var(--fg-1); }
+.motion-v { color: var(--fg-3); text-align: right; }
+.motion-row i { height: 3px; width: var(--w); background: var(--blue); }
+.motion-u { color: var(--fg-3); }
+
+/* --- material law: number, property, reason, count ---------------------- */
+.law-list { display: flex; flex-direction: column; border-top: var(--bd) solid var(--line); }
+.law-row {
+  display: grid;
+  grid-template-columns: 22px 140px minmax(0, 1fr) 24px;
+  align-items: center;
+  gap: var(--sp-4);
+  height: 24px;
+  border-bottom: var(--bd) solid var(--line);
+  font-family: var(--font-mono);
+  font-size: var(--fs-10);
+}
+.law-n { color: var(--fg-4); }
+.law-k { color: var(--red); }
+.law-w { color: var(--fg-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.law-c { color: var(--fg-1); text-align: right; font-variant-numeric: tabular-nums; }
+
+/* --- skins: three columns, one remap each ------------------------------- */
+.skin-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: var(--bd) solid var(--line);
+}
+.skin {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  gap: var(--sp-3);
+  padding: var(--sp-4);
+  background: var(--void);
+}
+.skin__hd {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding-bottom: var(--sp-2);
+  border-bottom: var(--bd) solid var(--line-2);
+}
+.skin__hd b {
+  font-family: var(--font-core);
+  font-size: var(--fs-12);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--fg-1);
+}
+.skin__hd span {
+  font-family: var(--font-mono);
+  font-size: var(--fs-9);
+  color: var(--fg-3);
+}
+.skin__rows { display: flex; flex-direction: column; }
+.skin__rows > div {
+  display: grid;
+  grid-template-columns: 10px 150px auto;
+  align-items: center;
+  gap: var(--sp-3);
+  height: 22px;
+  border-bottom: var(--bd) solid var(--line);
+  font-family: var(--font-mono);
+  font-size: var(--fs-10);
+  color: var(--fg-3);
+}
+.skin__rows > div:last-child { border-bottom: 0; }
+.skin__rows i { width: 10px; height: 10px; }
+.skin__rows b { color: var(--fg-1); font-weight: 400; }
+.skin__note {
+  font-family: var(--font-mono);
+  font-size: var(--fs-10);
+  line-height: 1.65;
+  color: var(--fg-3);
+  margin: 0;
+}
+.skin .btn { justify-self: start; }
