@@ -1,57 +1,88 @@
 /* ==========================================================================
    AEON COMPONENT UI KIT / tokens / type
-   Three families, three jobs. No serif: this is machine-issued copy.
+   v0.6.0 — the mock's trio, adopted, with the one rule that makes it safe.
+
+       Chakra Petch      the interface. Labels, chrome, captions, verbs.
+       Orbitron          display figures and large commands. Never a column.
+       Share Tech Mono   every number that sits next to another number.
+
+   Why the trio changed. v0.5.0 used Barlow for body and JetBrains Mono for
+   data. The mock used neither. Barlow is a humanist sans with a large
+   x-height: it reads as "modern SaaS", which is one of the four things this
+   release exists to not be. Chakra Petch is squared and technical; Share Tech
+   Mono has a slashed zero and a fixed advance; Orbitron is the only face here
+   that looks machined.
+
+   THE RULE THAT MAKES ORBITRON SAFE. Measured from the binary in this kit:
+   '1' advances 391 units and '8' advances 834 - a 2.1x difference - and GSUB
+   carries no `tnum`. So a figure set in Orbitron changes width when its digits
+   change. v0.5.0 answered that by banning Orbitron from numbers entirely,
+   which was the wrong lever: the mock wants Orbitron on the hero, and the
+   defect is not the face, it is the unconstrained box.
+
+   So the rule is positional, not typographic:
+
+       Orbitron may set a figure ONLY inside a fixed-width slot, right-aligned,
+       never in a column of other figures.
+
+   The slot holds the width; the digits move inside it. A panel whose hero
+   changes width on a tick is the defect. A hero whose digits change width
+   inside a slot that does not is a typeface doing its job.
    ========================================================================== */
 
 :root {
-  /* core  - chrome, nav, buttons, labels, section titles  (squared, technical) */
-  --font-core: "Chakra Petch", "Barlow", system-ui, sans-serif;
-  /* ui    - body copy, form values, descriptions                            */
-  --font-ui:   "Barlow", system-ui, -apple-system, sans-serif;
-  /* data  - prices, sizes, ids, timestamps, logs, terminal                  */
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  /* command - imperatives only. BUY / SELL / CLOSE ALL / ARMED / CONFIRM.
-     Never a price, a P&L, a balance, a lot size, a timestamp, or anything in
-     a column: Orbitron's digits differ 2.1x in advance width and it has no
-     tabular figures, so a number set in it jitters as it changes. The rule is
-     grammatical (words vs numerals), not a size threshold - a size threshold
-     would not survive the first mock that sets 11px caps.                   */
-  --font-command: "Orbitron", "Chakra Petch", system-ui, sans-serif;
+  --font-core: "Chakra Petch", system-ui, sans-serif;
+  --font-ui:   "Chakra Petch", system-ui, sans-serif;
+  --font-mono: "Share Tech Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: "Orbitron", "Chakra Petch", system-ui, sans-serif;
+  /* kept as the name the rest of the kit already uses */
+  --font-command: var(--font-display);
 
-  /* --- scale (rem so --ui-scale scales everything at once) --------------- */
-  --fs-9:  0.5625rem;   /*  9px  micro-label            */
-  --fs-10: 0.625rem;    /* 10px  nav, badge, table head */
-  --fs-11: 0.6875rem;   /* 11px  data, dense rows       */
-  --fs-12: 0.75rem;     /* 12px  UI base                */
-  --fs-13: 0.8125rem;   /* 13px  relaxed body           */
-  --fs-15: 0.9375rem;   /* 15px  prose                  */
-  --fs-18: 1.125rem;    /* 18px  panel hero             */
-  --fs-24: 1.5rem;      /* 24px  numeric hero           */
-  --fs-32: 2rem;        /* 32px  readout                */
+  /* --- scale ------------------------------------------------------------
+     One step tighter than v0.5.0 at the top, because the target is a 27"
+     2560x1440 panel wall and the mock's own scale lands at 30px for a hero,
+     not 32. Still a ladder: nine steps, no arbitrary sizes.
+     ---------------------------------------------------------------------- */
+  --fs-8:  0.5rem;      /*  8px  micro-label, registration marks */
+  --fs-9:  0.5625rem;   /*  9px  micro-label                     */
+  --fs-10: 0.625rem;    /* 10px  nav, badge, table head          */
+  --fs-11: 0.6875rem;   /* 11px  data, dense rows                */
+  --fs-12: 0.75rem;     /* 12px  UI base                         */
+  --fs-13: 0.8125rem;   /* 13px  relaxed body                    */
+  --fs-15: 0.875rem;    /* 14px  prose                           */
+  --fs-18: 1.0625rem;   /* 17px  panel hero                      */
+  --fs-24: 1.375rem;    /* 22px  numeric hero                    */
+  --fs-32: 1.875rem;    /* 30px  readout                         */
 
   --lh-tight: 1.15;
   --lh-ui:    1.40;
   --lh-prose: 1.60;
 
-  --tr-caps:  0.14em;   /* uppercase tracking  */
-  --tr-wide:  0.20em;   /* brand / section id  */
+  --tr-caps:  0.14em;
+  --tr-wide:  0.20em;
   --tr-num:   0.00em;
+
+  /* Share Tech Mono ships one weight. Synthetic bold on a mono at 9px is a
+     smear, so nothing in this kit asks it for 700 - emphasis is size, colour
+     or an inverse block. This token exists so the rule has a name. */
+  --fw-mono: 400;
 }
 
 /* --- roles --------------------------------------------------------------- */
 .t-core  { font-family: var(--font-core); }
-/* the only sanctioned use of --font-command: a verb, 18px or larger */
+.t-ui    { font-family: var(--font-ui); }
+.t-mono  { font-family: var(--font-mono); }
+
+/* a command: the verb on a block. Orbitron, uppercase, never a numeral */
 .t-cmd {
-  font-family: var(--font-command);
+  font-family: var(--font-display);
   font-weight: 700;
   font-size: var(--fs-18);
   letter-spacing: 0.02em;
   text-transform: uppercase;
 }
-.t-ui    { font-family: var(--font-ui); }
-.t-mono  { font-family: var(--font-mono); }
 
-/* micro-label: the single most used piece of typography in this kit */
+/* micro-label: the most used piece of typography in this kit */
 .lbl {
   font-family: var(--font-core);
   font-size: var(--fs-9);
@@ -64,7 +95,7 @@
 .lbl--dim { color: var(--fg-4); }
 .lbl--hi  { color: var(--fg-2); }
 
-/* data numerals: tabular + slashed zero, never let a column jitter */
+/* data numerals: tabular, slashed zero, never let a column jitter */
 .num {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums slashed-zero;
@@ -74,6 +105,17 @@
 .num--up   { color: var(--green); }
 .num--down { color: var(--red); }
 .num--flat { color: var(--fg-2); }
+
+/* Display figure: Orbitron inside a fixed slot, right-aligned. See the header
+   comment - the slot is what makes this legal, not the size. */
+.fig {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+  text-align: right;
+  display: block;
+}
 
 /* sign glyphs for redundant encoding (never colour alone) */
 .sign::before { content: "\2212"; margin-right: 1px; }

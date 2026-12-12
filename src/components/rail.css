@@ -23,12 +23,11 @@
   letter-spacing: 0.06em;
 }
 .closegrid .btn:not(.btn--solid-danger) {
-  background: var(--s-1);
-  box-shadow: inset 0 0 0 1px var(--line-2);
+  border-color: var(--line-2);
 }
 .closegrid .btn:not(.btn--solid-danger):hover {
   background: var(--s-2);
-  box-shadow: inset 0 0 0 1px var(--line-3);
+  border-color: var(--line-3);
 }
 
 /* --- numeric group -------------------------------------------------------
@@ -54,9 +53,8 @@
    -------------------------------------------------------------------------- */
 
 .btn.is-armed {
-  color: var(--gold);
-  box-shadow: inset 0 0 0 1px var(--gold), var(--glow-armed);
-  animation: armed-pulse 900ms steps(2) infinite;
+  color: var(--amber);
+  border-color: var(--amber);
 }
 @keyframes armed-pulse { 50% { opacity: 0.55; } }
 

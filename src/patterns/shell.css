@@ -22,7 +22,7 @@
    and :focus-within on every panel in the grid. A strip has no states, so
    its edge can live here. */
 .workspace > .strip {
-  box-shadow: inset 0 0 0 1px var(--line);
+  border: var(--bd) solid var(--line);
 }
 
 /* Gutter 1 = the v0.1 welded look: the gap IS the line, panels carry no edge. */
@@ -121,9 +121,10 @@ body[data-view="redesign"]   [data-v]:not([data-v~="redesign"]) {
 .sw:hover { background: var(--s-1); }
 .sw-chip {
   height: 26px;
-  /* the darkest steps are almost the page colour; without a visible edge
-     they read as an empty cell instead of a swatch */
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  /* #000 is the page. A swatch of #000 with no edge is not a swatch, it is a
+     hole - so this one carries a border, which is also what the surface law
+     says a boundary is. */
+  border: var(--bd) solid var(--line-2);
 }
 .sw-info {
   padding: 3px var(--sp-2) 4px;

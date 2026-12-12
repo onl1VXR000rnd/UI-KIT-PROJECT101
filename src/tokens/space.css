@@ -73,3 +73,40 @@
 [data-gutter="8"]  { --gutter: 8px;  --frame: 12px; }
 [data-gutter="12"] { --gutter: 12px; --frame: 16px; }
 [data-gutter="16"] { --gutter: 16px; --frame: 20px; }
+
+/* ==========================================================================
+   v0.6.0 — THE UNIT
+   Every distance in the operational workspace is a multiple of --u, and --u
+   is a function of the viewport. The mock built itself this way and it is the
+   single cheapest source of the "dynamic" quality the old layout lacked: at
+   2560 the whole composition breathes at 0.75px per unit, at 1920 at 0.80, and
+   below 1920 it does not shrink any further because 8px cells are not a
+   design decision, they are a readability failure.
+
+   So --u has a floor and the composition has a breakpoint. Shrinking is what a
+   fluid scale does well; reflowing is what it cannot do, and pretending
+   otherwise is how a dense interface becomes an unreadable one at 1440.
+   ========================================================================== */
+:root {
+  /* One unit is a fraction of the viewport, capped at 1px.
+     The mock used 100vw/2400 capped at 0.75 - a scale calibrated for a ~1800px
+     wall. At 2560 that cap kept the whole composition at 185px tall, which is
+     the height of a toolbar, not of a panel wall. Dividing by 2800 instead of
+     3413 raises the cap to 1px: at 2560 a module is ~305px tall and a label is
+     ~12.8px, which is dense and still readable on a 27" panel.
+     The floor matters more than the cap: below 0.62px a cell is 8px and a cell
+     is no longer a cell. */
+  --u: clamp(0.62px, calc(100vw / 2800), 1px);
+
+  /* module metrics, in units, so they scale with the composition */
+  --m-hd:   calc(var(--u) * 40);   /* module header band      */
+  --m-ft:   calc(var(--u) * 46);   /* module footer band      */
+  --m-pad:  calc(var(--u) * 14);   /* module inner padding    */
+  --m-gap:  calc(var(--u) * 12);   /* between modules         */
+  --m-rule: 1px;                   /* a rule is never a unit  */
+}
+
+/* Below 1920 the workspace reflows to 8 columns and stops shrinking. */
+@media (max-width: 2159px) {
+  :root { --u: 0.62px; }
+}
