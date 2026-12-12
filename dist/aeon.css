@@ -1,7 +1,7 @@
 /*!
  * AEON Component UI Kit v0.6.0
  * Dark-only control surface. Zero radius, zero shadow, zero decoration.
- * build fa0e6260
+ * build 79a0076b
  * Generated file - edit src/ and run ./build.sh
  */
 
@@ -505,9 +505,13 @@
      the height of a toolbar, not of a panel wall. Dividing by 2800 instead of
      3413 raises the cap to 1px: at 2560 a module is ~305px tall and a label is
      ~12.8px, which is dense and still readable on a 27" panel.
-     The floor matters more than the cap: below 0.62px a cell is 8px and a cell
-     is no longer a cell. */
-  --u: clamp(0.62px, calc(100vw / 2800), 1px);
+     The floor matters more than the cap, and the first floor was wrong. It was
+     0.62px, which put a 12u label at 7.4px below 2160 - a label that is present,
+     measured, and unreadable. A gate that counts elements cannot see that; a
+     density gate can, and now does (E4). The floor is 0.75px, so the smallest
+     caption in the system is 9px at every width and 11px at 2560. A fluid scale
+     on a dense interface should vary by a quarter, not by a factor of 1.6. */
+  --u: clamp(0.75px, calc(100vw / 2800), 1px);
 
   /* module metrics, in units, so they scale with the composition */
   --m-hd:   calc(var(--u) * 40);   /* module header band      */
@@ -519,7 +523,7 @@
 
 /* Below 1920 the workspace reflows to 8 columns and stops shrinking. */
 @media (max-width: 2159px) {
-  :root { --u: 0.62px; }
+  :root { --u: 0.75px; }
 }
 /* ==========================================================================
    AEON COMPONENT UI KIT / tokens / motion
@@ -2625,7 +2629,7 @@ hr { border: 0; border-top: var(--bd) solid var(--line); margin: 0; }
 }
 .panel:focus-within::before,
 .panel:focus-within::after {
-  border-color: var(--gold);
+  border-color: var(--focus);
   opacity: 1;
 }
 
@@ -2810,9 +2814,12 @@ hr { border: 0; border-top: var(--bd) solid var(--line); margin: 0; }
 
 .panel--live .panel-hd { border-bottom-color: var(--green-dim); }
 
-/* header accent rail, used on the cockpit's primary panel */
+/* Header accent rail, used on the cockpit's primary panel.
+   It was an inset box-shadow - a 2px bar drawn as light inside the header,
+   which is the "accent rail" DECISIONS #10 deleted. It is a border-left now:
+   same 2px, same place, but a rule instead of a painted light. */
 .panel--key .panel-hd {
-  box-shadow: inset 2px 0 0 var(--blue);
+  border-left: 2px solid var(--blue);
 }
 /* --- rail.css --- */
 /* ==========================================================================
@@ -3271,6 +3278,477 @@ hr { border: 0; border-top: var(--bd) solid var(--line); margin: 0; }
   justify-content: flex-end;
 }
 .exp-cell .meter { width: 26px; flex: 0 0 auto; }
+/* --- console.css --- */
+/* ==========================================================================
+   AEON COMPONENT UI KIT / patterns / console
+   v0.6.0 — view 01, the composed surface, re-cut on the material law.
+
+   WHAT CHANGED AND WHY IT IS THE WHOLE POINT
+
+   v0.5.0's console was seven cards floating on a void: 8px gutters, a border on
+   every panel, a 24px header band on every panel, 11px type that never scaled.
+   Read at 2560 it looked like a dashboard - the exact thing the brief rules out.
+
+   Three moves fix it, and none of them is a colour:
+
+     1. WELD. The gutter is 1px and the workspace background is the line, so two
+        neighbours share ONE hairline instead of owning two. Seven panels stop
+        being seven cards and become one rack. The panel border goes transparent
+        in this view only - the seam is already drawn by the gap.
+
+     2. SCALE WITH THE VIEWPORT. Every height and every font in this view is a
+        multiple of --u, the same unit the workspace uses. A row is 32u, not 22px,
+        so the rack is 29px per row at 2560 and 24px at 1920 instead of being
+        pixel-identical at both and wrong at one.
+
+     3. A HEADER IS A RULE, NOT A BAND. The rack header is 36u tall, black on
+        black, closed by a hairline, and its first cell is the module index. No
+        fill, no sheen, no 24px strip of grey that every panel pays for.
+
+   The corner ticks are suppressed here. In a welded rack they land on shared
+   seams and read as double marks; a registration mark is only a registration
+   mark when it is at an outside corner. The deck keeps its own.
+   ========================================================================== */
+
+body[data-view="console"] .workspace {
+  gap: 1px;
+  background: var(--line);
+  padding: 0;
+  padding-bottom: calc(var(--bar-h-3) + 1px);
+  border-top: var(--bd) solid var(--line-2);
+  /* Height, honestly. `fr` tracks resolve against a DEFINITE container, and a
+     container sized by min-height is not definite - so `1fr` behaves as
+     max-content and the rack ends up 28px taller than the window, with a
+     scrollbar it does not need. The rows are content-sized instead, and the
+     content was cut to the monitor: eleven positions, nine levels a side,
+     twelve log lines. At 2560x1440 that lands 11px inside the frame. */
+  grid-template-rows: min-content auto auto min-content;
+}
+
+/* the seam is the gap - a second border would draw it twice */
+body[data-view="console"] .workspace > .panel {
+  border-color: transparent;
+}
+body[data-view="console"] .workspace > .panel:focus-within {
+  border-color: transparent;
+  outline-offset: -2px;
+}
+body[data-view="console"] .panel::before,
+body[data-view="console"] .panel::after { display: none; }
+
+/* ==========================================================================
+   DECK — the tape above the rack
+   Six facts you need before you touch anything, in one 48u row. Not a panel:
+   a panel is something you look at, a deck is something you glance at.
+   ========================================================================== */
+.deck {
+  display: grid;
+  grid-template-columns: calc(var(--u) * 190) repeat(6, minmax(0, 1fr)) auto;
+  height: calc(var(--u) * 52);
+  border-bottom: var(--bd) solid var(--line-2);
+  background: var(--void);
+}
+
+.deck__c {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: calc(var(--u) * 5);
+  padding: 0 calc(var(--u) * 14);
+  border-left: var(--bd) solid var(--line);
+  min-width: 0;
+}
+.deck__c:first-child { border-left: 0; }
+
+.deck__k {
+  font-family: var(--font-core);
+  font-size: calc(var(--u) * 11);
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  color: var(--fg-4);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.deck__v {
+  font-family: var(--font-mono);
+  font-size: calc(var(--u) * 17);
+  line-height: 1;
+  color: var(--fg-1);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.deck__v--sym {
+  font-family: var(--font-core);
+  font-weight: 600;
+  font-size: calc(var(--u) * 18);
+  letter-spacing: 0.06em;
+}
+.deck__v--sym i {
+  font-style: normal;
+  font-weight: 400;
+  font-size: calc(var(--u) * 11);
+  letter-spacing: 0.1em;
+  color: var(--fg-3);
+  margin-left: calc(var(--u) * 6);
+}
+.deck__v--up   { color: var(--green); }
+.deck__v--down { color: var(--red); }
+
+/* the right end of the tape: a live state, not a number */
+.deck__c--end {
+  flex-direction: row;
+  align-items: center;
+  gap: calc(var(--u) * 10);
+  padding: 0 calc(var(--u) * 16);
+}
+
+/* ==========================================================================
+   RACK HEADER
+   index | title | meta ................ actions
+   ========================================================================== */
+.rack-hd {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 12);
+  height: calc(var(--u) * 36);
+  flex: 0 0 auto;
+  padding-right: calc(var(--u) * 8);
+  border-bottom: var(--bd) solid var(--line-2);
+}
+
+.rack-id {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  width: calc(var(--u) * 44);
+  flex: 0 0 auto;
+  border-right: var(--bd) solid var(--line);
+  font-family: var(--font-mono);
+  font-size: calc(var(--u) * 12);
+  letter-spacing: 0.06em;
+  color: var(--fg-4);
+  font-variant-numeric: tabular-nums;
+}
+
+.rack-t {
+  font-family: var(--font-core);
+  font-size: calc(var(--u) * 15);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  color: var(--fg-1);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.rack-meta {
+  font-family: var(--font-mono);
+  font-size: calc(var(--u) * 12);
+  line-height: 1;
+  color: var(--fg-3);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rack-hd .u-spacer { flex: 1; }
+
+.rack-acts {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+}
+
+/* icon buttons in a rack header: 26u square, hairline, no fill until hover */
+.rack-acts .btn {
+  height: calc(var(--u) * 26);
+  width: calc(var(--u) * 26);
+  border-color: var(--line);
+}
+
+/* ==========================================================================
+   TABLE — the blotter and the venue list share one metric
+   A row is 32u. The header is 28u and sits on a line-2 rule so the head is
+   separated from the body by weight, not by a fill.
+   ========================================================================== */
+body[data-view="console"] .tbl th {
+  height: calc(var(--u) * 28);
+  padding: 0 calc(var(--u) * 14);
+  font-size: calc(var(--u) * 11);
+  letter-spacing: 0.12em;
+  border-bottom: var(--bd) solid var(--line-2);
+}
+
+body[data-view="console"] .tbl td {
+  height: calc(var(--u) * 32);
+  padding: 0 calc(var(--u) * 14);
+  font-size: calc(var(--u) * 15);
+  border-bottom: var(--bd) solid var(--line);
+}
+
+body[data-view="console"] .tbl .c-sym {
+  font-size: calc(var(--u) * 15);
+  letter-spacing: 0.08em;
+}
+
+body[data-view="console"] .tbl .c-id {
+  font-size: calc(var(--u) * 12);
+}
+
+/* selection: a 2px edge on the left of the row, inside the geometry. The row
+   fill is the neutral --sel, not a hue - a selected row is a cursor, and a
+   cursor is not a signal. */
+body[data-view="console"] .tbl tbody tr[aria-selected="true"] {
+  background: var(--sel);
+  box-shadow: inset 2px 0 0 var(--blue);
+}
+
+/* --- blotter column contract ------------------------------------------ */
+.blotter col.c-sym  { width: 14%; }
+.blotter col.c-side { width: 8%; }
+.blotter col.c-qty  { width: 10%; }
+.blotter col.c-px   { width: 13%; }
+.blotter col.c-pnl  { width: 13%; }
+.blotter col.c-pct  { width: 10%; }
+.blotter col.c-exp  { width: 12%; }
+
+/* side marker: a 2px rail, no pill, no colour block */
+.side-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 6);
+  font-family: var(--font-core);
+  font-size: calc(var(--u) * 11);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.side-tag::before {
+  content: "";
+  width: 2px;
+  height: calc(var(--u) * 12);
+  background: currentColor;
+}
+.side-tag--long  { color: var(--green); }
+.side-tag--short { color: var(--red); }
+
+/* exposure cell: a 40u meter and its number, right-aligned as one object */
+.exp-cell {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 8);
+  justify-content: flex-end;
+}
+.exp-cell .meter {
+  width: calc(var(--u) * 40);
+  flex: 0 0 auto;
+  height: calc(var(--u) * 4);
+}
+
+/* ==========================================================================
+   FOOTER CELLS — the parameter bar
+   icon + label + value, divided by the same hairline as everything else.
+   The value outranks its caption (SOUL 5).
+   ========================================================================== */
+body[data-view="console"] .panel-ft--cells {
+  height: calc(var(--u) * 48);
+  border-top: var(--bd) solid var(--line-2);
+}
+body[data-view="console"] .panel-ft--cells > .cell {
+  gap: calc(var(--u) * 8);
+  padding: 0 calc(var(--u) * 14);
+}
+body[data-view="console"] .panel-ft--cells .cell__i {
+  width: calc(var(--u) * 14);
+  height: calc(var(--u) * 14);
+}
+body[data-view="console"] .panel-ft--cells .cell__k {
+  font-size: calc(var(--u) * 11);
+}
+body[data-view="console"] .panel-ft--cells .cell__v {
+  font-size: calc(var(--u) * 15);
+}
+
+/* plain footer line, used where a cell bar would be too much */
+body[data-view="console"] .panel-ft {
+  height: calc(var(--u) * 34);
+  padding: 0 calc(var(--u) * 14);
+  font-size: calc(var(--u) * 11);
+  border-top: var(--bd) solid var(--line-2);
+}
+
+/* ==========================================================================
+   DEPTH — the ladder
+   Ask rows descend to the spread, bids descend away from it. The fill is a
+   tint of the measurement hue, never a saturated block: at 20 rows, a solid
+   block per row is 20 saturated areas in one panel.
+   ========================================================================== */
+body[data-view="console"] .ladder-row {
+  grid-template-columns: minmax(0, 1fr) calc(var(--u) * 70);
+  height: calc(var(--u) * 26);
+  padding: 0 calc(var(--u) * 14);
+  font-size: calc(var(--u) * 14);
+}
+body[data-view="console"] .ladder-row .q { font-size: calc(var(--u) * 13); }
+body[data-view="console"] .ladder-row > i { top: 2px; bottom: 2px; }
+body[data-view="console"] .ladder-row:hover { background: var(--s-2); }
+
+body[data-view="console"] .ladder-mid {
+  height: calc(var(--u) * 34);
+  margin: 0;
+  padding: 0 calc(var(--u) * 14);
+  background: var(--void);
+  font-size: calc(var(--u) * 13);
+}
+body[data-view="console"] .ladder-mid .lbl { font-size: calc(var(--u) * 11); letter-spacing: 0.12em; }
+
+/* ==========================================================================
+   ORDER TICKET
+   ========================================================================== */
+body[data-view="console"] .ticket-side button {
+  height: calc(var(--u) * 38);
+  font-size: calc(var(--u) * 13);
+  letter-spacing: 0.16em;
+}
+body[data-view="console"] .ticket-body {
+  gap: calc(var(--u) * 10);
+  padding: calc(var(--u) * 14);
+}
+body[data-view="console"] .ticket-preview {
+  padding: calc(var(--u) * 10) calc(var(--u) * 14);
+  font-size: calc(var(--u) * 13);
+  gap: calc(var(--u) * 4) calc(var(--u) * 12);
+}
+body[data-view="console"] .ticket-ft {
+  padding: calc(var(--u) * 10) calc(var(--u) * 14);
+  gap: calc(var(--u) * 8);
+  margin-top: auto;
+  border-top: var(--bd) solid var(--line-2);
+}
+/* the ticket fills its module so the commit sits on the floor of the frame,
+   where the hand ends - not floating under the last field */
+body[data-view="console"] .ticket {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* steppers are 32u like every other control in the rack */
+body[data-view="console"] .stepper { height: calc(var(--u) * 32); }
+body[data-view="console"] .stepper .step {
+  width: calc(var(--u) * 30);
+  font-size: calc(var(--u) * 14);
+}
+
+/* the field grid inside the ticket, at rack scale */
+body[data-view="console"] .field-lbl {
+  font-size: calc(var(--u) * 11);
+  letter-spacing: 0.1em;
+}
+body[data-view="console"] .input,
+body[data-view="console"] .select {
+  height: calc(var(--u) * 32);
+  font-size: calc(var(--u) * 14);
+  padding: 0 calc(var(--u) * 10);
+}
+
+/* ==========================================================================
+   LOG
+   A log is the one element that is allowed to be long: its length is the
+   information. Rows are 30u, the level is a fixed 52u column so the eye can
+   scan severity without reading, and the message carries the only emphasis.
+   ========================================================================== */
+body[data-view="console"] .log-row {
+  display: grid;
+  grid-template-columns: 3px calc(var(--u) * 74) calc(var(--u) * 52) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: calc(var(--u) * 10);
+  height: calc(var(--u) * 30);
+  padding-right: calc(var(--u) * 14);
+  border-bottom: var(--bd) solid var(--line);
+  font-family: var(--font-mono);
+  font-size: calc(var(--u) * 13);
+  color: var(--fg-2);
+}
+body[data-view="console"] .log-row .sev {
+  align-self: stretch;
+  width: 3px;
+}
+body[data-view="console"] .log-row time { color: var(--fg-3); font-size: calc(var(--u) * 12); }
+body[data-view="console"] .log-row .lvl {
+  font-family: var(--font-core);
+  font-size: calc(var(--u) * 11);
+  letter-spacing: 0.12em;
+  color: var(--fg-3);
+}
+body[data-view="console"] .log-row .msg {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--fg-2);
+}
+body[data-view="console"] .log-row .msg em {
+  font-style: normal;
+  color: var(--fg-1);
+}
+body[data-view="console"] .log-row .badge {
+  height: calc(var(--u) * 18);
+  padding: 0 calc(var(--u) * 5);
+  font-size: calc(var(--u) * 10);
+}
+
+/* ==========================================================================
+   RISK — six meters, one rule
+   ========================================================================== */
+body[data-view="console"] .meter-row {
+  gap: calc(var(--u) * 5) calc(var(--u) * 12);
+}
+body[data-view="console"] .meter-row .lbl {
+  font-family: var(--font-core);
+  font-size: calc(var(--u) * 12);
+  letter-spacing: 0.08em;
+  color: var(--fg-3);
+  text-transform: uppercase;
+}
+body[data-view="console"] .meter-row .val {
+  font-size: calc(var(--u) * 14);
+}
+body[data-view="console"] .seg-meter { height: calc(var(--u) * 9); }
+body[data-view="console"] .risk-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(var(--u) * 16) calc(var(--u) * 20);
+  padding: calc(var(--u) * 16) calc(var(--u) * 14);
+  flex: 1 1 auto;
+  align-content: space-between;
+}
+
+/* ==========================================================================
+   SESSION
+   ========================================================================== */
+body[data-view="console"] .sess {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 14);
+  padding: calc(var(--u) * 14);
+  flex: 1 1 auto;
+  min-height: 0;
+}
+body[data-view="console"] .sess__top {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-bottom: var(--bd) solid var(--line);
+  padding-bottom: calc(var(--u) * 12);
+}
+body[data-view="console"] .kpi { gap: calc(var(--u) * 5); padding: 0 calc(var(--u) * 14); }
+body[data-view="console"] .kpi:first-child { padding-left: 0; }
+body[data-view="console"] .kpi-k { font-size: calc(var(--u) * 11); letter-spacing: 0.12em; }
+body[data-view="console"] .kpi-v { font-size: calc(var(--u) * 26); }
+body[data-view="console"] .kpi-d { font-size: calc(var(--u) * 11); }
+body[data-view="console"] .spark { height: calc(var(--u) * 52); }
 /* --- ladder.css --- */
 /* ==========================================================================
    AEON COMPONENT UI KIT / patterns / depth ladder
@@ -3972,7 +4450,17 @@ hr { border: 0; border-top: var(--bd) solid var(--line); margin: 0; }
   gap: calc(var(--u) * 6);
   align-self: end;
 }
-.cmd__close .btn { height: calc(var(--u) * 38); font-size: calc(var(--u) * 13); }
+/* CLOSE ALL is the narrowest cell in the kit that still has to hold two words
+   and a 2px edge. At the 0.75u floor its label needed 57px inside a 55px
+   button - a 2px overflow that only appears below 2160, which is exactly the
+   kind of defect a 2560-only screenshot never shows. The label gives up one
+   unit of size and two of padding; the verb stays whole. */
+.cmd__close .btn {
+  height: calc(var(--u) * 38);
+  font-size: calc(var(--u) * 12);
+  letter-spacing: 0.08em;
+  padding: 0 calc(var(--u) * 6);
+}
 
 /* the one solid block in the workspace appears only when it is armed */
 .cmd__close .btn--commit { display: none; }

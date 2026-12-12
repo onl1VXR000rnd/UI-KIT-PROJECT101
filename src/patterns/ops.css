@@ -571,7 +571,17 @@
   gap: calc(var(--u) * 6);
   align-self: end;
 }
-.cmd__close .btn { height: calc(var(--u) * 38); font-size: calc(var(--u) * 13); }
+/* CLOSE ALL is the narrowest cell in the kit that still has to hold two words
+   and a 2px edge. At the 0.75u floor its label needed 57px inside a 55px
+   button - a 2px overflow that only appears below 2160, which is exactly the
+   kind of defect a 2560-only screenshot never shows. The label gives up one
+   unit of size and two of padding; the verb stays whole. */
+.cmd__close .btn {
+  height: calc(var(--u) * 38);
+  font-size: calc(var(--u) * 12);
+  letter-spacing: 0.08em;
+  padding: 0 calc(var(--u) * 6);
+}
 
 /* the one solid block in the workspace appears only when it is armed */
 .cmd__close .btn--commit { display: none; }

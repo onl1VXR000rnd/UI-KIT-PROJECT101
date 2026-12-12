@@ -55,7 +55,7 @@
 }
 .panel:focus-within::before,
 .panel:focus-within::after {
-  border-color: var(--gold);
+  border-color: var(--focus);
   opacity: 1;
 }
 
@@ -240,7 +240,10 @@
 
 .panel--live .panel-hd { border-bottom-color: var(--green-dim); }
 
-/* header accent rail, used on the cockpit's primary panel */
+/* Header accent rail, used on the cockpit's primary panel.
+   It was an inset box-shadow - a 2px bar drawn as light inside the header,
+   which is the "accent rail" DECISIONS #10 deleted. It is a border-left now:
+   same 2px, same place, but a rule instead of a painted light. */
 .panel--key .panel-hd {
-  box-shadow: inset 2px 0 0 var(--blue);
+  border-left: 2px solid var(--blue);
 }
