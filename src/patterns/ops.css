@@ -496,9 +496,13 @@
 }
 .cmd__filters .btn { height: calc(var(--u) * 34); font-size: calc(var(--u) * 13); }
 
+/* The middle column carries the swap figure and the TP/SL pair. At 76u the
+   swap label needed 74px inside a 69px cell once the label floor rose to 12u -
+   the column is 86u so the figure fits at both ends of the unit range, and the
+   two 1fr sides give up 5u each, which they can afford. */
 .cmd__exec {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) calc(var(--u) * 76) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) calc(var(--u) * 86) minmax(0, 1fr);
   gap: calc(var(--u) * 6);
 }
 
@@ -507,7 +511,7 @@
 .cmd__swap {
   text-align: center;
   font-family: var(--font-core);
-  font-size: calc(var(--u) * 10);
+  font-size: calc(var(--u) * 12);
   letter-spacing: 0.02em;
   color: var(--fg-4);
   padding-top: calc(var(--u) * 3);

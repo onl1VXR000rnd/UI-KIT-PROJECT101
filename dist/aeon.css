@@ -1,7 +1,7 @@
 /*!
  * AEON Component UI Kit v0.6.0
  * Dark-only control surface. Zero radius, zero shadow, zero decoration.
- * build 254986d7
+ * build 113f34c2
  * Generated file - edit src/ and run ./build.sh
  */
 
@@ -1724,22 +1724,28 @@ hr { border: 0; border-top: var(--bd) solid var(--line); margin: 0; }
   align-items: center;
   justify-content: center;
   gap: calc(var(--u) * 5);
-  padding: 0 calc(var(--u) * 8);
+  /* 6u, not 8u: Orbitron is a wide face and "EXECUTE LONG" needed 99px inside
+     97 at 2560 once the swap column took its 5u back. The verb keeps its size;
+     the padding gives up the difference, because the word is the component. */
+  padding: 0 calc(var(--u) * 6);
   min-width: 0;
 }
 .btn--exec .btn__verb {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: calc(var(--u) * 24);
+  font-size: calc(var(--u) * 23);
   letter-spacing: 0.06em;
   line-height: 1;
   white-space: nowrap;
 }
 .btn--exec .btn__role {
   font-family: var(--font-core);
-  font-size: calc(var(--u) * 11);
+  font-size: calc(var(--u) * 12);
   font-weight: 400;
-  letter-spacing: 0.07em;
+  /* 0.02em, not 0.07: "EXECUTE LONG" is the longest role in the kit and the
+     tracking alone was 6px of a 97px cell. The role is a caption; the verb is
+     the component. */
+  letter-spacing: 0.02em;
   line-height: 1;
   text-transform: uppercase;
   opacity: 0.62;
@@ -1768,7 +1774,7 @@ hr { border: 0; border-top: var(--bd) solid var(--line); margin: 0; }
 .btn--exec .btn__data i {
   font-family: var(--font-mono);
   font-style: normal;
-  font-size: calc(var(--u) * 11);
+  font-size: calc(var(--u) * 12);
   letter-spacing: 0.02em;
   line-height: 1;
   opacity: 0.70;
@@ -3362,7 +3368,7 @@ body[data-view="console"] .panel::after { display: none; }
 
 .deck__k {
   font-family: var(--font-core);
-  font-size: calc(var(--u) * 11);
+  font-size: calc(var(--u) * 12);
   font-weight: 400;
   letter-spacing: 0.1em;
   line-height: 1;
@@ -3388,7 +3394,7 @@ body[data-view="console"] .panel::after { display: none; }
 .deck__v--sym i {
   font-style: normal;
   font-weight: 400;
-  font-size: calc(var(--u) * 11);
+  font-size: calc(var(--u) * 12);
   letter-spacing: 0.1em;
   color: var(--fg-3);
   margin-left: calc(var(--u) * 6);
@@ -3478,7 +3484,7 @@ body[data-view="console"] .panel::after { display: none; }
 body[data-view="console"] .tbl th {
   height: calc(var(--u) * 28);
   padding: 0 calc(var(--u) * 14);
-  font-size: calc(var(--u) * 11);
+  font-size: calc(var(--u) * 12);
   letter-spacing: 0.12em;
   border-bottom: var(--bd) solid var(--line-2);
 }
@@ -3522,7 +3528,7 @@ body[data-view="console"] .tbl tbody tr[aria-selected="true"] {
   align-items: center;
   gap: calc(var(--u) * 6);
   font-family: var(--font-core);
-  font-size: calc(var(--u) * 11);
+  font-size: calc(var(--u) * 12);
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -3567,7 +3573,7 @@ body[data-view="console"] .panel-ft--cells .cell__i {
   height: calc(var(--u) * 14);
 }
 body[data-view="console"] .panel-ft--cells .cell__k {
-  font-size: calc(var(--u) * 11);
+  font-size: calc(var(--u) * 12);
 }
 body[data-view="console"] .panel-ft--cells .cell__v {
   font-size: calc(var(--u) * 15);
@@ -3577,7 +3583,7 @@ body[data-view="console"] .panel-ft--cells .cell__v {
 body[data-view="console"] .panel-ft {
   height: calc(var(--u) * 34);
   padding: 0 calc(var(--u) * 14);
-  font-size: calc(var(--u) * 11);
+  font-size: calc(var(--u) * 12);
   border-top: var(--bd) solid var(--line-2);
 }
 
@@ -3604,7 +3610,7 @@ body[data-view="console"] .ladder-mid {
   background: var(--void);
   font-size: calc(var(--u) * 13);
 }
-body[data-view="console"] .ladder-mid .lbl { font-size: calc(var(--u) * 11); letter-spacing: 0.12em; }
+body[data-view="console"] .ladder-mid .lbl { font-size: calc(var(--u) * 12); letter-spacing: 0.12em; }
 
 /* ==========================================================================
    ORDER TICKET
@@ -3645,7 +3651,7 @@ body[data-view="console"] .stepper .step {
 
 /* the field grid inside the ticket, at rack scale */
 body[data-view="console"] .field-lbl {
-  font-size: calc(var(--u) * 11);
+  font-size: calc(var(--u) * 12);
   letter-spacing: 0.1em;
 }
 body[data-view="console"] .input,
@@ -3680,7 +3686,7 @@ body[data-view="console"] .log-row .sev {
 body[data-view="console"] .log-row time { color: var(--fg-3); font-size: calc(var(--u) * 12); }
 body[data-view="console"] .log-row .lvl {
   font-family: var(--font-core);
-  font-size: calc(var(--u) * 11);
+  font-size: calc(var(--u) * 12);
   letter-spacing: 0.12em;
   color: var(--fg-3);
 }
@@ -3697,7 +3703,7 @@ body[data-view="console"] .log-row .msg em {
 body[data-view="console"] .log-row .badge {
   height: calc(var(--u) * 18);
   padding: 0 calc(var(--u) * 5);
-  font-size: calc(var(--u) * 10);
+  font-size: calc(var(--u) * 12);
 }
 
 /* ==========================================================================
@@ -3745,9 +3751,9 @@ body[data-view="console"] .sess__top {
 }
 body[data-view="console"] .kpi { gap: calc(var(--u) * 5); padding: 0 calc(var(--u) * 14); }
 body[data-view="console"] .kpi:first-child { padding-left: 0; }
-body[data-view="console"] .kpi-k { font-size: calc(var(--u) * 11); letter-spacing: 0.12em; }
+body[data-view="console"] .kpi-k { font-size: calc(var(--u) * 12); letter-spacing: 0.12em; }
 body[data-view="console"] .kpi-v { font-size: calc(var(--u) * 26); }
-body[data-view="console"] .kpi-d { font-size: calc(var(--u) * 11); }
+body[data-view="console"] .kpi-d { font-size: calc(var(--u) * 12); }
 body[data-view="console"] .spark { height: calc(var(--u) * 52); }
 /* --- ladder.css --- */
 /* ==========================================================================
@@ -4375,9 +4381,13 @@ body[data-view="console"] .spark { height: calc(var(--u) * 52); }
 }
 .cmd__filters .btn { height: calc(var(--u) * 34); font-size: calc(var(--u) * 13); }
 
+/* The middle column carries the swap figure and the TP/SL pair. At 76u the
+   swap label needed 74px inside a 69px cell once the label floor rose to 12u -
+   the column is 86u so the figure fits at both ends of the unit range, and the
+   two 1fr sides give up 5u each, which they can afford. */
 .cmd__exec {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) calc(var(--u) * 76) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) calc(var(--u) * 86) minmax(0, 1fr);
   gap: calc(var(--u) * 6);
 }
 
@@ -4386,7 +4396,7 @@ body[data-view="console"] .spark { height: calc(var(--u) * 52); }
 .cmd__swap {
   text-align: center;
   font-family: var(--font-core);
-  font-size: calc(var(--u) * 10);
+  font-size: calc(var(--u) * 12);
   letter-spacing: 0.02em;
   color: var(--fg-4);
   padding-top: calc(var(--u) * 3);

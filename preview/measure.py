@@ -108,16 +108,45 @@ PROBES = """
         over.push([el.className.toString().slice(0, 30), el.scrollWidth, el.clientWidth]);
     });
   });
+  /* DENSITY. The unit floor was 0.62px for a release, which put a 12u label at
+     7.4px below 2160 - present, measured, unreadable. Counting elements cannot
+     see that; counting rendered font sizes can. 9px is the floor, and it is a
+     floor rather than a target: one label at 8.9px fails the build. */
+  const tiny = [];
+  document.querySelectorAll("body *").forEach(el => {
+    if (!el.offsetParent) return;
+    if (!el.textContent || !el.textContent.trim()) return;
+    if (el.children.length) return;                 // leaf text only
+    const fs = parseFloat(getComputedStyle(el).fontSize);
+    if (fs && fs < 9) tiny.push([el.className.toString().slice(0, 30), el.textContent.trim().slice(0, 18), +fs.toFixed(1)]);
+  });
+
   const mods = [...document.querySelectorAll(".mod")].filter(m => m.offsetParent);
   const idx = mods.map(m => m.dataset.mod).filter(Boolean);
   const deck = q(".mod--acct").getBoundingClientRect();
   return {
-    missing, over, idx, mods: mods.length,
+    missing, over, idx, tiny, mods: mods.length,
     deckH: Math.round(deck.height),
     u: getComputedStyle(document.documentElement).getPropertyValue("--u")
   };
 }
 """
+
+DENSITY = """
+() => {
+  const tiny = [];
+  document.querySelectorAll("body *").forEach(el => {
+    if (!el.offsetParent) return;
+    if (!el.textContent || !el.textContent.trim()) return;
+    if (el.children.length) return;
+    const fs = parseFloat(getComputedStyle(el).fontSize);
+    if (fs && fs < 9) tiny.push([el.className.toString().slice(0, 26), el.textContent.trim().slice(0, 16), +fs.toFixed(1)]);
+  });
+  return tiny;
+}
+"""
+
+VIEWS = ("console", "components", "patterns", "tokens", "spec", "gate")
 
 SLIDER = """
 () => {
@@ -181,13 +210,29 @@ async def main():
                 fails.append(f"{tag} missing element {m[0]} ({m[1]})")
             for o in r["over"]:
                 fails.append(f"{tag} overflow {o[0]} {o[1]}>{o[2]}")
+            for t in r.get("tiny", [])[:3]:
+                fails.append(f"{tag} density {t[0]} \"{t[1]}\" at {t[2]}px (floor 9)")
             if len(r["idx"]) != r["mods"]:
                 fails.append(f"{tag} {r['mods'] - len(r['idx'])} module(s) without an index")
             if errs:
                 fails.append(f"{tag} js: {errs[:2]}")
+            # density is a property of EVERY view, not just the one the
+            # inventory lives in: the first run of this check missed 22 labels
+            # in the console because the console was hidden while it measured.
+            for v in VIEWS:
+                await pg.evaluate(f"document.body.dataset.view='{v}'")
+                await pg.wait_for_timeout(120)
+                t = await pg.evaluate(DENSITY)
+                for x in t[:2]:
+                    fails.append(f"{tag} density[{v}] {x[0]} \"{x[1]}\" at {x[2]}px (floor 9)")
+                if t:
+                    print(f"       {v:<11} tiny {len(t)}  e.g. {t[0][0]} {t[0][2]}px")
+            await pg.evaluate("document.body.dataset.view='components'")
+            await pg.wait_for_timeout(150)
+
             print(f"{tag:>5}  mods {r['mods']}  indexed {len(r['idx'])}  "
                   f"deck {r['deckH']}px  missing {len(r['missing'])}  "
-                  f"overflow {len(r['over'])}  js {len(errs)}")
+                  f"overflow {len(r['over'])}  tiny {len(r.get('tiny', []))}  js {len(errs)}")
 
             if w == 2560:
                 s = await pg.evaluate(SLIDER)

@@ -1,5 +1,68 @@
 # Changelog
 
+## v0.6.0 "ENGINEERED" — 2026-12-12
+
+A substantial redesign, not a restyle. The brief asked for three foundations — solid/flat
+surface, strict orthogonal geometry, dynamic modular composition — and the first two are
+negative rules, so the release began by making them enforceable.
+
+### Added
+
+- **`tools/law.py`** — eight banned properties (text-shadow, backdrop-filter, filter,
+  radial and linear gradient, uniform inset rim, border-radius, glow token), each with the
+  reason it is banned. Fails the build. Found 14 breaches on its first run.
+- **`src/patterns/console.css`** — view 01 rebuilt as one welded rack: 1px gutter where the
+  gap *is* the hairline, a 52u deck, rack headers with module indices, and every height and
+  font a multiple of `--u`.
+- **`src/patterns/ops.css`** — the four-module workspace (account, P&L, timeframe, command
+  pad) with no header bands: a title lives inside the body where the content needs it.
+- **TCBS** — five tones, two modes, the verb/data block with a 1px black seam, and the group
+  rule that stops the dangerous button from being the fourth of five equals.
+- **A sixth view that is evidence, not a demo** — the Gate: four gates, the contrast matrix
+  across three skins, three widths, and the eight defects the gates caught.
+- **`preview/measure.py`** — 57 inventory selectors, layout assertions, and a density floor
+  of 9px on rendered text across all six views at three widths.
+
+### Changed
+
+- **Six surface steps → two values.** `#000000` structure, `#111111` agency. The 2.2% header
+  sheen and the inset rim on twelve panels are gone; a panel is a hole bounded by a rule.
+- **Six accents → five**, each with a channel and a region. Lime stays and takes parameter.
+  Gold is retired — it was 11° from amber, the hue this kit invented rather than the one the
+  mock asked for.
+- **Glow: three states → zero.** Armed and critical are 2px edges. Focus is white 2px.
+- **Fonts: Barlow and JetBrains Mono → Chakra Petch, Orbitron, Share Tech Mono** (32.4 KB,
+  self-hosted). The Orbitron rule is positional, not typographic: display figures only,
+  inside a fixed slot, right-aligned, never in a column.
+- **`--u`, one unit per viewport**, `clamp(0.75px, 100vw/2800, 1px)`. Below 2160 the
+  composition reflows to eight columns and the unit stops shrinking.
+
+### Removed
+
+- `matrix.css`, `readout.css`, `cmdpad.css`, `cmdpad.js` — the v0.5.0 attempt at the same
+  three panels. The port supersedes them, and dead CSS that still compiles is debt that
+  reads as a feature.
+- The "Trading OS Redesign" view — 440 lines demonstrating the previous design in the
+  previous material. A page that demonstrates a superseded system is worse than an empty
+  one, because it is believed.
+
+### Fixed
+
+- **`--u` floored at 0.62px** put a 12u label at 7.4px below 2160 — present, measured,
+  unreadable. The floor is 0.75px and the density gate now asserts it.
+- **The command pad's side rail had no `data-v`**, so it rendered in all six views.
+- **Panel focus ticks were still gold** two commits after gold was retired: the alias kept
+  the old hue alive through its own deletion.
+- **The key-panel accent rail** was a 2px inset box-shadow — a bar of light painted inside
+  the header, passing the law because it was not 1px. It is a border now.
+- **`1fr` tracks resolved as max-content** against a container sized by `min-height`,
+  pushing the console 28px past the window.
+
+### Superseded
+
+v0.5.0 "SOUL" is parked at P3. P4–P9 would have built the log, the timeframe strip and the
+worked example in a material this release replaces.
+
 ## Unreleased — v0.5.0 "SOUL"
 
 Scope signed off 2026-12-11. **Built through P3** — P0–P2 approved at the gate,

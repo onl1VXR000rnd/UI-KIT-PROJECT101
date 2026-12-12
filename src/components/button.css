@@ -202,22 +202,28 @@
   align-items: center;
   justify-content: center;
   gap: calc(var(--u) * 5);
-  padding: 0 calc(var(--u) * 8);
+  /* 6u, not 8u: Orbitron is a wide face and "EXECUTE LONG" needed 99px inside
+     97 at 2560 once the swap column took its 5u back. The verb keeps its size;
+     the padding gives up the difference, because the word is the component. */
+  padding: 0 calc(var(--u) * 6);
   min-width: 0;
 }
 .btn--exec .btn__verb {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: calc(var(--u) * 24);
+  font-size: calc(var(--u) * 23);
   letter-spacing: 0.06em;
   line-height: 1;
   white-space: nowrap;
 }
 .btn--exec .btn__role {
   font-family: var(--font-core);
-  font-size: calc(var(--u) * 11);
+  font-size: calc(var(--u) * 12);
   font-weight: 400;
-  letter-spacing: 0.07em;
+  /* 0.02em, not 0.07: "EXECUTE LONG" is the longest role in the kit and the
+     tracking alone was 6px of a 97px cell. The role is a caption; the verb is
+     the component. */
+  letter-spacing: 0.02em;
   line-height: 1;
   text-transform: uppercase;
   opacity: 0.62;
@@ -246,7 +252,7 @@
 .btn--exec .btn__data i {
   font-family: var(--font-mono);
   font-style: normal;
-  font-size: calc(var(--u) * 11);
+  font-size: calc(var(--u) * 12);
   letter-spacing: 0.02em;
   line-height: 1;
   opacity: 0.70;

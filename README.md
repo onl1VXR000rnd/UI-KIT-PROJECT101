@@ -1,11 +1,11 @@
 # AEON Component UI Kit
 
-**v0.3.0** · Dark-only control surface for technical operators.
+**v0.6.0 "ENGINEERED"** · Dark-only control surface for technical operators.
 
 A UI kit for interfaces that are used, not demoed. Built for AEON‑LTX Trading OS:
 2560×1440 @ 27″, keyboard-first, high information density, no light mode, no mobile.
 
-> Zero radius. Zero shadow. One accent per job. Nothing decorative.
+> Zero radius. Zero shadow. Two surfaces. Five hues, one job each. Nothing decorative.
 
 ## Live preview
 
@@ -18,8 +18,9 @@ A UI kit for interfaces that are used, not demoed. Built for AEON‑LTX Trading 
 ## Why this exists
 
 Most component libraries optimise for being inoffensive and end up looking like nothing.
-AEON takes the opposite bet: a near-black luminance ladder, hairline structure, hard
-square geometry, and colour that is only ever allowed to mean something.
+AEON takes the opposite bet: a single black surface, hairline structure, hard square
+geometry, and colour that is only ever allowed to mean something. Depth is a rule, never
+a light — no gradient, no shadow, no glow, anywhere.
 
 The visual language is an instrument panel, not a website. If a pixel does not carry
 information, it is a bug.
@@ -54,15 +55,16 @@ the CSS never depends on JS internals.
 aeon-ui-kit/
 ├── index.html              the whole lab — six views, one page
 ├── dist/aeon.css           bundle — drop this into a project
-├── fonts/                  self-hosted woff2 (Barlow · Chakra Petch · JetBrains Mono)
-├── build.sh                concatenates src/ into dist/
-├── preview/                snapshots, gates, and the scripts that take them
+├── fonts/                  self-hosted woff2 (Chakra Petch · Orbitron · Share Tech Mono)
+├── build.sh                concatenates src/ into dist/, refuses a drifted hash
+├── tools/                  law.py (banned properties) · contrast.py (WCAG pairs)
+├── preview/                measure.py (inventory + layout + density) · snapshots
 ├── src/
 │   ├── tokens/             color · type · space · motion
 │   ├── base/               reset · chrome · type · util · fonts
-│   ├── components/         button · form · table · panel · matrix · readout · strip · …
-│   ├── patterns/           shell · blotter · ladder · cmdpad
-│   └── js/                 core.js · cmdpad.js (components) · lab.js (demo only)
+│   ├── components/         button (TCBS) · form · table · panel · meter · strip · …
+│   ├── patterns/           shell · console · blotter · ladder · ops
+│   └── js/                 core.js · cmd.js (command pad) · lab.js (demo only)
 ├── docs/                   INDEX · SOUL · DECISIONS · JURISDICTION · INTAKE · PANEL-FRAME · PLAN · …
 └── CHANGELOG.md
 ```
@@ -70,18 +72,18 @@ aeon-ui-kit/
 ### Six views, one page
 
 `index.html` is a single shell with six views. Nav switches them, `Ctrl+1`…`Ctrl+6` does the
-same from the keyboard, and the hash keeps them linkable (`index.html#redesign`). CSS does the
+same from the keyboard, and the hash keeps them linkable (`index.html#gate`). CSS does the
 hiding via `body[data-view]`, so the lab still reads with JavaScript off — it just stays on
 whichever view the markup defaults to.
 
 | # | View | Contains |
 |---|---|---|
-| 01 | Console | the composed trading surface — 7 panels |
+| 01 | Console | the composed trading surface — one welded rack, 7 panels |
 | 02 | Components | the primitive catalog — 7 panels |
 | 03 | Patterns | index, row rhythm, armed action, panel anatomy |
-| 04 | Tokens | surface ladder, accents, type system |
-| 05 | Spec | five rules, focus contract, spacing ladder, locked decisions |
-| 06 | Trading OS | the AEON-LTX console rebuilt on kit primitives |
+| 04 | Tokens | surface law, hue map, three faces, motion, the law itself, skins |
+| 05 | Spec | eight rules, focus contract, spacing ladder, locks, inventory, refusals |
+| 06 | Gate | the evidence: four gates, contrast matrix, three widths, eight caught defects |
 
 ### Controls
 
@@ -104,9 +106,11 @@ crop": [`docs/JURISDICTION.md`](docs/JURISDICTION.md).
 Every document, with its status and a reading order for a cold start:
 [`docs/INDEX.md`](docs/INDEX.md).
 
-**v0.5.0 "SOUL" is signed and not yet built** — five panels from `panels-v18`, a frame
-for each, `#6AFF00`, Orbitron bounded to commands. Scope: [`docs/INTAKE-panels-v18.md`](docs/INTAKE-panels-v18.md)
-§7–§9. Phase order: [`docs/PLAN-v0.5.0.md`](docs/PLAN-v0.5.0.md).
+**v0.6.0 "ENGINEERED" is built.** v0.5.0's P4–P9 were parked: building the log, the
+timeframe strip and the worked example in a material that was about to be replaced would
+have meant building five things twice. The decisions are in
+[`docs/DECISIONS.md`](docs/DECISIONS.md) — locks 1–16 with the v0.5.0 and v0.6.0
+amendments, and four new locks on the surface, the palette, the unit and the inventory.
 
 Edit `src/`, then:
 
@@ -116,25 +120,48 @@ Edit `src/`, then:
 
 ---
 
-## The five rules
+## The material law
 
-1. **Hierarchy comes from luminance, never from shadow.**
-   Seven surface steps, each ~1.5–2.6× the previous. Lines are cool white at 14/26/42%.
+Three foundations from the brief, and two of them are negative rules. A negative rule in
+a document is a preference; a negative rule that fails a build is a law. `tools/law.py`
+is the second kind.
 
-2. **One hue, one job.**
-   Blue = interaction. Green = live/up. Red = down/breach. Orange = degraded.
-   Gold = focus/armed. Navy = structure (not an accent).
+1. **Black is structure. One grey is agency.**
+   `#000000` for every surface that holds information, `#111111` for what you can press,
+   and nothing else. Six steps of grey are six chances to fake depth.
 
-3. **High chroma lives on small areas.**
-   Accents may touch ≤5% of the screen. Large surfaces stay low-chroma. Saturation scales
-   inversely with area.
+2. **Hierarchy is a rule and a value step. Never a light.**
+   Zero gradients, zero shadows, zero inset rims, zero glow. Depth is a 1px hairline.
 
-4. **Gold is the locus of control.**
-   Whatever holds focus is outlined gold — the panel, the field, the button. You always
-   know where you are. This is also the only reason gold exists outside EXECUTE.
+3. **One hue, one job — plus a channel and a region.**
+   Green = measurement up. Red = measurement down and destruction. Blue = action.
+   Lime = parameter. Amber = state. White = focus, which is not a meaning.
 
-5. **Glow is a signal, not a style.**
-   Three states only: focus, critical, armed. Everywhere else, a 1px line does the work.
+4. **Saturated area is bounded.**
+   One hue ≤ 4% of the viewport; all solid blocks ≤ 10%. A solid fill is the loudest
+   thing on a dark screen, so there is at most one per panel.
+
+5. **Focus is white, 2px.** An affordance does not get to spend a hue.
+
+6. **State is a doubled edge, never a glow.** Nothing in this kit emits light.
+
+7. **A destructive action is armed, never one click.**
+
+8. **No element leaves the build without a written reason.** The inventory is a test.
+
+---
+
+## Gates
+
+Four, and each one can fail. They run before every commit.
+
+| Gate | Command | Asserts |
+|---|---|---|
+| Material law | `python3 tools/law.py` | 8 banned properties, 0 breaches |
+| Inventory | `python3 preview/measure.py` | 57 selectors × 3 widths, 0 overflow, 0 text under 9px |
+| Contrast | `python3 tools/contrast.py` | 3 skins × 14 pairs, AA on every text pair |
+| Build contract | `./build.sh` | markup and stylesheet share a content hash |
+
 
 ---
 

@@ -7,9 +7,9 @@ to the visual language, not a preference.
 |---|---|---|
 | 1 | Name: **AEON Component UI Kit** | — |
 | 2 | Built from scratch, no inheritance from Kertas | Different design language entirely |
-| 3 | **Border radius 0 everywhere**, enforced by `* { border-radius: 0 !important }`. **No exceptions** — badges, chips, ticks, tooltips, range thumbs, scrollbars included | Geometry is the identity. An exception granted to a 2px chip is an exception granted to the next component that asks |
+| 3 | **Border radius 0 everywhere**, enforced by `* { border-radius: 0 !important }`. **No exceptions** — badges, chips, ticks, tooltips, range thumbs, scrollbars included. A dot may be 50% because a circle is a dot, not a corner | Geometry is the identity. An exception granted to a 2px chip is an exception granted to the next component that asks |
 | 4 | **Dark only.** No light mode | Operator context, 8h sessions |
-| 5 | Green = up, Red = down (international convention) | Plus `+ / −` signs and `▲ / ▼` for redundancy |
+| 5 | Green `#1EE600` = up, Red `#FF1A1A` = down | Plus `+ / −` signs and `▲ / ▼` for redundancy |
 | 6 | **Header-only navigation.** No side rail | Screen real estate belongs to data |
 | 7 | Desktop only. No mobile / tablet breakpoints | Product has no consumer market |
 | 8 | High saturation, bounded by area and role | See COLOR.md |
@@ -26,46 +26,61 @@ to the visual language, not a preference.
 
 ## Colour roles
 
-- **Electric blue `#2E7BFF` — primary.** Owns interaction: focus borders, active tabs,
-  selected rows, links, hover borders.
-- **Green `#6AFF00` — secondary.** Owns system state: live feed, streaming, connected,
-  positive P&L. Never a fill behind white text (1.32:1); if a filled up-state is ever
-  needed the label is black (15.9:1).
-- **Red `#FF3B4E`** — negative P&L, destructive, breach.
-- **Orange `#FF8A1F`** — degraded: latency, stale, partial fill.
-- **Gold `#FFC53D`** — privileged: focus ring, armed state, EXECUTE. Nowhere else.
-- **Navy `#1B2A6B`** — structure only. Heatmap low end, chart grid, cell bands. Never a signal.
+Five hues, and each one owns a **channel** and a **region** as well as a meaning.
+The channel and the region are what make the mapping unambiguous; the hex is not.
 
-> Why blue and not green as primary: if green carried interaction, it could no longer
-> carry market direction. Blue takes the entire vocabulary of *touch*, leaving green
-> purely as *condition*.
+| Hue | Hex | Job | Channel | Region |
+|---|---|---|---|---|
+| Green | `#1EE600` | measurement up | text + glyph | P&L, feed, fill |
+| Red | `#FF1A1A` | measurement down, destruction | text · edge · fill | P&L, breach, destructive |
+| Blue | `#0A84FF` | action | edge · fill | selection, active tab, link |
+| Lime | `#A9EF00` | parameter | edge · fill | lot, points, presets, timeframe |
+| Amber | `#FFC53D` | state | 2px edge · fill | armed (solid), degraded (dashed) |
+
+Plus **white** for focus, which is not a hue because focus is not a meaning.
+
+> Why five and not six. v0.5.0 shipped a gold accent eleven degrees from amber:
+> it was the hue this kit invented, not one the mock asked for. At maximum chroma
+> five hues cannot all sit 40° apart — lime is 35° from green and 36° from amber —
+> so hue alone cannot carry meaning. Every hue therefore also owns a channel
+> (edge / text / fill) and a region, and every directional value carries a glyph.
+> That is why the palette is safe under deuteranopia without deleting a colour.
+
+**Area budget, and it is a hard number.** One hue ≤ 4% of the viewport; all
+saturated blocks together ≤ 10%. On 2560×1440 that is 147,456 px² per hue.
 
 ---
 
 ## Focus
 
-**Every focus indicator in the system is gold.** One pixel, plus a soft glow.
-`--focus: var(--gold)`.
+**Every focus indicator in the system is white, 2px.** `--focus: #FFFFFF`.
 
 Consequences:
 
-- Panel gains a gold inset ring via `:focus-within` and its corner ticks turn gold.
-- Inputs, buttons, links all take a gold ring.
-- Blue is never used as a focus colour, so blue stays unambiguous as "interactive".
+- A focused panel takes a white outline and its corner ticks turn white.
+- Inputs, buttons and links all take a white ring.
+- Focus never spends a hue, so blue stays unambiguous as "interactive" and the
+  kit could retire gold entirely.
+- It does not glow. An affordance that emits light competes with the data.
 
 ---
 
 ## Glow
 
-Permitted in exactly three states, each with a fixed token:
+Permitted in exactly **zero** states as of v0.6.0. State is a **doubled edge**
+(2px) or a value change; a value flash is a tint that decays in ≤300ms.
 
-| Token | Where | Formula |
+The three tokens survive as `none` so that any forgotten reference fails to
+render light rather than failing silently:
+
+| Token | v0.5.0 | v0.6.0 |
 |---|---|---|
-| `--glow-focus` | any focused control, panel `:focus-within` | `0 0 10px -3px gold/42%` |
-| `--glow-crit` | critical alert, breached field | `0 0 12px -3px red/55%` |
-| `--glow-armed` | EXECUTE armed, modal armed | `0 0 14px -4px gold/50%` |
+| `--glow-focus` | `0 0 10px -3px gold/42%` | `none` |
+| `--glow-crit` | `0 0 12px -3px red/55%` | `none` |
+| `--glow-armed` | `0 0 14px -4px gold/50%` | `none` |
 
-Never on generic hover. Never on a resting element. Never stacked.
+A ring that emits light is a ring pretending to be a lamp. A doubled edge is
+louder than a halo precisely because it stays inside the geometry.
 
 ---
 
@@ -114,10 +129,41 @@ bounded by area, #11 six views, #12 Windows, #14 grayscale skin, #15 armed destr
 
 ---
 
+## Amendments — v0.6.0, 2026-12-12
+
+The release that rebuilt the material rather than the components. Six locks moved
+and four were added, because the brief asked for three foundations and two of them
+were negative rules that had never been enforced.
+
+| # | Was | Is | Why |
+|---|---|---|---|
+| 3 | radius 0, no exceptions enumerated | radius 0, **a dot may be 50%** | A 6px dot at radius 0 is a square; the exception is named so it cannot spread to a chip |
+| 5 | `#6AFF00` | **`#1EE600`** | The mock's own green, and it is 12.37:1. `#6AFF00` was mine |
+| 9 | 3 glow states | **0** | A ring that emits light competes with the data. State is a doubled edge or a value change |
+| 10 | 4 gradient places | **0** | The 2.2% header sheen was the last one. A rule does not need to be justified by a light |
+| 13 | gutter and frame are axes | **plus a third: weld** | The console sets gutter to 1px so seven panels share one hairline and read as a rack, not seven cards |
+| 8 | saturation bounded by area | **bounded by area, channel and region** | At max chroma five hues cannot sit 40° apart, so hue alone cannot carry meaning |
+
+| # | New lock | Why |
+|---|---|---|
+| 17 | **Two surfaces.** `#000000` structure, `#111111` agency, and nothing else | Six steps of grey are six chances to fake depth. With one value there is nothing to raise |
+| 18 | **Five hues, each with a channel and a region.** Gold retired | Gold and amber were 11° apart — worse than the lime/green collision used to justify deleting the user's colour |
+| 19 | **`--u`, one unit per viewport**, `clamp(0.75px, 100vw/2800, 1px)`. Composed views scale with it; catalog views do not | A specimen does not change size with the monitor; a cockpit does. The 0.75px floor is a design decision: at 0.62px a 12u label is 7.4px |
+| 20 | **No element leaves the build without a written reason.** 57 rows, each present or cut-with-reason, asserted at three widths | v0.5.0 lost 29 of them and nobody noticed, because the only gate was a screenshot. A screenshot cannot count |
+
+Unchanged on purpose: #4 dark only, #6 header-only nav, #7 desktop only, #11 six views,
+#12 Windows, #14 grayscale skin, #15 armed destructive, #16 self-hosted fonts.
+
+---
+
 ## What we refused
 
 - Reskinning Kertas. Wrong language, wrong physics.
-- Solid candy-filled primary buttons. Primary is an outline; solid fill is reserved for
-  the single destructive confirmation.
-- A fourth accent. Six tokens already require discipline.
+- Solid candy-filled primary buttons. A primary is a **tonal** block: a 10% tint of its
+  hue behind a saturated edge and a saturated label. A solid fill is the loudest thing
+  on a dark screen, so there is at most one per panel and it only appears when a state
+  is armed.
+- A sixth accent. Five hues already require a channel and a region each.
 - Responsive collapse. A 2560px cockpit does not become a phone app.
+- Glassmorphism, scanlines, glitch text, particles, mesh gradients. Not a style
+  disagreement — each one is a light or a texture this material does not have.
