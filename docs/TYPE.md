@@ -26,10 +26,18 @@ stay exactly 1px.
 | `--fs-11` | 11 | **Data default.** Table cells, inputs, dense rows |
 | `--fs-12` | 12 | **UI default.** Body, form labels |
 | `--fs-13` | 13 | Relaxed body, brand |
-| `--fs-15` | 15 | Prose |
-| `--fs-18` | 18 | Panel hero, KPI value |
-| `--fs-24` | 24 | Numeric hero |
-| `--fs-32` | 32 | Full readout |
+| `--fs-15` | **14** | Prose |
+| `--fs-18` | **17** | Panel hero, KPI value |
+| `--fs-24` | **22** | Numeric hero |
+| `--fs-32` | **30** | Full readout |
+
+> **The name is the step, not the pixel.** The four top steps carry their nominal
+> names from the 1.0 ladder and their tuned values from the 2560 mock: 15→14,
+> 18→17, 24→22, 32→30. The lower steps happen to agree, which is what makes the
+> drift easy to miss — this table said 15/18/24/32 for a release while the
+> stylesheet rendered 14/17/22/30. Renaming the tokens is a **token break** under
+> `VERSIONING.md` test 2, so it is scheduled for v0.7.0 and recorded here instead
+> of being quietly corrected.
 
 ## Line height
 
