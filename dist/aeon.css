@@ -1,7 +1,7 @@
 /*!
- * AEON Component UI Kit v0.6.0
+ * AEON Component UI Kit v0.7.0
  * Dark-only control surface. Zero radius, zero shadow, zero decoration.
- * build 01ae60b1
+ * build 26e5eb59
  * Generated file - edit src/ and run ./build.sh
  */
 
@@ -72,11 +72,13 @@
   --red:         #FF1A1A;   /*  5.4:1 */
   --red-hi:      #FF5C5C;
   --red-dim:     rgba(255, 26, 26, 0.10);
+  --red-bd:      rgba(255, 26, 26, 0.40);
 
   /* ACTION - the things you do. Edge and fill; never a measurement.     */
   --blue:        #0A84FF;   /*  5.8:1 */
   --blue-hi:     #5AB0FF;
   --blue-dim:    rgba(10, 132, 255, 0.10);
+  --blue-bd:     rgba(10, 132, 255, 0.40);
   --blue-ghost:  rgba(10, 132, 255, 0.05);
 
   /* PARAMETER - the values you SET before acting: lot, points, presets.
@@ -92,13 +94,8 @@
   --amber:       #FFC53D;   /* 13.3:1 */
   --amber-hi:    #FFD673;
   --amber-dim:   rgba(255, 197, 61, 0.10);
+  --amber-bd:    rgba(255, 197, 61, 0.40);
 
-  /* retired names, kept as aliases so nothing silently loses its colour */
-  --gold:        #FFC53D;
-  --gold-hi:     #FFD673;
-  --gold-dim:    rgba(255, 197, 61, 0.10);
-  --orange:      #FFC53D;
-  --orange-dim:  rgba(255, 197, 61, 0.10);
   --navy:        #000000;
 
   /* --- semantic aliases ------------------------------------------------- */
@@ -174,11 +171,6 @@
   --amber-hi:    #FFE0B0;
   --amber-dim:   rgba(255, 208, 138, 0.11);
 
-  --gold:        #FFD08A;
-  --gold-hi:     #FFE0B0;
-  --gold-dim:    rgba(255, 208, 138, 0.11);
-  --orange:      #FFD08A;
-  --orange-dim:  rgba(255, 208, 138, 0.11);
   --navy:        #000000;
 
   --focus:       #FFFFFF;
@@ -235,11 +227,6 @@
   --amber-hi:  #F0F0F0;
   --amber-dim: rgba(255, 255, 255, 0.10);
 
-  --gold:      #FFFFFF;
-  --gold-hi:   #FFFFFF;
-  --gold-dim:  rgba(255, 255, 255, 0.10);
-  --orange:    #D8D8D8;
-  --orange-dim:rgba(255, 255, 255, 0.09);
   --navy:      #000000;
 
   --focus:     #FFFFFF;
@@ -328,9 +315,15 @@
   --font-command: var(--font-display);
 
   /* --- scale ------------------------------------------------------------
-     One step tighter than v0.5.0 at the top, because the target is a 27"
-     2560x1440 panel wall and the mock's own scale lands at 30px for a hero,
-     not 32. Still a ladder: nine steps, no arbitrary sizes.
+     Ten steps, and the name is the pixel: --fs-17 renders 17px. That was not
+     true until v0.7.0 — the four top steps carried their nominal names from
+     the 1.0 ladder while rendering 14/17/22/30, so TYPE.md listed one set of
+     numbers and the stylesheet painted another. The lower steps happened to
+     agree with their names, which is exactly why nobody caught it.
+     The values are the mock's, measured against a 27" 2560x1440 panel wall:
+     its hero lands at 30px, not 32. Renaming is a token break (VERSIONING
+     test 2), so it shipped as 0.7.0 with the values untouched — the names
+     moved to the values, never the other way round.
      ---------------------------------------------------------------------- */
   --fs-8:  0.5rem;      /*  8px  micro-label, registration marks */
   --fs-9:  0.5625rem;   /*  9px  micro-label                     */
@@ -338,10 +331,10 @@
   --fs-11: 0.6875rem;   /* 11px  data, dense rows                */
   --fs-12: 0.75rem;     /* 12px  UI base                         */
   --fs-13: 0.8125rem;   /* 13px  relaxed body                    */
-  --fs-15: 0.875rem;    /* 14px  prose                           */
-  --fs-18: 1.0625rem;   /* 17px  panel hero                      */
-  --fs-24: 1.375rem;    /* 22px  numeric hero                    */
-  --fs-32: 1.875rem;    /* 30px  readout                         */
+  --fs-14: 0.875rem;    /* 14px  prose                           */
+  --fs-17: 1.0625rem;   /* 17px  panel hero                      */
+  --fs-22: 1.375rem;    /* 22px  numeric hero                    */
+  --fs-30: 1.875rem;    /* 30px  readout                         */
 
   --lh-tight: 1.15;
   --lh-ui:    1.40;
@@ -366,7 +359,7 @@
 .t-cmd {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: var(--fs-18);
+  font-size: var(--fs-17);
   letter-spacing: 0.02em;
   text-transform: uppercase;
 }
@@ -646,7 +639,7 @@ textarea:focus-visible {
 
 .u-up   { color: var(--green); }
 .u-down { color: var(--red); }
-.u-warn { color: var(--orange); }
+.u-warn { color: var(--amber); }
 .u-dim  { color: var(--fg-3); }
 .u-dim2 { color: var(--fg-4); }
 .u-hi   { color: var(--fg-1); }
@@ -964,8 +957,8 @@ hr { border: 0; border-top: var(--bd) solid var(--line); margin: 0; }
   color: var(--fg-1);
 }
 
-.h1 { font-size: var(--fs-24); letter-spacing: var(--tr-wide); text-transform: uppercase; }
-.h2 { font-size: var(--fs-18); letter-spacing: 0.10em; text-transform: uppercase; }
+.h1 { font-size: var(--fs-22); letter-spacing: var(--tr-wide); text-transform: uppercase; }
+.h2 { font-size: var(--fs-17); letter-spacing: 0.10em; text-transform: uppercase; }
 .h3 { font-size: var(--fs-13); letter-spacing: 0.08em; text-transform: uppercase; }
 .h4 { font-size: var(--fs-11); letter-spacing: var(--tr-caps); text-transform: uppercase; color: var(--fg-2); }
 
@@ -1109,57 +1102,8 @@ hr { border: 0; border-top: var(--bd) solid var(--line); margin: 0; }
 
 .alert--info  { border-left-color: var(--blue);   background: var(--blue-ghost); }
 .alert--up    { border-left-color: var(--green);  background: var(--green-dim); }
-.alert--warn  { border-left-color: var(--orange); background: var(--orange-dim); }
+.alert--warn  { border-left-color: var(--amber); background: var(--amber-dim); }
 .alert--down  { border-left-color: var(--red);    background: var(--red-dim); }
-
-/* --- event log --------------------------------------------------------- */
-.log { display: flex; flex-direction: column; }
-
-.log-row {
-  display: grid;
-  grid-template-columns: 2px 54px 42px 1fr auto;
-  align-items: center;
-  gap: var(--sp-3);
-  height: var(--row-h);
-  padding: 0 var(--sp-3) 0 0;
-  overflow: hidden;
-  border-bottom: var(--bd) solid var(--line);
-  font-size: var(--fs-11);
-  transition: background var(--dur-1) var(--ease-out);
-}
-.log-row:hover { background: var(--s-1); }
-
-.log-row .sev { width: 2px; height: 100%; }
-.log-row time {
-  font-family: var(--font-mono);
-  font-size: var(--fs-9);
-  color: var(--fg-4);
-  padding-left: var(--sp-3);
-  font-variant-numeric: tabular-nums;
-}
-.log-row .lvl {
-  font-family: var(--font-core);
-  font-size: var(--fs-9);
-  font-weight: 600;
-  letter-spacing: 0.10em;
-  text-transform: uppercase;
-  color: var(--fg-3);
-}
-.log-row .msg {
-  font-family: var(--font-mono);
-  font-size: var(--fs-10);
-  color: var(--fg-2);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.log-row .msg em { color: var(--fg-1); font-style: normal; }
-.log-row .tag { justify-self: end; }
-
-.log-row--warn .lvl { color: var(--orange); }
-.log-row--down .lvl { color: var(--red); }
-.log-row--up   .lvl { color: var(--green); }
-.log-row--info .lvl { color: var(--blue); }
 
 /* --- toast ------------------------------------------------------------- */
 .toast-zone {
@@ -1215,8 +1159,8 @@ hr { border: 0; border-top: var(--bd) solid var(--line); margin: 0; }
 
 .toast--up   { border-left-color: var(--green); }
 .toast--down { border-left-color: var(--red); }
-.toast--warn { border-left-color: var(--orange); }
-.toast--priv { border-left-color: var(--gold); }
+.toast--warn { border-left-color: var(--amber); }
+.toast--priv { border-left-color: var(--amber); }
 
 @keyframes aeon-toast-in {
   from { opacity: 0; transform: translateX(8px); }
@@ -1354,7 +1298,7 @@ hr { border: 0; border-top: var(--bd) solid var(--line); margin: 0; }
   white-space: nowrap;
 }
 .stat-v--live { color: var(--green); }
-.stat-v--warn { color: var(--orange); }
+.stat-v--warn { color: var(--amber); }
 
 /* --- status bar -------------------------------------------------------- */
 .statusbar {
@@ -1469,10 +1413,10 @@ hr { border: 0; border-top: var(--bd) solid var(--line); margin: 0; }
 .badge .dot { width: 4px; height: 4px; }
 
 .badge--up    { color: var(--green);  border-color: var(--green-bd);  background: var(--green-dim); }
-.badge--down  { color: var(--red);    border-color: rgba(255, 59, 78, 0.40);   background: var(--red-dim); }
-.badge--warn  { color: var(--orange); border-color: rgba(255, 138, 31, 0.40);  background: var(--orange-dim); }
-.badge--info  { color: var(--blue);   border-color: rgba(46, 123, 255, 0.40);  background: var(--blue-dim); }
-.badge--priv  { color: var(--gold);   border-color: rgba(255, 197, 61, 0.40);  background: var(--gold-dim); }
+.badge--down  { color: var(--red);    border-color: var(--red-bd);   background: var(--red-dim); }
+.badge--warn  { color: var(--amber); border-color: var(--amber-bd);  background: var(--amber-dim); }
+.badge--info  { color: var(--blue);   border-color: var(--blue-bd);  background: var(--blue-dim); }
+.badge--priv  { color: var(--amber);   border-color: var(--amber-bd);  background: var(--amber-dim); }
 .badge--mute  { color: var(--fg-3);   border-color: var(--line); }
 .badge--solid { color: var(--fg-inv); background: var(--fg-1); border-color: var(--fg-1); }
 
@@ -1485,7 +1429,7 @@ hr { border: 0; border-top: var(--bd) solid var(--line); margin: 0; }
 }
 .sev--up   { background: var(--green); }
 .sev--down { background: var(--red); }
-.sev--warn { background: var(--orange); }
+.sev--warn { background: var(--amber); }
 .sev--info { background: var(--blue); }
 
 /* --- inline status pill ------------------------------------------------ */
@@ -1501,7 +1445,7 @@ hr { border: 0; border-top: var(--bd) solid var(--line); margin: 0; }
 }
 .status .dot { width: 5px; height: 5px; }
 .status--live  { color: var(--green); }
-.status--warn  { color: var(--orange); }
+.status--warn  { color: var(--amber); }
 .status--dead  { color: var(--red); }
 
 /* --- counter / kpi chip ------------------------------------------------ */
@@ -1974,7 +1918,7 @@ hr { border: 0; border-top: var(--bd) solid var(--line); margin: 0; }
 .input:focus,
 .select:focus,
 .textarea:focus {
-  border-color: var(--gold);
+  border-color: var(--amber);
   background: var(--s-0);
   box-shadow: var(--glow-focus);
 }
@@ -2164,7 +2108,7 @@ hr { border: 0; border-top: var(--bd) solid var(--line); margin: 0; }
 }
 .switch input:checked {
   background: var(--blue-dim);
-  border-color: rgba(46, 123, 255, 0.55);
+  border-color: var(--blue-bd);
 }
 .switch input:checked::after {
   transform: translateX(12px);
@@ -2204,6 +2148,121 @@ hr { border: 0; border-top: var(--bd) solid var(--line); margin: 0; }
 }
 .form-grid--2 { grid-template-columns: 1fr 1fr; }
 .form-grid--3 { grid-template-columns: 1fr 1fr 1fr; }
+/* --- log.css --- */
+/* ==========================================================================
+   AEON COMPONENT UI KIT / components / log
+   A telemetry log. Four rows by default, fixed depth, newest first.
+
+   The mock shipped this as a preview aid with a comment saying a developer may
+   delete it. A comment is not a contract, so it gets one here instead.
+
+   THE HEIGHT IS THE CONTRACT. A log never sizes its container: it is
+   --log-rows tall and it stays that tall, whatever arrives. The alternative -
+   a log that grows with its content - pushes the ticket below it around every
+   time an order is rejected, which is exactly when the operator is looking.
+
+   Depth is read, not repeated. The height and the eviction both come from
+   --log-rows, so the renderer asks the stylesheet instead of keeping a second
+   copy of the number in JS (the mock had LOG_VISIBLE_LINES = 4 in JS and
+   calc(6.4em + 18px) in CSS, with nothing connecting them).
+
+   SEVERITY IS A CLASS, NOT A COLOUR. `emit()` carries the event name, so the
+   class is chosen at the call site from the event, never from the message
+   text. A rejected order that looks like a filled order is the failure mode
+   this prevents.
+   ========================================================================== */
+
+.log {
+  --log-rows: 4;
+  --log-row-h: 22px;
+  --log-rail: 3px;
+  --log-time-w: 62px;
+  --log-lvl-w: 46px;
+  --log-gap: 8px;
+  /* the only two knobs a composed view needs: a cockpit scales with --u, a
+     catalog specimen does not. Everything else is anatomy, not density. */
+  --log-fs: var(--fs-12);
+  --log-time-fs: var(--fs-11);
+
+  display: flex;
+  flex-direction: column;
+  height: calc(var(--log-rows) * var(--log-row-h));
+  overflow: hidden;
+}
+
+.log__row {
+  display: grid;
+  grid-template-columns:
+    var(--log-rail)
+    var(--log-time-w)
+    var(--log-lvl-w)
+    minmax(0, 1fr)
+    auto;
+  align-items: center;
+  gap: var(--log-gap);
+  flex: 0 0 var(--log-row-h);
+  height: var(--log-row-h);
+  padding-right: var(--sp-4);
+  border-bottom: var(--bd) solid var(--line);
+  font-family: var(--font-mono);
+  font-size: var(--log-fs);
+  color: var(--fg-2);
+}
+.log__row:last-child { border-bottom: 0; }
+
+/* the rail is the only place severity touches colour at full strength */
+.log__rail {
+  align-self: stretch;
+  width: var(--log-rail);
+  background: var(--fg-4);
+}
+
+.log__time {
+  color: var(--fg-3);
+  font-size: var(--log-time-fs);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.log__lvl {
+  font-family: var(--font-core);
+  font-size: var(--fs-11);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--fg-3);
+  white-space: nowrap;
+}
+
+.log__msg {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--fg-2);
+}
+/* the figure inside a message is the one thing allowed to be brighter than it */
+.log__msg em {
+  font-style: normal;
+  color: var(--fg-1);
+}
+
+/* --- severity ------------------------------------------------------------
+   Four classes, four jobs. `ok` is a completed action the operator asked for
+   (a fill, an ack), `warn` is a state drifting, `crit` is a breach or a
+   rejection, `info` is the system talking. The hue reaches the 3px rail and
+   the 11px level label and stops there - the message stays neutral so a wall
+   of green text does not out-shout the P&L beside it.
+   ---------------------------------------------------------------------- */
+.log__row--ok   .log__rail { background: var(--green); }
+.log__row--ok   .log__lvl  { color: var(--green); }
+
+.log__row--warn .log__rail { background: var(--amber); }
+.log__row--warn .log__lvl  { color: var(--amber); }
+
+.log__row--crit .log__rail { background: var(--red); }
+.log__row--crit .log__lvl  { color: var(--red); }
+
+.log__row--info .log__rail { background: var(--blue); }
+.log__row--info .log__lvl  { color: var(--blue); }
 /* --- meter.css --- */
 /* ==========================================================================
    AEON COMPONENT UI KIT / components / meter + gauge + sparkline + kpi
@@ -2225,9 +2284,9 @@ hr { border: 0; border-top: var(--bd) solid var(--line); margin: 0; }
   transition: width var(--dur-3) var(--ease-out);
 }
 .meter--up   > i { background: var(--green); }
-.meter--warn > i { background: var(--orange); }
+.meter--warn > i { background: var(--amber); }
 .meter--down > i { background: var(--red); }
-.meter--gold > i { background: var(--gold); }
+.meter--amber > i { background: var(--amber); }
 
 /* --- segmented gauge: 20 hard blocks, instrument style ----------------- */
 .seg-meter {
@@ -2312,7 +2371,7 @@ hr { border: 0; border-top: var(--bd) solid var(--line); margin: 0; }
 }
 .kpi-v {
   font-family: var(--font-mono);
-  font-size: var(--fs-18);
+  font-size: var(--fs-17);
   font-variant-numeric: tabular-nums slashed-zero;
   line-height: 1.1;
   color: var(--fg-1);
@@ -2380,7 +2439,7 @@ hr { border: 0; border-top: var(--bd) solid var(--line); margin: 0; }
 .veil.open .modal { transform: none; }
 
 .modal--armed {
-  border-color: var(--gold);
+  border-color: var(--amber);
   box-shadow: var(--glow-armed);
 }
 
@@ -3006,7 +3065,7 @@ hr { border: 0; border-top: var(--bd) solid var(--line); margin: 0; }
 }
 .gauge i.on    { background: var(--fg-2); }
 .gauge i.on--hi { background: var(--fg-1); }
-.gauge i.thr   { outline: var(--bd) solid var(--gold); outline-offset: 0; }
+.gauge i.thr   { outline: var(--bd) solid var(--amber); outline-offset: 0; }
 
 .gauge--tall i { height: 14px; width: 6px; }
 /* --- table.css --- */
@@ -3662,45 +3721,22 @@ body[data-view="console"] .select {
 }
 
 /* ==========================================================================
-   LOG
-   A log is the one element that is allowed to be long: its length is the
-   information. Rows are 30u, the level is a fixed 52u column so the eye can
-   scan severity without reading, and the message carries the only emphasis.
+   LOG — density only
+   The anatomy lives in components/log.css. A composed view owns exactly two
+   things about it: how tall a row is at this viewport, and how many rows fit.
+   Everything else - the rail, the severity mapping, the height contract - is
+   the component's, so the catalog specimen and the cockpit cannot drift apart.
    ========================================================================== */
-body[data-view="console"] .log-row {
-  display: grid;
-  grid-template-columns: 3px calc(var(--u) * 74) calc(var(--u) * 52) minmax(0, 1fr) auto;
-  align-items: center;
-  gap: calc(var(--u) * 10);
-  height: calc(var(--u) * 30);
-  padding-right: calc(var(--u) * 14);
-  border-bottom: var(--bd) solid var(--line);
-  font-family: var(--font-mono);
-  font-size: calc(var(--u) * 13);
-  color: var(--fg-2);
+body[data-view="console"] .log {
+  --log-rows: 12;
+  --log-row-h: calc(var(--u) * 30);
+  --log-time-w: calc(var(--u) * 74);
+  --log-lvl-w: calc(var(--u) * 52);
+  --log-gap: calc(var(--u) * 10);
+  --log-fs: calc(var(--u) * 13);
+  --log-time-fs: calc(var(--u) * 12);
 }
-body[data-view="console"] .log-row .sev {
-  align-self: stretch;
-  width: 3px;
-}
-body[data-view="console"] .log-row time { color: var(--fg-3); font-size: calc(var(--u) * 12); }
-body[data-view="console"] .log-row .lvl {
-  font-family: var(--font-core);
-  font-size: calc(var(--u) * 12);
-  letter-spacing: 0.12em;
-  color: var(--fg-3);
-}
-body[data-view="console"] .log-row .msg {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  color: var(--fg-2);
-}
-body[data-view="console"] .log-row .msg em {
-  font-style: normal;
-  color: var(--fg-1);
-}
-body[data-view="console"] .log-row .badge {
+body[data-view="console"] .log__row .badge {
   height: calc(var(--u) * 18);
   padding: 0 calc(var(--u) * 5);
   font-size: calc(var(--u) * 12);
@@ -3755,6 +3791,14 @@ body[data-view="console"] .kpi-k { font-size: calc(var(--u) * 12); letter-spacin
 body[data-view="console"] .kpi-v { font-size: calc(var(--u) * 26); }
 body[data-view="console"] .kpi-d { font-size: calc(var(--u) * 12); }
 body[data-view="console"] .spark { height: calc(var(--u) * 52); }
+
+/* The commit action takes the width it can get: it is the one control in the
+   ticket that is a decision rather than a parameter, and a 96u block sitting at
+   its content width beside ARM reads as a secondary button. */
+body[data-view="console"] .ticket-ft .btn--exec {
+  flex: 1 1 auto;
+  min-width: 0;
+}
 /* --- ladder.css --- */
 /* ==========================================================================
    AEON COMPONENT UI KIT / patterns / depth ladder
@@ -3872,7 +3916,7 @@ body[data-view="console"] .spark { height: calc(var(--u) * 52); }
   color: var(--fg-1);
   font-variant-numeric: tabular-nums slashed-zero;
 }
-.ticket-preview dd.warn { color: var(--orange); }
+.ticket-preview dd.warn { color: var(--amber); }
 
 .ticket-ft {
   display: flex;
@@ -4832,7 +4876,7 @@ body[data-view="gate"] .workspace {
 }
 .surf__c {
   font-family: var(--font-mono);
-  font-size: var(--fs-18);
+  font-size: var(--fs-17);
   font-variant-numeric: tabular-nums;
   color: var(--fg-1);
   text-align: right;
@@ -5154,4 +5198,36 @@ body[data-view="gate"] .workspace {
   font-weight: 400;
   color: var(--fg-1);
   letter-spacing: 0.08em;
+}
+
+/* --- log specimen: the component on the left, its contract on the right ---
+   A log at 2500px wide is a message column of 2300px, which is not a log, it is
+   a corridor. The specimen caps the component at a width a real panel would give
+   it and spends the rest on the contract, because a catalog panel that only
+   shows the thing and never says what it guarantees is a screenshot. */
+.log-demo {
+  display: grid;
+  grid-template-columns: minmax(0, 980px) minmax(0, 1fr);
+  gap: var(--sp-8);
+  align-items: start;
+  padding: var(--sp-4);
+}
+/* the contract runs in two columns because one column of 11px mono in a 1400px
+   box is 150 characters a line - a spec sheet, not a paragraph. */
+.log-note { columns: 2; column-gap: var(--sp-8); }
+.log-note p {
+  margin: 0 0 var(--sp-3);
+  break-inside: avoid;
+  font-family: var(--font-mono);
+  font-size: var(--fs-11);
+  line-height: 1.7;
+  color: var(--fg-3);
+}
+.log-note b { color: var(--fg-1); font-weight: 400; letter-spacing: 0.04em; }
+.log-note__a11y {
+  column-span: all;
+  margin: var(--sp-2) 0 0 !important;
+  padding-top: var(--sp-2);
+  border-top: var(--bd) solid var(--line);
+  color: var(--fg-2) !important;
 }

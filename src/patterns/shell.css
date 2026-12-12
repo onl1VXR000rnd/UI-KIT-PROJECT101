@@ -303,7 +303,7 @@ body[data-view="gate"] .workspace {
 }
 .surf__c {
   font-family: var(--font-mono);
-  font-size: var(--fs-18);
+  font-size: var(--fs-17);
   font-variant-numeric: tabular-nums;
   color: var(--fg-1);
   text-align: right;
@@ -625,4 +625,36 @@ body[data-view="gate"] .workspace {
   font-weight: 400;
   color: var(--fg-1);
   letter-spacing: 0.08em;
+}
+
+/* --- log specimen: the component on the left, its contract on the right ---
+   A log at 2500px wide is a message column of 2300px, which is not a log, it is
+   a corridor. The specimen caps the component at a width a real panel would give
+   it and spends the rest on the contract, because a catalog panel that only
+   shows the thing and never says what it guarantees is a screenshot. */
+.log-demo {
+  display: grid;
+  grid-template-columns: minmax(0, 980px) minmax(0, 1fr);
+  gap: var(--sp-8);
+  align-items: start;
+  padding: var(--sp-4);
+}
+/* the contract runs in two columns because one column of 11px mono in a 1400px
+   box is 150 characters a line - a spec sheet, not a paragraph. */
+.log-note { columns: 2; column-gap: var(--sp-8); }
+.log-note p {
+  margin: 0 0 var(--sp-3);
+  break-inside: avoid;
+  font-family: var(--font-mono);
+  font-size: var(--fs-11);
+  line-height: 1.7;
+  color: var(--fg-3);
+}
+.log-note b { color: var(--fg-1); font-weight: 400; letter-spacing: 0.04em; }
+.log-note__a11y {
+  column-span: all;
+  margin: var(--sp-2) 0 0 !important;
+  padding-top: var(--sp-2);
+  border-top: var(--bd) solid var(--line);
+  color: var(--fg-2) !important;
 }

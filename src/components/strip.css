@@ -68,6 +68,6 @@
 }
 .gauge i.on    { background: var(--fg-2); }
 .gauge i.on--hi { background: var(--fg-1); }
-.gauge i.thr   { outline: var(--bd) solid var(--gold); outline-offset: 0; }
+.gauge i.thr   { outline: var(--bd) solid var(--amber); outline-offset: 0; }
 
 .gauge--tall i { height: 14px; width: 6px; }

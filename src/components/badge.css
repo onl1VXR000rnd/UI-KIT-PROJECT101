@@ -23,10 +23,10 @@
 .badge .dot { width: 4px; height: 4px; }
 
 .badge--up    { color: var(--green);  border-color: var(--green-bd);  background: var(--green-dim); }
-.badge--down  { color: var(--red);    border-color: rgba(255, 59, 78, 0.40);   background: var(--red-dim); }
-.badge--warn  { color: var(--orange); border-color: rgba(255, 138, 31, 0.40);  background: var(--orange-dim); }
-.badge--info  { color: var(--blue);   border-color: rgba(46, 123, 255, 0.40);  background: var(--blue-dim); }
-.badge--priv  { color: var(--gold);   border-color: rgba(255, 197, 61, 0.40);  background: var(--gold-dim); }
+.badge--down  { color: var(--red);    border-color: var(--red-bd);   background: var(--red-dim); }
+.badge--warn  { color: var(--amber); border-color: var(--amber-bd);  background: var(--amber-dim); }
+.badge--info  { color: var(--blue);   border-color: var(--blue-bd);  background: var(--blue-dim); }
+.badge--priv  { color: var(--amber);   border-color: var(--amber-bd);  background: var(--amber-dim); }
 .badge--mute  { color: var(--fg-3);   border-color: var(--line); }
 .badge--solid { color: var(--fg-inv); background: var(--fg-1); border-color: var(--fg-1); }
 
@@ -39,7 +39,7 @@
 }
 .sev--up   { background: var(--green); }
 .sev--down { background: var(--red); }
-.sev--warn { background: var(--orange); }
+.sev--warn { background: var(--amber); }
 .sev--info { background: var(--blue); }
 
 /* --- inline status pill ------------------------------------------------ */
@@ -55,7 +55,7 @@
 }
 .status .dot { width: 5px; height: 5px; }
 .status--live  { color: var(--green); }
-.status--warn  { color: var(--orange); }
+.status--warn  { color: var(--amber); }
 .status--dead  { color: var(--red); }
 
 /* --- counter / kpi chip ------------------------------------------------ */

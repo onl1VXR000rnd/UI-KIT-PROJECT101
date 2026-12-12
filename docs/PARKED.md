@@ -1,6 +1,7 @@
 # PARKED — out of scope, on purpose
 
-**Status: parked. Not in v0.5.0. No target date committed.**
+**Status: §2 (the log) was unparked and built in v0.7.0. §1 (the chart) stays parked,
+no target date committed.**
 
 Recorded so the reasoning is not lost and not re-litigated. Each item enters the kit
 when you say so, at whatever version you say so.
@@ -124,7 +125,17 @@ fifth and sixth column without being rebuilt.
 
 ---
 
-## 2. The advanced log
+## 2. The advanced log — built in v0.7.0, as a specimen
+
+> **Resolved 2026-12-13.** The four-row log shipped as `src/components/log.css`: the
+> depth is `--log-rows` (height and eviction read from one value), severity is a class
+> chosen from the event name, and the a11y contract is `role="log"` +
+> `aria-live="polite"` + `aria-relevant="additions"`. What was *not* built is the
+> product in the table below — no buffer, no filter, no pause, no virtualisation. The
+> reasoning in this section is why: those are a log viewer's features, and a kit ships
+> specimens. The section is kept because the line between the two is the useful part.
+
+## 2.1 The advanced log, as it was scoped
 
 ### 2.1 Why the four-row strip is not it
 

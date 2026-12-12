@@ -18,9 +18,9 @@
   transition: width var(--dur-3) var(--ease-out);
 }
 .meter--up   > i { background: var(--green); }
-.meter--warn > i { background: var(--orange); }
+.meter--warn > i { background: var(--amber); }
 .meter--down > i { background: var(--red); }
-.meter--gold > i { background: var(--gold); }
+.meter--amber > i { background: var(--amber); }
 
 /* --- segmented gauge: 20 hard blocks, instrument style ----------------- */
 .seg-meter {
@@ -105,7 +105,7 @@
 }
 .kpi-v {
   font-family: var(--font-mono);
-  font-size: var(--fs-18);
+  font-size: var(--fs-17);
   font-variant-numeric: tabular-nums slashed-zero;
   line-height: 1.1;
   color: var(--fg-1);

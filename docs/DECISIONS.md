@@ -169,13 +169,34 @@ They are divergences between the written target and the built value.
 | 12-column grid | **24 columns** | A console needs to place a 5/8/11 split without a fraction. Twelve columns force 6/6 or 4/8; twenty-four allow 5/8/11 exactly, and every panel width in view 01 is a real fraction of the mock |
 | 16px gutter | **8px default**, 16px as `[data-gutter="16"]`, 1px in the console | 16px at 2560 is 0.6% of the width and reads as a margin, not a seam. 8px separates; 1px welds; both are presets, and the console is welded |
 | 32px page margin | **12px frame** | A 32px frame around a 2560 instrument panel is a poster border. The frame exists to keep hairlines off the bezel, nothing more |
-| type top step 40px | **30px** (`--fs-32`) | The mock's own hero lands at 30. A 40px figure on a panel wall out-shouts the four values beside it |
+| type top step 40px | **30px** (`--fs-30`) | The mock's own hero lands at 30. A 40px figure on a panel wall out-shouts the four values beside it |
 | header 32px / footer 36px | **app bar 36 / context 24 / status 22**, panel header 24, panel footer 22 or 44 | The chrome has three bars with three jobs, not one header and one footer. Collapsing them to two numbers is what produced a 32px band that held nothing |
 | 32px cell at 2560 | **32u = 29px** | The cell is a multiple of `--u`, so it is 29px at 2560 and 24px below 2160. A fixed 32px cell is the thing that made labels 7px when the unit shrank |
 | right rail holding TF + log (E2) | **log is a rack panel, TF is a deck cell** | A 240px rail spends a sixth of the width on two things that are not the position table. The log earns a panel; the timeframe is six characters and belongs in the tape |
 
 What did **not** move: 57/57 inventory, `--u` fluid with a 0.75px floor, two surfaces,
 five hues plus white focus, zero light, and the four gates.
+
+---
+
+## Amendments — v0.7.0, 2026-12-13
+
+The release about names. Nothing here changes a pixel on purpose; everything here
+makes the words and the pixels agree.
+
+| # | New lock | Why |
+|---|---|---|
+| 21 | **A token's name states its value.** `--fs-17` renders 17px, or the token is renamed | Four steps carried nominal names from the 1.0 ladder while rendering 14/17/22/30. TYPE.md listed one set of numbers and the stylesheet painted another for a release, and nobody caught it because the lower steps happened to agree with their names |
+| 22 | **One component, one file.** A second implementation of a component is deleted, not left compiling | `alert.css` carried a full second log — 49 lines with its own `.log-row`, `.lvl`, `.msg` — from v0.5.0. Dead CSS that still compiles is debt that reads as a feature, and two implementations of one component drift the moment either is touched |
+
+**Lock 18, amended.** "Gold retired" was true in the changelog and false in the
+stylesheet: `--gold` and `--orange` survived as aliases of `#FFC53D`, and
+`badge--warn` was painting its border with `rgb(255,138,31)` — the *pre-v0.6.0*
+orange, a hue that matched no token at all. Retiring a hue means deleting the
+token, migrating every consumer, and adding a rule that fails the build if the
+name comes back. The law is now 10 rules, and two of them are this one.
+
+---
 
 **Blast radius was not run for this release, and that is a decision.** The gate measures
 how far pixels moved between two builds so an incremental phase cannot smuggle in a

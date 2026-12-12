@@ -26,10 +26,10 @@ stay exactly 1px.
 | `--fs-11` | 11 | **Data default.** Table cells, inputs, dense rows |
 | `--fs-12` | 12 | **UI default.** Body, form labels |
 | `--fs-13` | 13 | Relaxed body, brand |
-| `--fs-15` | **14** | Prose |
-| `--fs-18` | **17** | Panel hero, KPI value |
-| `--fs-24` | **22** | Numeric hero |
-| `--fs-32` | **30** | Full readout |
+| `--fs-14` | **14** | Prose |
+| `--fs-17` | **17** | Panel hero, KPI value |
+| `--fs-22` | **22** | Numeric hero |
+| `--fs-30` | **30** | Full readout |
 
 > **The name is the step, not the pixel.** The four top steps carry their nominal
 > names from the 1.0 ladder and their tuned values from the 2560 mock: 15→14,

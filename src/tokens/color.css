@@ -64,11 +64,13 @@
   --red:         #FF1A1A;   /*  5.4:1 */
   --red-hi:      #FF5C5C;
   --red-dim:     rgba(255, 26, 26, 0.10);
+  --red-bd:      rgba(255, 26, 26, 0.40);
 
   /* ACTION - the things you do. Edge and fill; never a measurement.     */
   --blue:        #0A84FF;   /*  5.8:1 */
   --blue-hi:     #5AB0FF;
   --blue-dim:    rgba(10, 132, 255, 0.10);
+  --blue-bd:     rgba(10, 132, 255, 0.40);
   --blue-ghost:  rgba(10, 132, 255, 0.05);
 
   /* PARAMETER - the values you SET before acting: lot, points, presets.
@@ -84,13 +86,8 @@
   --amber:       #FFC53D;   /* 13.3:1 */
   --amber-hi:    #FFD673;
   --amber-dim:   rgba(255, 197, 61, 0.10);
+  --amber-bd:    rgba(255, 197, 61, 0.40);
 
-  /* retired names, kept as aliases so nothing silently loses its colour */
-  --gold:        #FFC53D;
-  --gold-hi:     #FFD673;
-  --gold-dim:    rgba(255, 197, 61, 0.10);
-  --orange:      #FFC53D;
-  --orange-dim:  rgba(255, 197, 61, 0.10);
   --navy:        #000000;
 
   /* --- semantic aliases ------------------------------------------------- */
@@ -166,11 +163,6 @@
   --amber-hi:    #FFE0B0;
   --amber-dim:   rgba(255, 208, 138, 0.11);
 
-  --gold:        #FFD08A;
-  --gold-hi:     #FFE0B0;
-  --gold-dim:    rgba(255, 208, 138, 0.11);
-  --orange:      #FFD08A;
-  --orange-dim:  rgba(255, 208, 138, 0.11);
   --navy:        #000000;
 
   --focus:       #FFFFFF;
@@ -227,11 +219,6 @@
   --amber-hi:  #F0F0F0;
   --amber-dim: rgba(255, 255, 255, 0.10);
 
-  --gold:      #FFFFFF;
-  --gold-hi:   #FFFFFF;
-  --gold-dim:  rgba(255, 255, 255, 0.10);
-  --orange:    #D8D8D8;
-  --orange-dim:rgba(255, 255, 255, 0.09);
   --navy:      #000000;
 
   --focus:     #FFFFFF;

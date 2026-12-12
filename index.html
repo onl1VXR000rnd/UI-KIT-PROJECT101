@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AEON // Component UI Kit — Control Surface</title>
 <meta name="description" content="AEON Component UI Kit. A dense, dark, high-chroma control surface for technical operators. Zero radius, zero decoration, zero tolerance for slop.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2304040E'/%3E%3Cpath d='M4 4h8v4.5L8.5 12H4z' fill='%232E7BFF'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23000000'/%3E%3Cpath d='M4 4h8v4.5L8.5 12H4z' fill='%230A84FF'/%3E%3C/svg%3E">
 
 <!-- ?v= is the content hash of src/, written by hand, checked by build.sh.
      It binds this markup to the stylesheet it was drawn against: if this
      document is new, the CSS it loads is new. Do not remove it. -->
-<link rel="stylesheet" href="dist/aeon.css?v=01ae60b1">
+<link rel="stylesheet" href="dist/aeon.css?v=26e5eb59">
 </head>
 
 <body data-view="console">
@@ -22,7 +22,7 @@
   <div class="brand">
     <span class="brand-mark" aria-hidden="true"></span>
     <span class="brand-name">AEON <span>/ UI</span></span>
-    <span class="brand-build">0.6.0</span>
+    <span class="brand-build">0.7.0</span>
   </div>
 
   <nav class="nav" aria-label="Primary">
@@ -496,8 +496,18 @@
       </dl>
 
       <div class="ticket-ft">
-        <button class="btn btn--exec" id="exec" data-armed="false">
-          <span class="js-exec-lbl">EXECUTE</span>
+        <!-- The commit action is three regions, not a label in a box. This
+             shipped as bare text for the same reason the catalog specimen did:
+             the markup was written before the anatomy existed, and an empty box
+             reads as a blank specimen rather than as a bug. -->
+        <button class="btn btn--exec" id="exec" data-armed="false"
+                aria-label="Execute long 0.42 BTC at 64,100.00">
+          <span class="btn__main">
+            <span class="btn__verb js-exec-lbl">EXECUTE</span>
+            <span class="btn__role">BUY 0.42 BTC</span>
+          </span>
+          <span class="btn__seam"></span>
+          <span class="btn__data"><b>64,100.00</b><i>0.42L</i></span>
         </button>
         <button class="btn btn--ghost btn--sm" data-modal="boot">ARM</button>
         <span class="u-spacer"></span>
@@ -558,76 +568,76 @@
     </div>
     <div class="panel-bd">
       <div class="log">
-        <div class="log-row log-row--up">
-          <span class="sev sev--up"></span>
-          <time>14:32:08</time><span class="lvl">FILL</span>
-          <span class="msg">BUY <em>0.42 BTC/USDT</em> @ 64,100.00 &middot; 100%</span>
+        <div class="log__row log__row--ok">
+          <span class="log__rail"></span>
+          <time>14:32:08</time><span class="log__lvl">FILL</span>
+          <span class="log__msg">BUY <em>0.42 BTC/USDT</em> @ 64,100.00 &middot; 100%</span>
           <span class="tag badge badge--up">FILLED</span>
         </div>
-        <div class="log-row log-row--info">
-          <span class="sev sev--info"></span>
-          <time>14:31:54</time><span class="lvl">INFO</span>
-          <span class="msg">Order <em>#88214</em> accepted &middot; venue BINANCE</span>
+        <div class="log__row log__row--info">
+          <span class="log__rail"></span>
+          <time>14:31:54</time><span class="log__lvl">INFO</span>
+          <span class="log__msg">Order <em>#88214</em> accepted &middot; venue BINANCE</span>
           <span class="tag badge badge--info">ACK</span>
         </div>
-        <div class="log-row log-row--warn">
-          <span class="sev sev--warn"></span>
-          <time>14:31:02</time><span class="lvl">WARN</span>
-          <span class="msg">Feed latency <em>142 ms</em> &middot; exceeding 100 ms policy</span>
+        <div class="log__row log__row--warn">
+          <span class="log__rail"></span>
+          <time>14:31:02</time><span class="log__lvl">WARN</span>
+          <span class="log__msg">Feed latency <em>142 ms</em> &middot; exceeding 100 ms policy</span>
           <span class="tag badge badge--warn">DEGRADED</span>
         </div>
-        <div class="log-row log-row--down">
-          <span class="sev sev--down"></span>
-          <time>14:29:41</time><span class="lvl">RISK</span>
-          <span class="msg">Concentration limit breached &middot; <em>BTC 86%</em></span>
+        <div class="log__row log__row--crit">
+          <span class="log__rail"></span>
+          <time>14:29:41</time><span class="log__lvl">RISK</span>
+          <span class="log__msg">Concentration limit breached &middot; <em>BTC 86%</em></span>
           <span class="tag badge badge--down">BREACH</span>
         </div>
-        <div class="log-row log-row--info">
-          <span class="sev sev--info"></span>
-          <time>14:28:15</time><span class="lvl">INFO</span>
-          <span class="msg">Reconciliation complete &middot; 0 drift</span>
+        <div class="log__row log__row--info">
+          <span class="log__rail"></span>
+          <time>14:28:15</time><span class="log__lvl">INFO</span>
+          <span class="log__msg">Reconciliation complete &middot; 0 drift</span>
           <span class="tag badge badge--mute">OK</span>
         </div>
-        <div class="log-row log-row--up">
-          <span class="sev sev--up"></span>
-          <time>14:26:00</time><span class="lvl">FILL</span>
-          <span class="msg">SELL <em>120 SOL/USDT</em> @ 148.20 &middot; 100%</span>
+        <div class="log__row log__row--ok">
+          <span class="log__rail"></span>
+          <time>14:26:00</time><span class="log__lvl">FILL</span>
+          <span class="log__msg">SELL <em>120 SOL/USDT</em> @ 148.20 &middot; 100%</span>
           <span class="tag badge badge--up">FILLED</span>
         </div>
-        <div class="log-row log-row--info">
-          <span class="sev sev--info"></span>
-          <time>14:24:38</time><span class="lvl">INFO</span>
-          <span class="msg">TP/SL preset applied &middot; <em>1.5R</em></span>
+        <div class="log__row log__row--info">
+          <span class="log__rail"></span>
+          <time>14:24:38</time><span class="log__lvl">INFO</span>
+          <span class="log__msg">TP/SL preset applied &middot; <em>1.5R</em></span>
           <span class="tag badge badge--mute">SET</span>
         </div>
-        <div class="log-row log-row--warn">
-          <span class="sev sev--warn"></span>
-          <time>14:22:11</time><span class="lvl">WARN</span>
-          <span class="msg">Partial fill <em>0.18 / 0.42</em> &middot; requeued</span>
+        <div class="log__row log__row--warn">
+          <span class="log__rail"></span>
+          <time>14:22:11</time><span class="log__lvl">WARN</span>
+          <span class="log__msg">Partial fill <em>0.18 / 0.42</em> &middot; requeued</span>
           <span class="tag badge badge--warn">PARTIAL</span>
         </div>
-        <div class="log-row log-row--info">
-          <span class="sev sev--info"></span>
-          <time>14:19:47</time><span class="lvl">INFO</span>
-          <span class="msg">Margin ratio 24.8% &middot; headroom <em>18.2%</em></span>
+        <div class="log__row log__row--info">
+          <span class="log__rail"></span>
+          <time>14:19:47</time><span class="log__lvl">INFO</span>
+          <span class="log__msg">Margin ratio 24.8% &middot; headroom <em>18.2%</em></span>
           <span class="tag badge badge--mute">OK</span>
         </div>
-        <div class="log-row log-row--info">
-          <span class="sev sev--info"></span>
-          <time>14:15:29</time><span class="lvl">INFO</span>
-          <span class="msg">Venue OKX degraded &middot; routing bypassed</span>
+        <div class="log__row log__row--info">
+          <span class="log__rail"></span>
+          <time>14:15:29</time><span class="log__lvl">INFO</span>
+          <span class="log__msg">Venue OKX degraded &middot; routing bypassed</span>
           <span class="tag badge badge--mute">ROUTE</span>
         </div>
-        <div class="log-row log-row--up">
-          <span class="sev sev--up"></span>
-          <time>14:17:02</time><span class="lvl">FILL</span>
-          <span class="msg">BUY <em>310 AVAX/USDT</em> @ 36.42 &middot; 100%</span>
+        <div class="log__row log__row--ok">
+          <span class="log__rail"></span>
+          <time>14:17:02</time><span class="log__lvl">FILL</span>
+          <span class="log__msg">BUY <em>310 AVAX/USDT</em> @ 36.42 &middot; 100%</span>
           <span class="tag badge badge--up">FILLED</span>
         </div>
-        <div class="log-row log-row--down">
-          <span class="sev sev--down"></span>
-          <time>14:11:06</time><span class="lvl">RISK</span>
-          <span class="msg">Stop moved &middot; <em>OP/USDT</em> 2.372</span>
+        <div class="log__row log__row--crit">
+          <span class="log__rail"></span>
+          <time>14:11:06</time><span class="log__lvl">RISK</span>
+          <span class="log__msg">Stop moved &middot; <em>OP/USDT</em> 2.372</span>
           <span class="tag badge badge--down">STOP</span>
         </div>
       </div>
@@ -865,17 +875,17 @@
       <div class="face-grid">
         <div class="face">
           <div class="face__hd"><b>Chakra Petch</b><span>core &middot; 400 / 500 / 600 / 700</span></div>
-          <div class="face__spec" style="font-family:var(--font-core);font-weight:600;font-size:var(--fs-18);letter-spacing:0.02em">POSITION MANAGEMENT</div>
+          <div class="face__spec" style="font-family:var(--font-core);font-weight:600;font-size:var(--fs-17);letter-spacing:0.02em">POSITION MANAGEMENT</div>
           <div class="face__note">Titles, labels, verbs, table symbols. Squared terminals, small counters, and a 600 that is a real weight rather than a synthesised one.</div>
         </div>
         <div class="face">
           <div class="face__hd"><b>Orbitron</b><span>display &middot; 600 &middot; fixed slot only</span></div>
-          <div class="face__spec" style="font-family:var(--font-display);font-weight:600;font-size:var(--fs-32);letter-spacing:-0.02em;text-align:right">10,542.50</div>
+          <div class="face__spec" style="font-family:var(--font-display);font-weight:600;font-size:var(--fs-30);letter-spacing:-0.02em;text-align:right">10,542.50</div>
           <div class="face__note">Display figures only: inside a fixed-width slot, right-aligned, never in a column. Its digits differ 2.1&times; in advance width and it has no tabular figures &mdash; so the slot holds the width and the digits move inside it.</div>
         </div>
         <div class="face">
           <div class="face__hd"><b>Share Tech Mono</b><span>data &middot; 400 only &middot; 13.5 KB</span></div>
-          <div class="face__spec" style="font-family:var(--font-mono);font-size:var(--fs-18);font-variant-numeric:tabular-nums">64,120.50 &nbsp; +269 &nbsp; 14:32:08</div>
+          <div class="face__spec" style="font-family:var(--font-mono);font-size:var(--fs-17);font-variant-numeric:tabular-nums">64,120.50 &nbsp; +269 &nbsp; 14:32:08</div>
           <div class="face__note">Every numeral in a column. One weight, so the kit never asks it for 700 &mdash; emphasis is size, colour or an inverted block, never a fake bold at 9px.</div>
         </div>
       </div>
@@ -886,8 +896,8 @@
         <span class="mono-9">catalog views use these fixed sizes; composed views use --u, because their density is a function of the viewport</span>
       </div>
       <div class="type-row">
-        <div class="type-meta"><b>CHAKRA 18</b>core<br>600 / 0.02em</div>
-        <div style="font-family:var(--font-core);font-size:var(--fs-18);font-weight:600;letter-spacing:0.02em">POSITION MANAGEMENT</div>
+        <div class="type-meta"><b>CHAKRA 17</b>core<br>600 / 0.02em</div>
+        <div style="font-family:var(--font-core);font-size:var(--fs-17);font-weight:600;letter-spacing:0.02em">POSITION MANAGEMENT</div>
       </div>
       <div class="type-row">
         <div class="type-meta"><b>CHAKRA 13</b>chrome<br>600 / 0.08em</div>
@@ -902,12 +912,12 @@
         <div class="num" style="font-size:var(--fs-11);color:var(--fg-1)">64,120.50 &nbsp; 0.42 &nbsp; +269 &nbsp; 14:32:08 &nbsp; #88214</div>
       </div>
       <div class="type-row">
-        <div class="type-meta"><b>MONO 24</b>readout<br>500 / 1.1</div>
-        <div class="num" style="font-size:var(--fs-24);color:var(--green)">+1,284.40</div>
+        <div class="type-meta"><b>MONO 22</b>readout<br>500 / 1.1</div>
+        <div class="num" style="font-size:var(--fs-22);color:var(--green)">+1,284.40</div>
       </div>
     </div>
     <div class="panel-ft">
-      <span>9 / 10 / 11 / 12 / 13 / 15 / 18 / 24 / 32</span>
+      <span>8 / 9 / 10 / 11 / 12 / 13 / 14 / 17 / 22 / 30 &middot; THE NAME IS THE PIXEL</span>
       <span class="u-spacer"></span><span>TABULAR &middot; SLASHED ZERO &middot; NO SYNTHETIC BOLD</span>
     </div>
   </section>
@@ -950,7 +960,7 @@
     <div class="panel-hd">
       <span class="panel-id">05</span>
       <span class="panel-title">Material law</span>
-      <span class="panel-meta">8 RULES &middot; 0 BREACHES &middot; BUILD FAILS ON A HIT</span>
+      <span class="panel-meta">10 RULES &middot; 0 BREACHES &middot; BUILD FAILS ON A HIT</span>
       <span class="u-spacer"></span>
       <span class="mono-9">tools/law.py</span>
     </div>
@@ -964,12 +974,14 @@
         <div class="law-row"><span class="law-n">06</span><span class="law-k">inset 0 0 0 1px</span><span class="law-w">a uniform rim inside a shape is a bevel</span><span class="law-c">0</span></div>
         <div class="law-row"><span class="law-n">07</span><span class="law-k">border-radius</span><span class="law-w">strict orthogonal geometry: 0, or 50% for a dot</span><span class="law-c">0</span></div>
         <div class="law-row"><span class="law-n">08</span><span class="law-k">--glow-*</span><span class="law-w">no state emits light; a doubled edge is louder</span><span class="law-c">0</span></div>
+        <div class="law-row"><span class="law-n">09</span><span class="law-k">--gold / --orange</span><span class="law-w">a deleted hue kept alive by an alias is not deleted</span><span class="law-c">0</span></div>
+        <div class="law-row"><span class="law-n">10</span><span class="law-k">stale palette</span><span class="law-w">a literal is how the old red outlives the new one</span><span class="law-c">0</span></div>
       </div>
 
       <div class="spec-note spec-note--wide" style="margin-top:auto">
         One documented exception: <span class="u-hi">repeating-linear-gradient</span> in the segmented meter,
         because twenty hard blocks are a pattern rather than a light. The exception is named in the tool's
-        output, not hidden in a comment. The grey bevel that shipped in v0.5.0 was none of these eight rules
+        output, not hidden in a comment. The grey bevel that shipped in v0.5.0 was none of these rules
         on its own &mdash; it was three of them meeting, which is why the check exists.
       </div>
     </div>
@@ -1611,6 +1623,60 @@
     </div>
   </section>
 
+  <!-- ---------------- LOG ---------------- -->
+  <section data-v="components" class="panel c-24" aria-label="Log">
+    <div class="panel-hd">
+      <span class="panel-title">Log</span>
+      <span class="panel-meta">4 ROWS &middot; DEPTH IS A TOKEN, NOT A KNOB</span>
+      <span class="u-spacer"></span>
+      <span class="mono-9">--log-rows &times; --log-row-h</span>
+    </div>
+    <div class="panel-bd log-demo">
+<div class="log" role="log" aria-live="polite" aria-relevant="additions">
+        <div class="log__row log__row--ok">
+          <span class="log__rail"></span>
+          <time class="log__time">14:32:08</time><span class="log__lvl">FILL</span>
+          <span class="log__msg">BUY <em>0.42 BTC/USDT</em> @ 64,100.00 &middot; 100%</span>
+          <span class="badge badge--up">FILLED</span>
+        </div>
+        <div class="log__row log__row--info">
+          <span class="log__rail"></span>
+          <time class="log__time">14:31:54</time><span class="log__lvl">INFO</span>
+          <span class="log__msg">Order <em>#88214</em> accepted &middot; venue BINANCE</span>
+          <span class="badge badge--info">ACK</span>
+        </div>
+        <div class="log__row log__row--warn">
+          <span class="log__rail"></span>
+          <time class="log__time">14:31:02</time><span class="log__lvl">WARN</span>
+          <span class="log__msg">Feed latency <em>142 ms</em> &middot; exceeding 100 ms policy</span>
+          <span class="badge badge--warn">DEGRADED</span>
+        </div>
+        <div class="log__row log__row--crit">
+          <span class="log__rail"></span>
+          <time class="log__time">14:29:41</time><span class="log__lvl">RISK</span>
+          <span class="log__msg">Concentration limit breached &middot; <em>BTC 86%</em></span>
+          <span class="badge badge--down">BREACH</span>
+        </div>
+      </div>
+      <div class="log-note">
+        <p><b>Depth is a token, not a knob.</b> <span class="u-hi">--log-rows: 4</span> sets the height and the
+        eviction together, so a hundred events still produce four rows and the DOM never holds more than four.
+        A buffer nobody can see is a feature that exists only in the changelog.</p>
+        <p><b>Severity is a class.</b> The event name picks it, never the message text &mdash; a rejected order
+        that looks like a filled order is the failure this prevents. The hue reaches the 3px rail and the
+        11px level and stops there, so a wall of green does not out-shout the P&amp;L beside it.</p>
+        <p><b>It never sizes its container.</b> A log that grows pushes the ticket below it around every time
+        an order is rejected, which is exactly when the operator is looking.</p>
+        <p class="log-note__a11y">role="log" &middot; aria-live="polite" &middot; aria-relevant="additions"</p>
+      </div>
+    </div>
+    <div class="panel-ft">
+      <span>THE LOG NEVER SIZES ITS CONTAINER</span>
+      <span class="u-spacer"></span>
+      <span class="mono-9">FOUR ROWS IN, FOUR ROWS OUT &middot; NO BUFFER NOBODY CAN SEE</span>
+    </div>
+  </section>
+
   <!-- ==================== VIEW 03 · PATTERNS ==================== -->
 
   <section data-v="patterns" class="panel c-14" aria-label="Pattern index">
@@ -1893,7 +1959,7 @@
     <div class="panel-bd panel-bd--flush">
       <div class="gate-row">
         <span class="gate-n">01</span>
-        <div class="gate-t"><b>Material law</b><i>tools/law.py &middot; 8 rules</i></div>
+        <div class="gate-t"><b>Material law</b><i>tools/law.py &middot; 10 rules</i></div>
         <span class="gate-r">0 breaches</span>
         <span class="badge badge--up">PASS</span>
       </div>
@@ -2037,7 +2103,7 @@
   <span class="u-spacer"></span>
   <span class="sb-hint"><span class="kbd">CTRL</span><span class="kbd">K</span> COMMAND</span>
   <span class="sb-hint"><span class="kbd">?</span> KEYS</span>
-  <span>AEON 0.6.0 &middot; BUILD 01ae60b1</span>
+  <span>AEON 0.7.0 &middot; BUILD 26e5eb59</span>
 </footer>
 
 <!-- ======================================================================

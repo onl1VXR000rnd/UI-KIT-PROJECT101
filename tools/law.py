@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Material law for the AEON kit, v0.6.0.
+"""Material law for the AEON kit, v0.7.0.
 
 The design brief has three foundations - solid/flat surface, strict orthogonal
 geometry, dynamic modular composition - and the first two are negative rules.
@@ -23,6 +23,11 @@ Banned, and the reason each one is on the list:
   inset 0 0 0 1px    a uniform light rim inside a shape reads as a bevel
   border-radius      strict orthogonal geometry: only 0, and 50% for dots
   --glow-*           no state emits light; a doubled edge is louder
+  --gold-*/--orange- retired hues. An alias keeps a deleted colour alive, and a
+                     palette that survives its own deletion is not a palette
+  stale palette      the hex and rgba values of the pre-v0.6.0 palette. A
+                     literal is how the old red outlived the new one by three
+                     releases while every token said otherwise
 
 The one documented exception is meter ticks, which are a repeating pattern
 rather than a light, and are named below so the exception is visible in the
@@ -45,6 +50,12 @@ RULES = [
     ("uniform inset rim", r"box-shadow\s*:[^;]*inset\s+0\s+0\s+0\s+1px", "a rim inside a shape is a bevel"),
     ("border-radius", r"border-radius\s*:(?!\s*(?:0(?:px)?\s*[;}]|50%|999px|100%))", "strict orthogonal geometry"),
     ("glow token", r"--glow-[\w-]+\s*:(?!\s*none)", "no state emits light"),
+    # v0.7.0. Gold was retired in v0.6.0 and survived as --gold/--orange aliases
+    # for a release, which meant "gold retired" was true in the changelog and
+    # false in the stylesheet. badge.css was still painting its warn border with
+    # the OLD orange, rgb(255,138,31), a hue that matched no token at all.
+    ("retired alias", r"--(?:gold|orange)[\w-]*\s*:", "a deleted hue kept alive by an alias"),
+    ("stale palette", r"(?:#6AFF00|#FF3B4E|#2E7BFF|rgba\(\s*255\s*,\s*59\s*,\s*78|rgba\(\s*46\s*,\s*123\s*,\s*255|rgba\(\s*255\s*,\s*138\s*,\s*31|rgba\(\s*184\s*,\s*255\s*,\s*61)", "a literal from the pre-v0.6.0 palette"),
 ]
 
 # a repeating-linear-gradient is a pattern, not a light: allowed only here

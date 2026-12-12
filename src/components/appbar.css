@@ -126,7 +126,7 @@
   white-space: nowrap;
 }
 .stat-v--live { color: var(--green); }
-.stat-v--warn { color: var(--orange); }
+.stat-v--warn { color: var(--amber); }
 
 /* --- status bar -------------------------------------------------------- */
 .statusbar {

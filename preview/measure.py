@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gate for v0.6.0 - the operational workspace.
+"""Gate for v0.7.0 - the operational workspace.
 
 Two kinds of assertion, and the first kind is the reason this file exists.
 

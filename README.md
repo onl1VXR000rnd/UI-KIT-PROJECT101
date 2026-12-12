@@ -1,6 +1,6 @@
 # AEON Component UI Kit
 
-**v0.6.0 "ENGINEERED"** · Dark-only control surface for technical operators.
+**v0.7.0 "LEGIBLE"** · Dark-only control surface for technical operators.
 
 A UI kit for interfaces that are used, not demoed. Built for AEON‑LTX Trading OS:
 2560×1440 @ 27″, keyboard-first, high information density, no light mode, no mobile.
@@ -62,7 +62,7 @@ aeon-ui-kit/
 ├── src/
 │   ├── tokens/             color · type · space · motion
 │   ├── base/               reset · chrome · type · util · fonts
-│   ├── components/         button (TCBS) · form · table · panel · meter · strip · …
+│   ├── components/         button (TCBS) · form · table · panel · meter · log · strip · …
 │   ├── patterns/           shell · console · blotter · ladder · ops
 │   └── js/                 core.js · cmd.js (command pad) · lab.js (demo only)
 ├── docs/                   INDEX · SOUL · DECISIONS · JURISDICTION · INTAKE · PANEL-FRAME · PLAN · …
@@ -79,10 +79,10 @@ whichever view the markup defaults to.
 | # | View | Contains |
 |---|---|---|
 | 01 | Console | the composed trading surface — one welded rack, 7 panels |
-| 02 | Components | the primitive catalog — 7 panels |
+| 02 | Components | the primitive catalog — 9 panels, including the log and its contract |
 | 03 | Patterns | index, row rhythm, armed action, panel anatomy |
 | 04 | Tokens | surface law, hue map, three faces, motion, the law itself, skins |
-| 05 | Spec | eight rules, focus contract, spacing ladder, locks, inventory, refusals |
+| 05 | Spec | eight rules, focus contract, spacing ladder, twenty-two locks, inventory, refusals |
 | 06 | Gate | the evidence: four gates, contrast matrix, three widths, eight caught defects |
 
 ### Controls
@@ -157,7 +157,7 @@ Four, and each one can fail. They run before every commit.
 
 | Gate | Command | Asserts |
 |---|---|---|
-| Material law | `python3 tools/law.py` | 8 banned properties, 0 breaches |
+| Material law | `python3 tools/law.py` | 10 banned properties, 0 breaches |
 | Inventory | `python3 preview/measure.py` | 57 selectors × 3 widths, 0 overflow, 0 text under 9px |
 | Contrast | `python3 tools/contrast.py` | 3 skins × 15 pairs, AA on every text pair |
 | Build contract | `./build.sh` | markup and stylesheet share a content hash |

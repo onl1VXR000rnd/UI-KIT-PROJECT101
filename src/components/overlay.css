@@ -37,7 +37,7 @@
 .veil.open .modal { transform: none; }
 
 .modal--armed {
-  border-color: var(--gold);
+  border-color: var(--amber);
   box-shadow: var(--glow-armed);
 }
 

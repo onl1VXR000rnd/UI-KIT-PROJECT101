@@ -1,0 +1,114 @@
+/* ==========================================================================
+   AEON COMPONENT UI KIT / components / log
+   A telemetry log. Four rows by default, fixed depth, newest first.
+
+   The mock shipped this as a preview aid with a comment saying a developer may
+   delete it. A comment is not a contract, so it gets one here instead.
+
+   THE HEIGHT IS THE CONTRACT. A log never sizes its container: it is
+   --log-rows tall and it stays that tall, whatever arrives. The alternative -
+   a log that grows with its content - pushes the ticket below it around every
+   time an order is rejected, which is exactly when the operator is looking.
+
+   Depth is read, not repeated. The height and the eviction both come from
+   --log-rows, so the renderer asks the stylesheet instead of keeping a second
+   copy of the number in JS (the mock had LOG_VISIBLE_LINES = 4 in JS and
+   calc(6.4em + 18px) in CSS, with nothing connecting them).
+
+   SEVERITY IS A CLASS, NOT A COLOUR. `emit()` carries the event name, so the
+   class is chosen at the call site from the event, never from the message
+   text. A rejected order that looks like a filled order is the failure mode
+   this prevents.
+   ========================================================================== */
+
+.log {
+  --log-rows: 4;
+  --log-row-h: 22px;
+  --log-rail: 3px;
+  --log-time-w: 62px;
+  --log-lvl-w: 46px;
+  --log-gap: 8px;
+  /* the only two knobs a composed view needs: a cockpit scales with --u, a
+     catalog specimen does not. Everything else is anatomy, not density. */
+  --log-fs: var(--fs-12);
+  --log-time-fs: var(--fs-11);
+
+  display: flex;
+  flex-direction: column;
+  height: calc(var(--log-rows) * var(--log-row-h));
+  overflow: hidden;
+}
+
+.log__row {
+  display: grid;
+  grid-template-columns:
+    var(--log-rail)
+    var(--log-time-w)
+    var(--log-lvl-w)
+    minmax(0, 1fr)
+    auto;
+  align-items: center;
+  gap: var(--log-gap);
+  flex: 0 0 var(--log-row-h);
+  height: var(--log-row-h);
+  padding-right: var(--sp-4);
+  border-bottom: var(--bd) solid var(--line);
+  font-family: var(--font-mono);
+  font-size: var(--log-fs);
+  color: var(--fg-2);
+}
+.log__row:last-child { border-bottom: 0; }
+
+/* the rail is the only place severity touches colour at full strength */
+.log__rail {
+  align-self: stretch;
+  width: var(--log-rail);
+  background: var(--fg-4);
+}
+
+.log__time {
+  color: var(--fg-3);
+  font-size: var(--log-time-fs);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.log__lvl {
+  font-family: var(--font-core);
+  font-size: var(--fs-11);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--fg-3);
+  white-space: nowrap;
+}
+
+.log__msg {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--fg-2);
+}
+/* the figure inside a message is the one thing allowed to be brighter than it */
+.log__msg em {
+  font-style: normal;
+  color: var(--fg-1);
+}
+
+/* --- severity ------------------------------------------------------------
+   Four classes, four jobs. `ok` is a completed action the operator asked for
+   (a fill, an ack), `warn` is a state drifting, `crit` is a breach or a
+   rejection, `info` is the system talking. The hue reaches the 3px rail and
+   the 11px level label and stops there - the message stays neutral so a wall
+   of green text does not out-shout the P&L beside it.
+   ---------------------------------------------------------------------- */
+.log__row--ok   .log__rail { background: var(--green); }
+.log__row--ok   .log__lvl  { color: var(--green); }
+
+.log__row--warn .log__rail { background: var(--amber); }
+.log__row--warn .log__lvl  { color: var(--amber); }
+
+.log__row--crit .log__rail { background: var(--red); }
+.log__row--crit .log__lvl  { color: var(--red); }
+
+.log__row--info .log__rail { background: var(--blue); }
+.log__row--info .log__lvl  { color: var(--blue); }

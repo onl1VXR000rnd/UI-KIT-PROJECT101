@@ -375,45 +375,22 @@ body[data-view="console"] .select {
 }
 
 /* ==========================================================================
-   LOG
-   A log is the one element that is allowed to be long: its length is the
-   information. Rows are 30u, the level is a fixed 52u column so the eye can
-   scan severity without reading, and the message carries the only emphasis.
+   LOG — density only
+   The anatomy lives in components/log.css. A composed view owns exactly two
+   things about it: how tall a row is at this viewport, and how many rows fit.
+   Everything else - the rail, the severity mapping, the height contract - is
+   the component's, so the catalog specimen and the cockpit cannot drift apart.
    ========================================================================== */
-body[data-view="console"] .log-row {
-  display: grid;
-  grid-template-columns: 3px calc(var(--u) * 74) calc(var(--u) * 52) minmax(0, 1fr) auto;
-  align-items: center;
-  gap: calc(var(--u) * 10);
-  height: calc(var(--u) * 30);
-  padding-right: calc(var(--u) * 14);
-  border-bottom: var(--bd) solid var(--line);
-  font-family: var(--font-mono);
-  font-size: calc(var(--u) * 13);
-  color: var(--fg-2);
+body[data-view="console"] .log {
+  --log-rows: 12;
+  --log-row-h: calc(var(--u) * 30);
+  --log-time-w: calc(var(--u) * 74);
+  --log-lvl-w: calc(var(--u) * 52);
+  --log-gap: calc(var(--u) * 10);
+  --log-fs: calc(var(--u) * 13);
+  --log-time-fs: calc(var(--u) * 12);
 }
-body[data-view="console"] .log-row .sev {
-  align-self: stretch;
-  width: 3px;
-}
-body[data-view="console"] .log-row time { color: var(--fg-3); font-size: calc(var(--u) * 12); }
-body[data-view="console"] .log-row .lvl {
-  font-family: var(--font-core);
-  font-size: calc(var(--u) * 12);
-  letter-spacing: 0.12em;
-  color: var(--fg-3);
-}
-body[data-view="console"] .log-row .msg {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  color: var(--fg-2);
-}
-body[data-view="console"] .log-row .msg em {
-  font-style: normal;
-  color: var(--fg-1);
-}
-body[data-view="console"] .log-row .badge {
+body[data-view="console"] .log__row .badge {
   height: calc(var(--u) * 18);
   padding: 0 calc(var(--u) * 5);
   font-size: calc(var(--u) * 12);
@@ -468,3 +445,11 @@ body[data-view="console"] .kpi-k { font-size: calc(var(--u) * 12); letter-spacin
 body[data-view="console"] .kpi-v { font-size: calc(var(--u) * 26); }
 body[data-view="console"] .kpi-d { font-size: calc(var(--u) * 12); }
 body[data-view="console"] .spark { height: calc(var(--u) * 52); }
+
+/* The commit action takes the width it can get: it is the one control in the
+   ticket that is a decision rather than a parameter, and a 96u block sitting at
+   its content width beside ARM reads as a secondary button. */
+body[data-view="console"] .ticket-ft .btn--exec {
+  flex: 1 1 auto;
+  min-width: 0;
+}

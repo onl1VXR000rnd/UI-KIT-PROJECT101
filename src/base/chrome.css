@@ -74,7 +74,7 @@ textarea:focus-visible {
 
 .u-up   { color: var(--green); }
 .u-down { color: var(--red); }
-.u-warn { color: var(--orange); }
+.u-warn { color: var(--amber); }
 .u-dim  { color: var(--fg-3); }
 .u-dim2 { color: var(--fg-4); }
 .u-hi   { color: var(--fg-1); }

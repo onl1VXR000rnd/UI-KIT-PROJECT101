@@ -1,5 +1,53 @@
 # Changelog
 
+## v0.7.0 "LEGIBLE" — 2026-12-13
+
+A release about names. No pixel changes on purpose; every change makes a word and a
+value say the same thing, and adds a gate so they cannot drift apart again.
+
+### Added
+
+- **`src/components/log.css`** — the telemetry log as a component, not a preview aid.
+  `--log-rows` sets the height *and* the eviction together, so the renderer reads the
+  depth from the stylesheet instead of keeping a second copy in JS. Four severity
+  classes (`ok` / `warn` / `crit` / `info`) chosen from the event name, never the
+  message text; `role="log"` + `aria-live="polite"` + `aria-relevant="additions"`.
+- **A Log panel in view 02** — the component beside its contract: what the height
+  lock guarantees, why severity is a class, and the a11y attributes, at the width a
+  real panel would give it.
+- **Two law rules**: `--gold-*` / `--orange-*` may not exist, and the pre-v0.6.0
+  palette may not appear as a literal. The law is 10 rules, 0 breaches.
+
+### Changed
+
+- **Type tokens renamed to their values.** `--fs-15/18/24/32` → `--fs-14/17/22/30`.
+  The four top steps had carried nominal names from the 1.0 ladder while rendering
+  14/17/22/30, and `TYPE.md` listed the nominal set — so the reference document and
+  the stylesheet disagreed by up to 2px for a release. The values did not move; the
+  names did. A token rename is a break under `VERSIONING.md` test 2, which is why it
+  shipped as 0.7.0.
+- **The tokens view states the rule**: `8 / 9 / 10 / 11 / 12 / 13 / 14 / 17 / 22 / 30
+  — the name is the pixel`.
+
+### Removed
+
+- **The `--gold` and `--orange` aliases.** "Gold retired" was true in the changelog
+  and false in the stylesheet for a release. Every consumer now points at `--amber`.
+- **49 lines of a second log in `alert.css`** — the v0.5.0 four-row strip, complete
+  with its own `.log-row`, `.lvl` and `.msg`, still compiling beside the component
+  that replaced it.
+
+### Fixed
+
+- **`badge--warn` was drawing its border with the old orange**, `rgb(255,138,31)`, a
+  hue that matched no token in any skin. Badge borders now come from
+  `--red-bd` / `--blue-bd` / `--amber-bd`, added to all three skins.
+- **The order ticket's EXECUTE button was a 49×72 empty box.** The catalog specimen
+  was fixed in v0.6.0; the one in the console was not. It is now the real three-region
+  block — verb, role, 1px seam, data — and it takes the width it can get, because it
+  is the one control in the ticket that is a decision rather than a parameter.
+- **The favicon** carried the pre-v0.6.0 blue `#2E7BFF` and a `#04040E` plate.
+
 ## v0.6.0 "ENGINEERED" — 2026-12-12
 
 A substantial redesign, not a restyle. The brief asked for three foundations — solid/flat

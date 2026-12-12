@@ -114,7 +114,7 @@
   color: var(--fg-1);
   font-variant-numeric: tabular-nums slashed-zero;
 }
-.ticket-preview dd.warn { color: var(--orange); }
+.ticket-preview dd.warn { color: var(--amber); }
 
 .ticket-ft {
   display: flex;

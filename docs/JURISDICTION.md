@@ -107,8 +107,8 @@ Five steps, in order, no exceptions:
 | Micro-label, segment label | `--fs-9` | 9px |
 | Control height | `--sp-6` | 24px |
 | App bar / context strip | `--bar-h` | 36px |
-| Panel hero figure | `--fs-18` | 18px |
-| Account hero | `--fs-44` | 44px |
+| Panel hero figure | `--fs-17` | 17px |
+| Account hero | `44u` (`calc(var(--u) * 44)`) | 40px at 2560 — the one figure that scales with the rack, not the type ladder |
 
 ### Worked example
 
@@ -118,9 +118,10 @@ A mock 410px wide, body text drawn at 24px:
 k = 11 / 24 = 0.458
 ```
 
-A hero drawn at 157px becomes `157 × 0.458 = 72px` — which exceeds `--fs-44`. Step 5
+A hero drawn at 157px becomes `157 × 0.458 = 72px` — which exceeds the 44u account-hero
+ceiling (40px at 2560). Step 5
 fires: `k` was computed from the wrong anchor, or the hero is not a hero. Recompute;
-do not add `--fs-72`.
+do not add a `--fs-72`.
 
 ---
 
