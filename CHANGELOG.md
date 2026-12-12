@@ -57,6 +57,14 @@ negative rules, so the release began by making them enforceable.
   the header, passing the law because it was not 1px. It is a border now.
 - **`1fr` tracks resolved as max-content** against a container sized by `min-height`,
   pushing the console 28px past the window.
+- **The buttons catalog rendered `btn--exec` as bare text** — a 49×72 empty box with the
+  word floating above it, shipped for a week because a screenshot reads an empty box as a
+  blank specimen. It is now a real three-region block: verb, role, data, seam.
+- **The Gate's width table carried pre-E4 numbers.** It claimed a 1303px rack landing 11px
+  inside the frame; the density pass changed every label to 12u and the rack became 1307px
+  landing 38px inside. A panel whose entire argument is "measure, do not assert" was
+  asserting. The three rows are the measured values, and 1920/1440 now state their scroll
+  (100px and 280px) instead of implying there is none.
 
 ### Superseded
 

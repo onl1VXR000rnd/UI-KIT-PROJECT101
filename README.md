@@ -159,7 +159,7 @@ Four, and each one can fail. They run before every commit.
 |---|---|---|
 | Material law | `python3 tools/law.py` | 8 banned properties, 0 breaches |
 | Inventory | `python3 preview/measure.py` | 57 selectors × 3 widths, 0 overflow, 0 text under 9px |
-| Contrast | `python3 tools/contrast.py` | 3 skins × 14 pairs, AA on every text pair |
+| Contrast | `python3 tools/contrast.py` | 3 skins × 15 pairs, AA on every text pair |
 | Build contract | `./build.sh` | markup and stylesheet share a content hash |
 
 

@@ -10,7 +10,7 @@
 <!-- ?v= is the content hash of src/, written by hand, checked by build.sh.
      It binds this markup to the stylesheet it was drawn against: if this
      document is new, the CSS it loads is new. Do not remove it. -->
-<link rel="stylesheet" href="dist/aeon.css?v=113f34c2">
+<link rel="stylesheet" href="dist/aeon.css?v=01ae60b1">
 </head>
 
 <body data-view="console">
@@ -1042,7 +1042,26 @@
           <button class="btn btn--ghost">GHOST</button>
           <button class="btn btn--quiet">QUIET</button>
           <button class="btn btn--danger">DANGER</button>
-          <button class="btn btn--exec">EXECUTE</button>
+        </div>
+
+        <!-- The exec block is not a sixth variant sitting in the row: it is 96u
+             tall, it has three regions and a seam, and rendering it as bare text
+             produced a 49x72 empty box that shipped in this catalog for a week.
+             A specimen that does not show the structure is not a specimen. -->
+        <div class="spec-row spec-row--exec">
+          <button class="btn btn--exec" aria-label="Execute long 0.04 BTC at 90,270.2">
+            <span class="btn__main">
+              <span class="btn__verb">BUY</span>
+              <span class="btn__role">EXECUTE LONG</span>
+            </span>
+            <span class="btn__seam"></span>
+            <span class="btn__data"><b>90,270.2</b><i>0.04L</i></span>
+          </button>
+          <p class="spec-exec-note">
+            <b>TCBS.</b> Tone, then channel, then block, then state. The verb is the component; the role
+            is a caption; the data is a figure. A 1px black seam separates what you are doing from what
+            you are doing it to &mdash; the only place in the kit where a black line sits inside a border.
+          </p>
         </div>
 
         <div class="spec-row">
@@ -1886,8 +1905,8 @@
       </div>
       <div class="gate-row">
         <span class="gate-n">03</span>
-        <div class="gate-t"><b>Contrast</b><i>tools/contrast.py &middot; 3 skins &times; 14 pairs</i></div>
-        <span class="gate-r">42 / 42</span>
+        <div class="gate-t"><b>Contrast</b><i>tools/contrast.py &middot; 3 skins &times; 15 pairs</i></div>
+        <span class="gate-r">45 / 45</span>
         <span class="badge badge--up">PASS</span>
       </div>
       <div class="gate-row">
@@ -1946,23 +1965,23 @@
       <table class="tbl gate-tbl">
         <colgroup><col style="width:14%"><col style="width:10%"><col style="width:12%"><col style="width:16%"><col style="width:16%"><col></colgroup>
         <thead>
-          <tr><th>Viewport</th><th class="num">--u</th><th class="num">Row</th><th class="num">Rack</th><th class="num">Overflow</th><th>Behaviour</th></tr>
+          <tr><th>Viewport</th><th class="num">--u</th><th class="num">Row</th><th class="num">Rack</th><th class="num">H&#8209;ovf</th><th>Behaviour</th></tr>
         </thead>
         <tbody>
           <tr>
-            <td class="c-strong">2560 &times; 1440</td><td class="num">0.914</td><td class="num">29 px</td><td class="num">1303 px</td>
-            <td class="num"><span class="badge badge--up">0</span></td>
-            <td class="c-mute">the target. The rack lands 11px inside the frame with no scroll.</td>
+            <td class="c-strong">2560 &times; 1440</td><td class="num">0.914</td><td class="num">29 px</td><td class="num">1307 px</td>
+            <td class="num"><span class="badge badge--up">none</span></td>
+            <td class="c-mute">the target. The rack ends 38px above the frame with no scroll.</td>
           </tr>
           <tr>
-            <td class="c-strong">1920 &times; 1080</td><td class="num">0.750</td><td class="num">24 px</td><td class="num">1082 px</td>
-            <td class="num"><span class="badge badge--up">0</span></td>
-            <td class="c-mute">--u hits its floor. The rack scrolls 92px rather than shrinking type below 9px.</td>
+            <td class="c-strong">1920 &times; 1080</td><td class="num">0.750</td><td class="num">24 px</td><td class="num">1086 px</td>
+            <td class="num"><span class="badge badge--up">none</span></td>
+            <td class="c-mute">--u hits its floor. The rack scrolls 100px rather than shrinking type below 9px.</td>
           </tr>
           <tr>
-            <td class="c-strong">1440 &times; 900</td><td class="num">0.750</td><td class="num">24 px</td><td class="num">1082 px</td>
-            <td class="num"><span class="badge badge--up">0</span></td>
-            <td class="c-mute">same floor, same rack. A fluid scale shrinks well and reflows badly.</td>
+            <td class="c-strong">1440 &times; 900</td><td class="num">0.750</td><td class="num">24 px</td><td class="num">1086 px</td>
+            <td class="num"><span class="badge badge--up">none</span></td>
+            <td class="c-mute">same floor, same rack, 280px of scroll. A fluid scale shrinks well and reflows badly.</td>
           </tr>
         </tbody>
       </table>
@@ -2018,7 +2037,7 @@
   <span class="u-spacer"></span>
   <span class="sb-hint"><span class="kbd">CTRL</span><span class="kbd">K</span> COMMAND</span>
   <span class="sb-hint"><span class="kbd">?</span> KEYS</span>
-  <span>AEON 0.6.0 &middot; BUILD 113f34c2</span>
+  <span>AEON 0.6.0 &middot; BUILD 01ae60b1</span>
 </footer>
 
 <!-- ======================================================================

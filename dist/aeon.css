@@ -1,7 +1,7 @@
 /*!
  * AEON Component UI Kit v0.6.0
  * Dark-only control surface. Zero radius, zero shadow, zero decoration.
- * build 113f34c2
+ * build 01ae60b1
  * Generated file - edit src/ and run ./build.sh
  */
 
@@ -5132,3 +5132,26 @@ body[data-view="gate"] .workspace {
   letter-spacing: 0.08em;
 }
 .caught-t { color: var(--fg-2); }
+
+/* the exec specimen: 96u tall, so it gets its own row rather than setting the
+   height of a row of five 28u buttons. */
+.spec-row--exec {
+  align-items: stretch;
+  gap: var(--sp-5);
+  padding-top: var(--sp-3);
+}
+.spec-row--exec .btn--exec { flex: 0 0 auto; }
+.spec-exec-note {
+  max-width: 62ch;
+  margin: 0;
+  align-self: center;
+  font-family: var(--font-mono);
+  font-size: var(--fs-10);
+  line-height: 1.7;
+  color: var(--fg-3);
+}
+.spec-exec-note b {
+  font-weight: 400;
+  color: var(--fg-1);
+  letter-spacing: 0.08em;
+}
