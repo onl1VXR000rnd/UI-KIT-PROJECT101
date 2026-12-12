@@ -13,8 +13,8 @@ to the visual language, not a preference.
 | 6 | **Header-only navigation.** No side rail | Screen real estate belongs to data |
 | 7 | Desktop only. No mobile / tablet breakpoints | Product has no consumer market |
 | 8 | High saturation, bounded by area and role | See COLOR.md |
-| 9 | Glow allowed in exactly 3 states — `focus`, `crit`, `armed`. A value flash is a **tint**, not a glow, and decays in ≤300ms. No glow on a surface, a header, or a resting control | Cyber is a data accent, not a finish (`SOUL.md` §6) |
-| 10 | Banned permanently: glitch text, particles, glassmorphism, mesh gradients, scanlines, and any gradient outside the four places listed below | Cosplay, not cyber. The gradient list is exhaustive, not illustrative |
+| 9 | **No state glows.** Amended in v0.6.0: glow was allowed in 3 states (`focus`, `crit`, `armed`); it is now 0. State is a **doubled edge** (2px) or a value change. A value flash is a tint, not a glow, and decays in ≤300ms | A ring that emits light competes with the data for attention, and a doubled edge is louder than a halo precisely because it stays inside the geometry. Focus is white, not a hue: an affordance does not get to spend a colour |
+| 10 | **Zero gradients.** Amended in v0.6.0: the four permitted places are reduced to **none** — the header sheen is deleted. Still banned permanently: glitch text, particles, glassmorphism, mesh gradients, scanlines, blur. Depth is a value step and a 1px rule, never a light | The 2.2% sheen on every panel header lifted `#101012` to `rgb(21,21,23)`; a colour picker reads it as a gradient and an eye reads it as a surface pretending to be lit. A rule does not need to be justified by a light |
 | 11 | **One page, six views.** Header nav, `Ctrl+1..6`, hash-linkable | A lab you cannot navigate is a museum. v0.1 shipped five buttons and one destination |
 | 12 | **Windows 11 is the reference platform.** `Ctrl`, never `⌘` | The operator's machine is the spec |
 | 13 | **Gutter is its own axis**, not a padding hack. `--gutter` separates panels; `--frame` separates the row from the viewport edge. Two tokens, two jobs, never interchangeable | 1px seam is an aesthetic; 8px gutter is legibility. Both are legitimate, neither is a default for the other |
@@ -71,11 +71,12 @@ Never on generic hover. Never on a resting element. Never stacked.
 
 ## Gradient
 
-Permitted in exactly four places:
+Permitted in exactly **zero** places as of v0.6.0. The list below is the v0.5.0
+list, kept so the amendment has something to point at:
 
-1. Panel header sheen — `linear-gradient(180deg, #fff/2.2%, transparent)`.
-2. Depth ladder / heatmap fills.
-3. The 1px accent rail on a key panel header.
+1. ~~Panel header sheen — `linear-gradient(180deg, #fff/2.2%, transparent)`~~ **deleted**
+2. ~~Depth ladder / heatmap fills~~ **deleted** — the depth ladder is gone with the surface ladder
+3. ~~The 1px accent rail on a key panel header~~ **deleted** — a 1px bar is a rule, not a gradient
 4. Chart area fills.
 
 Never as a page background, never on a button, never on a card.

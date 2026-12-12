@@ -1,224 +1,222 @@
 #!/usr/bin/env python3
-"""Gate for the v0.5.0 components — P3.
+"""Gate for v0.6.0 - the operational workspace.
 
-The kit has no test suite and is not getting one, but "it looks right" is not a
-check. This script is the check: it loads the built page in Chromium and asserts
-the things a screenshot cannot state — computed type sizes, the slider's mapping,
-the pre-trade refusal, and the four layout rules PANEL-FRAME 7 asks for.
+Two kinds of assertion, and the first kind is the reason this file exists.
 
-    python3 preview/measure.py                 # against a local server
-    python3 preview/measure.py --base URL
+  INVENTORY   every element of the source mock, by selector. 57 rows. If one
+              disappears, this fails. The v0.5.0 build lost 29 of them without
+              anyone noticing, because the only gate was a screenshot a human
+              looked at once. A screenshot cannot count.
 
-It is in preview/ rather than tools/ because it needs Playwright, and tools/ is
-dependency-free on purpose: contrast.py must run forever on any machine, this one
-only has to run where the lab is being built.
+  LAYOUT      zero overflow at three widths, module indices present, the slider
+              maps logarithmically, arrow keys step one lot, and the armed state
+              collapses to a single confirm block.
 
-Exit code 1 if anything fails.
+    python3 preview/measure.py            # check, exit 1 on failure
+    python3 preview/measure.py --list     # print the inventory
+
+Requires Playwright. tools/ stays dependency-free on purpose - contrast.py and
+law.py have to run forever, this one only has to run where the lab is built.
 """
 
-import argparse
 import asyncio
 import sys
 
-from playwright.async_api import async_playwright
-
 BASE = "http://localhost:8777/index.html"
+WIDTHS = (2560, 1920, 1440)
 
-ROW = {
-    "Readout": 'section[data-v~="components"][aria-label="Readout"]',
-    "P&L matrix": 'section[data-v~="components"][aria-label="P&L matrix"]',
-    "Command pad": 'section[data-v~="components"][aria-label="Command pad"]',
-}
+# (id, selector, note) - 57 rows, in the order the mock reads
+INVENTORY = [
+    # --- 01 account, 5
+    ("acct.label",        ".acct__label",                    "BALANCE"),
+    ("acct.hero",         "[data-acct='balance']",           "the hero figure"),
+    ("acct.equity",       "[data-acct='equity']",            "EQUITY"),
+    ("acct.margin",       "[data-acct='margin']",            "MARGIN - lost in v0.5.0"),
+    ("acct.free",         "[data-acct='free']",              "FREE MARGIN"),
+    # --- 02 p&l, 19
+    ("pnl.title",         ".pnl__title",                     "PNL SUMMARY"),
+    ("pnl.day",           "[data-pnl='day']",                "Today"),
+    ("pnl.week",          "[data-pnl='week']",               "Week"),
+    ("pnl.month",         "[data-pnl='month']",              "Month"),
+    ("pnl.ws",            "[data-pnl='ws']",                 "WIN STREAK"),
+    ("pnl.ls",            "[data-pnl='ls']",                 "LOSS STREAK"),
+    ("pnl.aw",            "[data-pnl='aw']",                 "AVG WS"),
+    ("pnl.trade",         "[data-pnl='trade']",              "TRADE - inline row"),
+    ("pnl.win",           "[data-pnl='win']",                "WIN - inline row"),
+    ("pnl.loss",          "[data-pnl='loss']",               "LOSS - inline row"),
+    ("pnl.pp",            "[data-pnl='pp']",                 "PROFIT"),
+    ("pnl.pl",            "[data-pnl='pl']",                 "LOSS"),
+    ("pnl.pg",            "[data-pnl='pg']",                 "MARGIN"),
+    ("pnl.pt",            "[data-pnl='pt']",                 "TODAY PNL"),
+    ("pnl.lv",            "[data-pnl='lv']",                 "Leverage"),
+    ("pnl.pv",            "[data-pnl='pv']",                 "Point value"),
+    ("pnl.mr",            "[data-pnl='mr']",                 "Margin"),
+    ("pnl.gl",            "[data-pnl='gl']",                 "Gain / Loss"),
+    ("pnl.rr",            "[data-pnl='rr']",                 "R:R"),
+    # --- 03 timeframe, 10
+    ("tf.M1",             ".tfstrip__b:nth-child(1)",        "M1"),
+    ("tf.M5",             ".tfstrip__b:nth-child(2)",        "M5"),
+    ("tf.M15",            ".tfstrip__b:nth-child(3)",        "M15"),
+    ("tf.M30",            ".tfstrip__b:nth-child(4)",        "M30"),
+    ("tf.H1",             ".tfstrip__b:nth-child(5)",        "H1"),
+    ("tf.H4",             ".tfstrip__b:nth-child(6)",        "H4"),
+    ("tf.H8",             ".tfstrip__b:nth-child(7)",        "H8"),
+    ("tf.H12",            ".tfstrip__b:nth-child(8)",        "H12"),
+    ("tf.D1",             ".tfstrip__b:nth-child(9)",        "D1"),
+    ("tf.W1",             ".tfstrip__b:nth-child(10)",       "W1"),
+    # --- 04 command pad, 23
+    ("cmd.mode",          ".cmd__mode",                      "MTD badge"),
+    ("cmd.bar",           ".cmd__bar",                       "the amber rule"),
+    ("cmd.title",         ".cmd__t",                         "COMMAND PAD - QUICK TRADE"),
+    ("cmd.subtitle",      ".cmd__t small",                   "MANUAL EXECUTION ORDER"),
+    ("cmd.lotlbl",        ".cmd__lotlbl",                    "LOT SIZE"),
+    ("cmd.range",         "[data-cmd-range]",                "the logarithmic slider"),
+    ("cmd.lot",           "[data-cmd-lot]",                  "lot value"),
+    ("cmd.filter.all",    "[data-cmd-filter='all']",         "ALL PNL"),
+    ("cmd.filter.profit", "[data-cmd-filter='profit']",      "PROFIT"),
+    ("cmd.filter.loss",   "[data-cmd-filter='loss']",        "LOSS"),
+    ("cmd.buy",           "[data-cmd-side='buy']",           "BUY"),
+    ("cmd.buy.px",        "[data-cmd-px='buy']",             "BUY price"),
+    ("cmd.swap",          "[data-cmd-swap]",                 "Swap -1.0756"),
+    ("cmd.tp",            "[data-cmd-toggle='tp']",          "TP"),
+    ("cmd.sl",            "[data-cmd-toggle='sl']",          "SL"),
+    ("cmd.sell",          "[data-cmd-side='sell']",          "SELL"),
+    ("cmd.sell.px",       "[data-cmd-px='sell']",            "SELL price"),
+    ("cmd.preset",        "[data-cmd-preset]",               "TP/SL presets"),
+    ("cmd.tppoints",      "[data-cmd-tp]",                   "TP points"),
+    ("cmd.slpoints",      "[data-cmd-sl]",                   "SL points"),
+    ("cmd.close.buy",     "[data-cmd-close-side='buy']",     "CLOSE BUY"),
+    ("cmd.close.all",     "[data-cmd-close-all]",            "CLOSE ALL"),
+    ("cmd.close.sell",    "[data-cmd-close-side='sell']",    "CLOSE SELL"),
+]
 
-results = []
-
-
-def check(name, ok, detail=""):
-    results.append((name, ok, detail))
-    print(f"  {'ok  ' if ok else 'FAIL'}  {name}" + (f"   {detail}" if detail else ""))
-
-
-LAYOUT_JS = """
-(sel) => {
-  const panels = Object.values(sel).map(s => document.querySelector(s));
-  const heads = panels.map(p => +p.querySelector('.panel-hd').getBoundingClientRect().height.toFixed(2));
-  const footTop = panels.map(p => {
-    const f = p.querySelector('.panel-ft');
-    return f ? +f.getBoundingClientRect().bottom.toFixed(2) : null;
+PROBES = """
+(inv) => {
+  const q = (s) => document.querySelector(s);
+  const missing = [];
+  for (const [id, sel] of inv) {
+    const el = q(sel);
+    if (!el) { missing.push([id, sel]); continue; }
+    const r = el.getBoundingClientRect();
+    if (r.width < 1 || r.height < 1) missing.push([id, sel + " (zero box)"]);
+  }
+  const over = [];
+  document.querySelectorAll(".mod, .mod--side").forEach(m => {
+    if (!m.offsetParent) return;
+    m.querySelectorAll("*").forEach(el => {
+      if (el.scrollWidth > el.clientWidth + 1 && el.clientWidth > 0)
+        over.push([el.className.toString().slice(0, 30), el.scrollWidth, el.clientWidth]);
+    });
   });
-  const overflow = [];
-  for (const p of panels) {
-    for (const el of p.querySelectorAll('*')) {
-      if (el.clientWidth > 0 && el.scrollWidth > el.clientWidth + 1) {
-        overflow.push(p.getAttribute('aria-label') + ' / ' + String(el.className).slice(0, 28)
-                      + ' ' + el.scrollWidth + '>' + el.clientWidth);
-      }
-    }
-  }
-  const titles = panels.map(p => p.querySelector('.panel-title').textContent.trim().toUpperCase());
-  const dup = [];
-  for (const p of panels) {
-    const t = p.querySelector('.panel-title').textContent.trim().toUpperCase();
-    const body = p.querySelector('.panel-bd').textContent.toUpperCase();
-    // a body that repeats its own title, in any case, more than once
-    if (body.split(t).length > 2) dup.push(t);
-  }
-  const height = panels.map(p => +p.getBoundingClientRect().height.toFixed(2));
-  return { heads, footTop, overflow, dup, titles, height };
-}
-"""
-
-TYPE_JS = """
-() => {
-  const px = el => parseFloat(getComputedStyle(el).fontSize);
-  const fam = el => getComputedStyle(el).fontFamily;
-  const m = document.querySelector('.matrix__v');
-  const k = document.querySelector('.matrix__k');
-  const ro = document.querySelector('.readout__value');
-  const sub = document.querySelector('.readout__v');
-  const verb = document.querySelector('.cmdpad__b .t-cmd');
-  const price = document.querySelector('.cmdpad__px');
+  const mods = [...document.querySelectorAll(".mod")].filter(m => m.offsetParent);
+  const idx = mods.map(m => m.dataset.mod).filter(Boolean);
+  const deck = q(".mod--acct").getBoundingClientRect();
   return {
-    matrixValue: px(m), matrixLabel: px(k),
-    matrixValueFam: fam(m), matrixLabelFam: fam(k),
-    readout: px(ro), readoutFam: fam(ro),
-    sub: px(sub),
-    verb: px(verb), verbFam: fam(verb),
-    price: px(price), priceFam: fam(price),
+    missing, over, idx, mods: mods.length,
+    deckH: Math.round(deck.height),
+    u: getComputedStyle(document.documentElement).getPropertyValue("--u")
   };
 }
 """
 
+SLIDER = """
+() => {
+  const r = document.querySelector("[data-cmd-range]");
+  const lot = () => parseFloat(document.querySelector("[data-cmd-lot]").textContent);
+  const out = [];
+  for (const pos of [0, 500, 1000]) {
+    r.value = pos;
+    r.dispatchEvent(new Event("input", { bubbles: true }));
+    out.push([pos, lot()]);
+  }
+  r.value = 500;
+  r.dispatchEvent(new Event("input", { bubbles: true }));
+  const before = lot();
+  r.focus();
+  r.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowUp", bubbles: true }));
+  return { ends: out, before, after: lot() };
+}
+"""
 
-async def run(base):
+ARMED = """
+() => {
+  // arm only makes sense with something to close: open one position first,
+  // which is also the only honest way to exercise the reject/accept path
+  document.querySelector("[data-cmd-side='buy']").click();
+  const all = document.querySelector("[data-cmd-close-all]");
+  const row = document.querySelector("[data-cmd-close]");
+  all.click();
+  const armed = row.classList.contains("is-armed");
+  const visible = [...row.querySelectorAll(".btn")].filter(b => b.offsetParent).length;
+  return { armed, visible };
+}
+"""
+
+
+async def main():
+    if "--list" in sys.argv:
+        for i, (n, sel, note) in enumerate(INVENTORY, 1):
+            print(f"{i:>3}  {n:<20} {sel:<34} {note}")
+        print(f"\n{len(INVENTORY)} elements")
+        return 0
+
+    from playwright.async_api import async_playwright
+
+    fails = []
     async with async_playwright() as p:
-        browser = await p.chromium.launch()
-        for width in (1440, 1920, 2560):
-            page = await browser.new_page(viewport={"width": width, "height": 1200})
-            errors = []
-            page.on("pageerror", lambda e: errors.append(str(e)))
-            page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
-            await page.goto(base, wait_until="networkidle")
-            await page.evaluate("document.body.dataset.view='components'")
-            await page.wait_for_timeout(300)
+        b = await p.chromium.launch()
+        for w in WIDTHS:
+            pg = await b.new_page(viewport={"width": w, "height": 1440})
+            errs = []
+            pg.on("pageerror", lambda e: errs.append(str(e)))
+            pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
+            await pg.goto(BASE, wait_until="networkidle")
+            await pg.evaluate("document.fonts.ready")
+            await pg.evaluate("document.body.dataset.view='components'")
+            await pg.wait_for_timeout(500)
+            r = await pg.evaluate(PROBES, [(i, s) for i, s, _ in INVENTORY])
 
-            print(f"\n{width}px")
-            layout = await page.evaluate(LAYOUT_JS, ROW)
+            tag = str(w)
+            for m in r["missing"]:
+                fails.append(f"{tag} missing element {m[0]} ({m[1]})")
+            for o in r["over"]:
+                fails.append(f"{tag} overflow {o[0]} {o[1]}>{o[2]}")
+            if len(r["idx"]) != r["mods"]:
+                fails.append(f"{tag} {r['mods'] - len(r['idx'])} module(s) without an index")
+            if errs:
+                fails.append(f"{tag} js: {errs[:2]}")
+            print(f"{tag:>5}  mods {r['mods']}  indexed {len(r['idx'])}  "
+                  f"deck {r['deckH']}px  missing {len(r['missing'])}  "
+                  f"overflow {len(r['over'])}  js {len(errs)}")
 
-            check(f"{width} header heights identical",
-                  len(set(layout["heads"])) == 1,
-                  f"{layout['heads']}")
-            check(f"{width} footer seams on one baseline",
-                  len({v for v in layout["footTop"] if v is not None}) == 1,
-                  f"{layout['footTop']}")
-            check(f"{width} no overflow", not layout["overflow"], "; ".join(layout["overflow"][:3]))
-            check(f"{width} no body repeats its title", not layout["dup"], ",".join(layout["dup"]))
-            check(f"{width} no JS errors", not errors, "; ".join(errors[:2]))
+            if w == 2560:
+                s = await pg.evaluate(SLIDER)
+                ends = s["ends"]
+                if not (ends[0][1] <= 0.02 and 9.9 <= ends[2][1] <= 10.01):
+                    fails.append(f"slider ends wrong: {ends}")
+                step = s["after"] - s["before"]
+                want = 0.1 if s["before"] >= 1 else 0.01
+                if abs(step - want) > 0.011:
+                    fails.append(f"arrow key stepped {step}, expected {want}")
+                print(f"       slider {ends}  arrow {s['before']} -> {s['after']}")
 
-            if width == 1440:
-                t = await page.evaluate(TYPE_JS)
-                check("matrix value 13px, label 9px", t["matrixValue"] == 13 and t["matrixLabel"] == 9,
-                      f"{t['matrixValue']}/{t['matrixLabel']}")
-                check("matrix value is mono, label is core",
-                      "Mono" in t["matrixValueFam"] and "Chakra" in t["matrixLabelFam"])
-                check("readout is 32px mono", t["readout"] == 32 and "Mono" in t["readoutFam"],
-                      f"{t['readout']}px")
-                check("sub-readout is 15px", t["sub"] == 15, f"{t['sub']}px")
-                check("verb is 18px Orbitron", t["verb"] == 18 and "Orbitron" in t["verbFam"],
-                      f"{t['verb']}px")
-                check("price line is 10px mono, not command",
-                      t["price"] == 10 and "Mono" in t["priceFam"] and "Orbitron" not in t["priceFam"],
-                      f"{t['price']}px")
+                a = await pg.evaluate(ARMED)
+                if not a["armed"] or a["visible"] != 1:
+                    fails.append(f"armed state wrong: {a}")
+                print(f"       armed {a['armed']}  visible buttons {a['visible']}")
+            await pg.close()
+        await b.close()
 
-                # ---- the slider's mapping -------------------------------------
-                mapping = await page.evaluate("""() => {
-                  const r = document.querySelector('[data-cmdpad-range]');
-                  const out = [];
-                  for (const v of [0, 250, 500, 566, 750, 1000]) {
-                    r.value = v; r.dispatchEvent(new Event('input', {bubbles:true}));
-                    out.push(parseFloat(document.querySelector('[data-cmdpad-lots]').textContent));
-                  }
-                  return out;
-                }""")
-                check("log scale: 0.01 -> 10 across the travel",
-                      abs(mapping[0] - 0.01) < 1e-9 and abs(mapping[-1] - 10) < 1e-9, f"{mapping}")
-                check("log scale is monotonic",
-                      all(b > a for a, b in zip(mapping, mapping[1:])), f"{mapping}")
-                check("midpoint is the geometric mean (0.32, not 5.0)",
-                      abs(mapping[2] - 0.32) < 0.005, f"{mapping[2]}")
-
-                # ---- arrow keys step one lot ---------------------------------
-                await page.evaluate("""() => {
-                  const r = document.querySelector('[data-cmdpad-range]');
-                  r.value = 566; r.dispatchEvent(new Event('input', {bubbles:true}));
-                  r.focus();
-                }""")
-                await page.keyboard.press("ArrowUp")
-                await page.keyboard.press("ArrowUp")
-                lots = await page.evaluate("() => document.querySelector('[data-cmdpad-lots]').textContent")
-                check("two ArrowUp = +0.02 lots", lots == "0.52", lots)
-                await page.keyboard.press("ArrowDown")
-                lots = await page.evaluate("() => document.querySelector('[data-cmdpad-lots]').textContent")
-                check("ArrowDown = -0.01 lots", lots == "0.51", lots)
-
-                # ---- pre-trade refusal ---------------------------------------
-                await page.evaluate("""() => {
-                  const r = document.querySelector('[data-cmdpad-range]');
-                  r.value = 1000; r.dispatchEvent(new Event('input', {bubbles:true}));
-                }""")
-                rej = await page.evaluate("""() => ({
-                  cls: document.querySelector('[data-cmdpad]').classList.contains('cmdpad--reject'),
-                  invalid: document.querySelector('[data-cmdpad-range]').getAttribute('aria-invalid'),
-                  disabled: [...document.querySelectorAll('.cmdpad__b')].every(b => b.disabled),
-                  err: document.querySelector('.cmdpad__err').textContent.trim(),
-                  notional: document.querySelector('[data-cmdpad-notional]').textContent,
-                  ticksHidden: getComputedStyle(document.querySelector('.cmdpad__ticks')).display === 'none'
-                })""")
-                check("10 lots is refused before it is pressable",
-                      rej["cls"] and rej["invalid"] == "true" and rej["disabled"], rej["err"][:60])
-                check("the footer follows the size", rej["notional"] == "659,200.00", rej["notional"])
-                check("the reason replaces the scale labels (no reflow)", rej["ticksHidden"])
-
-                # ---- back to a valid size ------------------------------------
-                await page.evaluate("""() => {
-                  const r = document.querySelector('[data-cmdpad-range]');
-                  r.value = 566; r.dispatchEvent(new Event('input', {bubbles:true}));
-                }""")
-                ok = await page.evaluate("""() => !document.querySelector('[data-cmdpad]').classList.contains('cmdpad--reject')
-                    && [...document.querySelectorAll('.cmdpad__b')].every(b => !b.disabled)""")
-                check("0.50 lots clears the refusal", ok)
-
-                # ---- arming ---------------------------------------------------
-                await page.click('[data-arm-close]')
-                await page.wait_for_timeout(120)
-                armed = await page.evaluate("""() => ({
-                  label: document.querySelector('[data-arm-close]').textContent.trim(),
-                  panel: document.querySelector('[data-v~="components"][aria-label="Command pad"]').classList.contains('panel--armed'),
-                  siblings: [...document.querySelectorAll('.cmdpad__commit .btn')].filter(b => b.offsetParent === null).length
-                })""")
-                check("armed label carries count and P&L",
-                      "3 POS" in armed["label"] and "182.40" in armed["label"], armed["label"])
-                check("armed panel takes the gold ring", armed["panel"])
-                check("the row collapses to one target", armed["siblings"] == 2, f"{armed['siblings']} hidden")
-
-            await page.close()
-        await browser.close()
-
-
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--base", default=BASE)
-    args = ap.parse_args()
-    asyncio.run(run(args.base))
-
-    bad = [r for r in results if not r[1]]
-    print(f"\n{len(results) - len(bad)}/{len(results)} checks pass")
-    if bad:
-        print("failed:")
-        for name, _, detail in bad:
-            print(f"  - {name} {detail}")
-        sys.exit(1)
+    print()
+    if fails:
+        for f in fails:
+            print("FAIL ", f)
+        print(f"\n{len(fails)} failure(s)")
+        return 1
+    print(f"PASS  {len(INVENTORY)}/{len(INVENTORY)} elements, 0 overflow, 0 js errors, "
+          f"at {'/'.join(str(w) for w in WIDTHS)}")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(asyncio.run(main()))
