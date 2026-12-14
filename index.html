@@ -10,7 +10,7 @@
 <!-- ?v= is the content hash of src/, written by hand, checked by build.sh.
      It binds this markup to the stylesheet it was drawn against: if this
      document is new, the CSS it loads is new. Do not remove it. -->
-<link rel="stylesheet" href="dist/aeon.css?v=d1ef06d4">
+<link rel="stylesheet" href="dist/aeon.css?v=5f30841a">
 </head>
 
 <body data-view="console">
@@ -22,7 +22,7 @@
   <div class="brand">
     <span class="brand-mark" aria-hidden="true"></span>
     <span class="brand-name">AEON <span>/ UI</span></span>
-    <span class="brand-build">0.7.1</span>
+    <span class="brand-build">0.7.2</span>
   </div>
 
   <nav class="nav" aria-label="Primary">
@@ -1306,9 +1306,10 @@
        index - the mock has none of the three, and adding them was what made
        v0.6.0 stop looking like the file it came from.
 
-       Every element of the source mock is present: the ledger is
-       docs/MOCK-INVENTORY.md, 57 rows, and preview/measure.py fails if one
-       goes missing without a written reason.
+       The mock owns this structure and nothing else. Its 57 elements are the
+       INVENTORY list in preview/measure.py, which fails if one goes missing
+       without a written reason. The skin - surface tones, borders, controls -
+       belongs to the redesign and is replaced in v0.8.0.
        ======================================================================= -->
 
   <div class="cockpit-scroll">
@@ -2106,7 +2107,7 @@
   <span class="u-spacer"></span>
   <span class="sb-hint"><span class="kbd">CTRL</span><span class="kbd">K</span> COMMAND</span>
   <span class="sb-hint"><span class="kbd">?</span> KEYS</span>
-  <span>AEON 0.7.1 &middot; BUILD d1ef06d4</span>
+  <span>AEON 0.7.2 &middot; BUILD 5f30841a</span>
 </footer>
 
 <!-- ======================================================================

@@ -1,5 +1,61 @@
 # Changelog
 
+## v0.7.2 "NO DOCUMENTS" — 2026-12-15
+
+Phase 0 and 1 of the visual overhaul. No skin has changed yet: this release deletes the
+documents that produced the old skin, and splits the authority that let them do it.
+
+### Deleted — the whole `docs/` tree, fifteen files
+
+`COLOR`, `DECISIONS`, `DENSITY`, `INDEX`, `INTAKE-panels-v18`, `JURISDICTION`, `KEYBOARD`,
+`MOCK-INVENTORY`, `PANEL-FRAME`, `PARKED`, `PLAN-v0.2`, `PLAN-v0.5.0`, `SOUL`, `TYPE`,
+`VERSIONING`.
+
+They were not notes. They were interpretations written as requirements — a 24px header
+band on every panel, `MTD` promoted to a badge, "overlay: black plus a rule, never a
+shadow", a 24-column span that had already been rejected — and later sessions read them
+back as the source instead of as an opinion. Deleting the files is the only way a wrong
+guess stops being a requirement.
+
+Nothing breaks: `preview/measure.py` and `tools/law.py` never read `docs/`. The 57-row
+inventory lives in `measure.py` itself, where it can fail a build.
+
+### Split — the mock owns structure, the redesign owns skin
+
+| question | authority | where |
+|---|---|---|
+| what exists, what data | the v18 mock | its 57 elements are `INVENTORY` in `preview/measure.py` |
+| what it looks like | the Illustrator redesign | not transcribed yet — v0.8.0 |
+| what is forbidden | `tools/law.py` | fails the build |
+| does the build agree | `build.sh` | refuses a drifted hash |
+
+The row's 0.0px fidelity to v18 was a *visual* lock, and it is lifted. v0.7.1 held the
+row at the mock's drawn width and copied its hex values because the mock was the only
+authority in the repo. It is now the authority for structure only: the five blocks, the
+proportions, the columns and the data stay; the colours, borders and surfaces are
+scheduled to be replaced by the redesign in v0.8.0 and may not be defended by a diff
+against the mock.
+
+README gained a **Sources of truth** section in place of the document map, and its
+material-law section is marked as the old regime — rules 1, 2 and 6 (`#000` everywhere,
+depth by hairline, no shadow) are what the build still implements, not what the next
+build will.
+
+### Fixed — two law breaches v0.7.1 shipped
+
+`tools/law.py` was not run on the v0.7.1 commit, and it would have failed: `.cmd__o`
+used `filter: brightness(1.25)` on hover and `brightness(1.5)` on press, and `filter` is
+the second rule in the law. The states are now the same arithmetic written once in hex
+(`#005500` / `#006600`, `#5d0000` / `#6f0000`) and the transition is on `background`.
+A release that ships while the gate is red is the same defect as a document that
+disagrees with the build.
+
+### Not yet
+
+The skin in the box is v0.7.1's: pure-black surfaces, 112 drawn borders, 81% of them the
+same hairline. Phase 2 (tonal ladder) is blocked on the redesign's values — hex, type
+sizes, control heights, spacing — and will not be guessed.
+
 ## v0.7.1 "TRANSCRIBED" — 2026-12-13
 
 A release about one row. The operational workspace is now the mock's composition

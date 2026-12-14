@@ -1,11 +1,16 @@
 # AEON Component UI Kit
 
-**v0.7.0 "LEGIBLE"** · Dark-only control surface for technical operators.
+**v0.7.2** · Dark-only control surface for technical operators.
 
 A UI kit for interfaces that are used, not demoed. Built for AEON‑LTX Trading OS:
 2560×1440 @ 27″, keyboard-first, high information density, no light mode, no mobile.
 
 > Zero radius. Zero shadow. Two surfaces. Five hues, one job each. Nothing decorative.
+
+> **Status — v0.7.2.** The `docs/` tree is deleted. The skin in this box is still the
+> v0.7.1 skin: pure-black surfaces, 112 drawn borders, hairline depth. It is no longer
+> authoritative for anything. The visual language is being replaced by the tonal
+> redesign in v0.8.0 — see **Sources of truth** below for what decides what.
 
 ## Live preview
 
@@ -65,7 +70,6 @@ aeon-ui-kit/
 │   ├── components/         button (TCBS) · form · table · panel · meter · log · strip · …
 │   ├── patterns/           shell · console · blotter · ladder · ops
 │   └── js/                 core.js · cmd.js (command pad) · lab.js (demo only)
-├── docs/                   INDEX · SOUL · DECISIONS · JURISDICTION · INTAKE · PANEL-FRAME · PLAN · …
 └── CHANGELOG.md
 ```
 
@@ -97,20 +101,35 @@ whichever view the markup defaults to.
 All four persist to `localStorage` when the page is served over http(s). On `file://` the
 browser blocks storage, so they reset on reload — the controls still work, they just forget.
 
-Scope, panel mapping and phase order: [`docs/PLAN-v0.2.md`](docs/PLAN-v0.2.md).
+## Sources of truth
 
-Who owns what when a mock and this kit disagree — including the normalization procedure
-that turns a drawing into dimensions, and the verification that replaces "it matches the
-crop": [`docs/JURISDICTION.md`](docs/JURISDICTION.md).
+There are no design documents in this repository. The `docs/` tree — fifteen files — was
+deleted in v0.7.2. It had recorded interpretations as law (a 24px header band on every
+panel, `MTD` as a badge, "overlay: black plus a rule, never a shadow"), and later
+sessions read those pages back as the source instead of as an opinion. A wrong guess
+that gets written down does not stay a guess; it becomes a requirement.
 
-Every document, with its status and a reading order for a cold start:
-[`docs/INDEX.md`](docs/INDEX.md).
+What replaces them is not another document. It is a split of authority and three things
+that can fail.
 
-**v0.6.0 "ENGINEERED" is built.** v0.5.0's P4–P9 were parked: building the log, the
-timeframe strip and the worked example in a material that was about to be replaced would
-have meant building five things twice. The decisions are in
-[`docs/DECISIONS.md`](docs/DECISIONS.md) — locks 1–16 with the v0.5.0 and v0.6.0
-amendments, and four new locks on the surface, the palette, the unit and the inventory.
+| Question | Authority | Where it lives |
+|---|---|---|
+| What exists, and what data does it show? | the v18 mock | `tradingos-ui-kit-panels-v18.html` (kept outside the repo); its 57-element inventory is the `INVENTORY` list in `preview/measure.py` |
+| What does it look like? | the redesign | the Illustrator panels. **Not transcribed yet** — until they are, the v0.7.1 skin is what the build has and it is not a fidelity target for anything |
+| What is forbidden? | the law | `tools/law.py`, which fails the build |
+| Does the build agree with itself? | the contract | `build.sh`, which refuses a drifted hash |
+| Is anything missing or clipped? | the gate | `preview/measure.py` |
+
+Two rules follow, and they are the point of the whole change:
+
+1. **Structure and skin have separate owners.** The mock owns what exists — which
+   blocks, which columns, which data, in what order. The redesign owns how it looks —
+   surfaces, tones, type, controls. Neither may overrule the other. v0.7.1 let the mock
+   own both, which is why a redesign of the *skin* would have looked like a regression
+   against a 0.0px diff.
+2. **A statement that cannot fail a build is not a rule.** If something has to be
+   enforced, it goes into `tools/law.py`, `build.sh` or `preview/measure.py`. Prose is
+   allowed to describe; it is not allowed to prescribe.
 
 Edit `src/`, then:
 
@@ -121,6 +140,12 @@ Edit `src/`, then:
 ---
 
 ## The material law
+
+> **Status — v0.7.2.** Rules 1, 2 and 6 below are the old regime: `#000000` for every
+> surface, depth by hairline, no shadow anywhere. That regime is the defect, not the
+> law. It is written here only because the build still implements it; v0.8.0 replaces
+> it with a tonal ladder and a border budget taken from the redesign. What survives
+> from this list is rule 3 (one hue, one job) and rules 7 and 8.
 
 Three foundations from the brief, and two of them are negative rules. A negative rule in
 a document is a preference; a negative rule that fails a build is a law. `tools/law.py`

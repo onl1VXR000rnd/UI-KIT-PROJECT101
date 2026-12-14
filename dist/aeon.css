@@ -1,7 +1,7 @@
 /*!
- * AEON Component UI Kit v0.7.1
+ * AEON Component UI Kit v0.7.2
  * Dark-only control surface. Zero radius, zero shadow, zero decoration.
- * build d1ef06d4
+ * build 5f30841a
  * Generated file - edit src/ and run ./build.sh
  */
 
@@ -3931,6 +3931,13 @@ body[data-view="console"] .ticket-ft .btn--exec {
    AEON COMPONENT UI KIT / patterns / ops
    v0.7.1 — the operational workspace, transcribed from the source mock.
 
+   v0.7.2 — the transcription now covers STRUCTURE ONLY. The mock still owns
+   what exists here: five blocks, one row, these proportions, these columns.
+   It no longer owns how they look. The colours below, the borders, the
+   --tos-* values and the hairline surfaces are the old skin, kept only
+   because v0.8.0 has not landed yet; they are not a fidelity target and no
+   future diff against the mock may be used to defend them.
+
    WHAT THIS FILE IS NOW
 
    v0.6.0 rewrote these five blocks from a reading of the mock. That is the
@@ -4590,10 +4597,17 @@ body[data-view="console"] .ticket-ft .btn--exec {
   gap: calc(var(--u) * 7);
   padding: calc(var(--u) * 6);
   border: 1px solid;
-  transition: filter 0.12s, transform 0.08s;
+  transition: background 0.12s, transform 0.08s;
 }
-.cmd__o:hover { filter: brightness(1.25); }
-.cmd__o:active { transform: translateY(1px); filter: brightness(1.5); }
+.cmd__o:active { transform: translateY(1px); }
+/* Hover and press were `filter: brightness()`, which tools/law.py bans and
+   which v0.7.1 shipped anyway - the law was not run on that release. The
+   values below are the same arithmetic done once, in hex: 0x44 x 1.25 = 0x55,
+   0x44 x 1.5 = 0x66, 0x4a x 1.25 = 0x5d, 0x4a x 1.5 = 0x6f. */
+.cmd__o--buy:hover  { background: #005500; }
+.cmd__o--buy:active { background: #006600; }
+.cmd__o--sell:hover  { background: #5d0000; }
+.cmd__o--sell:active { background: #6f0000; }
 .cmd__o--buy {
   background: var(--tos-green-bg);
   border-color: var(--tos-green-line);
