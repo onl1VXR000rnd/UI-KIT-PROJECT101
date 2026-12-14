@@ -132,7 +132,7 @@
 }
 .btn--solid-danger:hover { background: var(--acc-down-hi); border-color: var(--acc-down-hi); }
 
-/* --- armed: amber, tonal. No glow. ------------------------------------ */
+/* --- armed: action orange, tonal. No glow. ----------------------------- */
 .btn--armed {
   background: var(--tint-action);
   border-color: var(--acc-action);
@@ -268,7 +268,7 @@
   border-color: var(--acc-down);
   color: var(--acc-down);
 }
-.btn--short:hover { background: rgba(255, 26, 26, 0.18); border-color: var(--acc-down-hi); }
+.btn--short:hover { background: rgba(197, 0, 0, 0.28); border-color: var(--acc-down-hi); }
 .btn--short .btn__seam { background: var(--acc-down); opacity: 0.35; }
 
 /* the one solid block on the panel: it commits */

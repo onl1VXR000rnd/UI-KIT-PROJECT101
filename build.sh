@@ -22,7 +22,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-VER="0.8.0"
+VER="0.8.1"
 OUT="dist/aeon.css"
 
 # stable order, independent of the cascade order used for the body
@@ -89,6 +89,34 @@ echo "contract v${VER} / ${HASH}"
 check "stylesheet url" "dist/aeon.css?v=${HASH}"
 check "appbar version" "brand-build\">${VER}<"
 check "statusbar stamp" "AEON ${VER} &middot; BUILD ${HASH}"
+
+# --- token resolution ------------------------------------------------------
+# A var() that names a token nobody defines is not an error in CSS. It
+# resolves to nothing, the property falls back to inherit, and the page still
+# renders - slightly wrong. v0.8.0 renamed the palette and left 40 such calls
+# in index.html: the hue swatches went transparent, the spec rows lost their
+# colour, and every gate stayed green because tools/law.py only reads src/.
+# This check reads the page and the built stylesheet together, which is the
+# only place the mismatch is visible.
+
+res=$(python3 -c '
+import re, pathlib
+page = pathlib.Path("index.html").read_text()
+css = pathlib.Path("dist/aeon.css").read_text()
+used = set(re.findall(r"var\(\s*(--[\w-]+)", page))
+defined = set(re.findall(r"(--[\w-]+)\s*:", css))
+defined |= set(re.findall(r"style=\"[^\"]*?(--[\w-]+)\s*:", page))
+missing = sorted(used - defined)
+print("%d|%s" % (len(used), ", ".join(missing)))
+')
+n_used="${res%%|*}"
+missing="${res#*|}"
+if [ -n "$missing" ]; then
+  printf '  FAIL  token resolution\n        index.html calls tokens nothing defines: %s\n' "$missing"
+  fail=1
+else
+  printf '  ok    token resolution (%s var() calls, all defined)\n' "$n_used"
+fi
 
 if [ "$fail" -ne 0 ]; then
   echo

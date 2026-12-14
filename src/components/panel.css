@@ -1,7 +1,8 @@
 /* ==========================================================================
    AEON COMPONENT UI KIT / components / panel
-   The frame. Ticks at top-left and bottom-right; gold ring on focus-within
-   because an active panel is under your control.
+   The frame. Two lime corner brackets instead of a border, an orange outline
+   and white brackets on focus-within because an active panel is under your
+   control.
    ========================================================================== */
 
 /* opt out of the scroll-container squeeze: the panel contributes its full
@@ -37,11 +38,12 @@
 .panel::before { top: 0; left: 0; border-top-width: 2px; border-left-width: 2px; }
 .panel::after  { bottom: 0; right: 0; border-bottom-width: 2px; border-right-width: 2px; }
 
-/* The panel you are interacting with is marked WHITE, not gold.
-   Focus is an affordance, not a meaning: it does not get to spend a hue, so
-   it spends contrast instead. And it does not glow - a ring that emits light
-   is a ring pretending to be a lamp, and the edge already says what it needs
-   to say. */
+/* The panel you are interacting with takes an action outline and white
+   brackets. The outline is the one place focus spends a hue, and it does it
+   because the panel is the thing you are working inside; the brackets go
+   white so the frame you already read does not change colour under you.
+   It does not glow - a ring that emits light is a ring pretending to be a
+   lamp, and the edge already says what it needs to say. */
 .panel:focus-within {
   outline: 2px solid var(--acc-action);
   outline-offset: -2px;

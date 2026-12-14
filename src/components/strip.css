@@ -55,8 +55,8 @@
 /* ==========================================================================
    GAUGE
    A 0-1 readout with a threshold notch. No needle, no arc, no gradient:
-   you read the count, not the angle. The notch is the only thing that
-   can be gold, because it is the only part that means "decision boundary".
+   you read the count, not the angle. The notch is the only part that takes
+   the action hue, because it is the only part that means "decision boundary".
    ========================================================================== */
 
 .gauge { display: flex; gap: 2px; align-items: center; flex: 0 0 auto; }

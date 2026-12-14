@@ -52,7 +52,7 @@
     boot: {
       title: 'Arm execution',
       body: 'Live execution requires a second confirmation per order. ' +
-            'The ticket will carry a <b>gold</b> border while armed.',
+            'The ticket will take a <b>2px orange edge</b> while armed.',
       cta: 'ARM',
       armed: true
     }

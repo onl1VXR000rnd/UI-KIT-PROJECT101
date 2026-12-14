@@ -1,5 +1,95 @@
 # Changelog
 
+## v0.8.1 "THE REST OF THE SWEEP" — 2026-12-15
+
+v0.8.0 changed the palette and stopped halfway. The cockpit row still carried its own
+twenty-five `--tos-*` literals, the spec copy still described laws that no longer held,
+and the two remapped skins had never been re-tuned. This closes all three, and adds the
+gate that would have caught the worst of it.
+
+### The cockpit takes the tonal skin
+
+`src/patterns/ops.css` — 927 lines, the last file in the kit still painted with the
+mock's own palette — is rewritten against the tokens. The geometry is untouched: `--u`
+stays frozen at 0.75px, the row keeps the mock's fr ratio, all 57 elements are still
+there, and the measure gate reads the same numbers it did before.
+
+| was | is |
+|---|---|
+| `--tos-page` / `--tos-bg` / `--tos-bg-deep` | `--sf-page` / `--sf-panel` / `--sf-well` |
+| `--tos-text` / `--tos-val-2` / `--tos-text-dim` / `--tos-text-mute` | `--ink-1` / `--ink-2` / `--ink-3` / `--ink-4` |
+| the hero balance in blue | `--ink-1` — blue means "up", and a balance is neither |
+| `--tos-blue` buy / `--tos-green` ok / `--tos-red` down / `--tos-orange` action | `--acc-action` / `--ok` / `--acc-down` / `--acc-up` |
+| four hairline boxes round the controls | tonal fills; a rule only between cells |
+| a red selected tab and a solid green selected filter | `--tint-select` under a 2px `--acc-up` rule — the first use of `--tint-select` in the kit |
+| BUY and SELL as two bordered candy blocks | two tonal blocks, `--tint-ok` / `--tint-down` — two solids side by side would break SOLID IS SINGULAR |
+| CLOSE ALL armed in solid blue | armed in solid **orange**: the one block on the panel that commits |
+| the P&L caption bright, the figure grey | caption `--ink-4`, figure `--ink-1` — the inversion was the mock's skin, not its structure |
+
+Each module now carries the panel's two lime corner brackets. The mock drew no frame
+because the mock had one surface and a box was the only way to say "this is a module";
+`#050507` on `#07070a` says it now, and two corners say where it begins.
+
+Two bugs surfaced while doing it, both invisible until something was coloured:
+
+- `.pnl__c b` and `.pnl__it b` set a colour on the same element as `.num--up` /
+  `.num--down`, and a module rule outranks a lone class. The direction was being painted
+  and then painted over: `TODAY PNL` was red, the figure under it was not.
+- The `.pnl__grid` rows were sitting on the panel step. They are on `--sf-row` now, so
+  one module shows three of the four steps: rail, rows, parameter bar.
+
+### The copy is true again
+
+The Tokens view was still describing v0.7: "two values", `#000000` structure, `#111111`
+agency, three `rgba` line tokens, five hues with green as "measurement up", and a skin
+card per skin listing hexes that no longer exist. It now carries the four-step ladder,
+the two line tokens, seven roles (five hues, one position, one ring), and the three skins
+at their actual values.
+
+Also corrected: the Spec view's eight rules (1, 2, 3, 5), the focus contract, the locked
+"surface" and "hues" entries, the Input panel's focus line, the panel anatomy (header is
+a band one step up now; brackets, not ticks), the overlays and armed-action notes, the
+contrast matrix — recomputed for all three skins on `--sf-panel` — the gate counters
+(81/81, not 45/45), and the "what the gates caught" list, which gains a ninth entry.
+
+### Two gates got sharper, and one found a real defect
+
+**`build.sh` now resolves every `var()` in `index.html`.** v0.8.0 renamed the palette and
+left **60 inline `var()` calls** in the page pointing at names that no longer existed.
+CSS does not error on that: an unresolvable `var()` makes the property fall back to
+`inherit`, so the hue swatches went transparent, the spec rows lost their colour, and
+every gate stayed green — `tools/law.py` only reads `src/`. The new check reads the page
+and the built stylesheet together, and it fails the build.
+
+**`tools/contrast.py` merges `:root` into each skin.** It used to parse each skin block
+on its own, so a token the skin did not restate came back "not defined" and was skipped:
+`--focus` was skipped in both skins for a whole release, and the gate reported three
+skins while measuring two and a half. It now measures 81 pairs, 27 per skin, no skips.
+
+**`tools/law.py` knows the palettes it retired.** The stale-palette rule only carried the
+v0.5 values, so the v0.7 reds and the cockpit's `--tos-*` set could have been written
+back into any file without a breach. It carries all of them now, and it caught the last
+`rgba(255, 26, 26)` still hiding in `.btn--short:hover`.
+
+### Skins
+
+Redshift was already a luminance ladder and is unchanged — the card now says so, and
+lists the order (edge, status, up, action, down). Grayscale was not: action `#d0d0d0`
+and up `#c8c8c8` sat 4% apart in a skin whose only carrier *is* luminance, which is one
+role, not two. The five roles are now ~1.5× apart — `#ffffff` status, `#f0f0f0` edge,
+`#d4d4d4` action, `#a8a8a8` up, `#6a6a6a` down — and the negative step still clears the
+signal tier on its own. `.meter i` was deleted from the override block: it was painting
+every meter white, which is the one thing a grayscale meter must not do.
+
+### Gates
+
+| Gate | Result |
+|---|---|
+| Material law | 10 rules, 0 breaches |
+| Contrast | 81/81 pairs, 3 skins, 0 skips |
+| Inventory | 57/57 elements, 0 overflow, 0 text under 9px, 0 JS errors at 2560 / 1920 / 1440 |
+| Build contract | hash bound, 25 `var()` calls resolved |
+
 ## v0.8.0 "TONAL" — 2026-12-15
 
 Phase 2, and the first half of the sweep. The palette is no longer invented; it is

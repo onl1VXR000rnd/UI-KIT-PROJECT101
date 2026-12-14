@@ -176,6 +176,19 @@
 /* ==========================================================================
    SKIN: GRAYSCALE — colour's job goes to glyph, weight and luminance.
    Also the deuteranopia mode.
+
+   THE LADDER IS THE SKIN. With no hue left, five roles are five luminance
+   steps or they are one role. v0.8.0 carried action #d0d0d0 and up #c8c8c8 -
+   four percent apart, which in a skin whose only carrier is luminance is not
+   two roles. The steps are ~1.5x apart now, and the negative step still
+   clears the signal tier on its own (3.7:1) with the arrow as its second
+   channel:
+
+       #ffffff   ok       status: live, saved, net        20.5:1
+       #f0f0f0   edge     the frame, the parameters       18.9:1
+       #d4d4d4   action   what you press                  13.4:1
+       #a8a8a8   up       a positive %                     8.4:1
+       #6a6a6a   down     a negative %, and its glyph      3.6:1
    ========================================================================== */
 [data-skin="grayscale"] {
   --sf-page:    #0a0a0a;
@@ -197,8 +210,8 @@
   --ink-6:   #333333;
   --ink-inv: #070707;
 
-  --acc-action:      #d0d0d0;
-  --acc-action-hi:   #f0f0f0;
+  --acc-action:      #d4d4d4;
+  --acc-action-hi:   #eeeeee;
   --acc-action-line: rgba(255, 255, 255, 0.45);
   --tint-action:     #1c1c1c;
   --tint-action-ghost: rgba(255, 255, 255, 0.05);
@@ -208,17 +221,17 @@
   --ok-line:   rgba(255, 255, 255, 0.45);
   --tint-ok:   #1e1e1e;
 
-  --acc-up:        #c8c8c8;
-  --acc-up-hi:     #eeeeee;
+  --acc-up:        #a8a8a8;
+  --acc-up-hi:     #c4c4c4;
   --tint-select:   #1a1a1a;
 
-  --acc-down:      #6e6e6e;
-  --acc-down-hi:   #8f8f8f;
+  --acc-down:      #6a6a6a;
+  --acc-down-hi:   #8c8c8c;
   --acc-down-line: rgba(255, 255, 255, 0.30);
   --tint-down:     #111111;
 
-  --edge:      #e4e4e4;
-  --edge-hi:   #f6f6f6;
+  --edge:      #f0f0f0;
+  --edge-hi:   #fbfbfb;
   --edge-line: rgba(255, 255, 255, 0.45);
   --tint-edge: rgba(255, 255, 255, 0.08);
 
@@ -231,7 +244,12 @@
 /* ==========================================================================
    SKIN OVERRIDES THAT ARE NOT TOKENS
    Hazard cannot be a hue in grayscale, so it becomes the highest-contrast
-   block on screen.
+   block on screen - and warn, which had a hue to lose, gets a channel that
+   survives the loss: a dashed edge.
+   Only the overrides that ADD a channel live here. Anything that merely
+   restated a token was a second place to change the same value, and it is
+   deleted: `.meter i` was painting every meter white, which is the one thing
+   a grayscale meter must not do.
    ========================================================================== */
 [data-skin="grayscale"] .btn--solid-danger,
 [data-skin="grayscale"] .btn--danger {
@@ -248,15 +266,15 @@
 [data-skin="grayscale"] .badge--warn {
   background: transparent;
   border-style: dashed;
-  color: #d8d8d8;
+  color: var(--edge);
 }
 [data-skin="grayscale"] .badge--up,
 [data-skin="grayscale"] .badge--info {
   background: rgba(255, 255, 255, 0.14);
   color: #ffffff;
 }
-[data-skin="grayscale"] .badge--mute { background: transparent; color: #6e6e6e; }
+[data-skin="grayscale"] .badge--mute { background: transparent; color: var(--ink-4); }
 
-[data-skin="grayscale"] .side-tag--long  { color: #ffffff; }
-[data-skin="grayscale"] .side-tag--short { color: #a0a0a0; }
-[data-skin="grayscale"] .meter i         { background: #e8e8e8; }
+/* short is the one direction that has to stay legible without a hue, so it
+   takes the hi step rather than the resting down step */
+[data-skin="grayscale"] .side-tag--short { color: var(--acc-down-hi); }

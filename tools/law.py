@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Material law for the AEON kit, v0.7.0.
+"""Material law for the AEON kit, v0.8.1.
 
 The design brief has three foundations - solid/flat surface, strict orthogonal
 geometry, dynamic modular composition - and the first two are negative rules.
@@ -25,9 +25,13 @@ Banned, and the reason each one is on the list:
   --glow-*           no state emits light; a doubled edge is louder
   --gold-*/--orange- retired hues. An alias keeps a deleted colour alive, and a
                      palette that survives its own deletion is not a palette
-  stale palette      the hex and rgba values of the pre-v0.6.0 palette. A
-                     literal is how the old red outlived the new one by three
-                     releases while every token said otherwise
+  stale palette      the hex and rgba values of the retired palettes - v0.5,
+                     v0.6 and v0.7. A literal is how the old red outlived the
+                     new one by three releases while every token said
+                     otherwise. v0.8.1 adds the v0.7 set and the cockpit's own
+                     --tos-* set: that file was the last place a colour could
+                     be written without a name, and it stayed there for a
+                     release because the rule only knew the older reds.
 
 The one documented exception is meter ticks, which are a repeating pattern
 rather than a light, and are named below so the exception is visible in the
@@ -55,7 +59,7 @@ RULES = [
     # false in the stylesheet. badge.css was still painting its warn border with
     # the OLD orange, rgb(255,138,31), a hue that matched no token at all.
     ("retired alias", r"--(?:gold|orange)[\w-]*\s*:", "a deleted hue kept alive by an alias"),
-    ("stale palette", r"(?:#6AFF00|#FF3B4E|#2E7BFF|rgba\(\s*255\s*,\s*59\s*,\s*78|rgba\(\s*46\s*,\s*123\s*,\s*255|rgba\(\s*255\s*,\s*138\s*,\s*31|rgba\(\s*184\s*,\s*255\s*,\s*61)", "a literal from the pre-v0.6.0 palette"),
+    ("stale palette", r"(?:#6AFF00|#FF3B4E|#2E7BFF|#FF1A1A|#0A84FF|#1EE600|#A9EF00|#FFC53D|#5AB0FF|#FF5C5C|#FFD673|#6BFF4D|#C8FF4D|#FFEFC0|#FF4D0A|#1EC800|#0F7F00|#B00000|#D40000|#FF3000|#821800|#0000A3|#1A0508|#24080C|#4E4E57|#A8A8B0|#EDEDF0|#8A8A92|rgba\(\s*255\s*,\s*59\s*,\s*78|rgba\(\s*46\s*,\s*123\s*,\s*255|rgba\(\s*255\s*,\s*138\s*,\s*31|rgba\(\s*184\s*,\s*255\s*,\s*61|rgba\(\s*255\s*,\s*26\s*,\s*26|rgba\(\s*10\s*,\s*132\s*,\s*255|rgba\(\s*169\s*,\s*239\s*,\s*0|rgba\(\s*30\s*,\s*230\s*,\s*0|rgba\(\s*255\s*,\s*197\s*,\s*61|rgba\(\s*255\s*,\s*120\s*,\s*90)", "a literal from a retired palette"),
 ]
 
 # a repeating-linear-gradient is a pattern, not a light: allowed only here

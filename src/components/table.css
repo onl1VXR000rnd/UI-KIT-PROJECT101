@@ -39,6 +39,9 @@
 }
 
 .tbl tbody tr {
+  /* the row is one step in from the panel it sits on: #030305 on #050507.
+     The header stays on the panel, so the head reads as a band, not a row. */
+  background: var(--sf-row);
   transition: background var(--dur-1) var(--ease-out);
 }
 .tbl tbody tr:hover { background: var(--sf-panel); }

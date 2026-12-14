@@ -1,16 +1,17 @@
 # AEON Component UI Kit
 
-**v0.8.0** · Dark-only control surface for technical operators.
+**v0.8.1** · Dark-only control surface for technical operators.
 
 A UI kit for interfaces that are used, not demoed. Built for AEON‑LTX Trading OS:
 2560×1440 @ 27″, keyboard-first, high information density, no light mode, no mobile.
 
 > Zero radius. Zero shadow. Four surfaces, inward. Six ink steps. A border only where it means something.
 
-> **Status — v0.8.0.** The palette is the redesign's, transcribed: four inward surface
+> **Status — v0.8.1.** The palette is the redesign's, transcribed: four inward surface
 > steps, six ink steps, orange as the action hue, lime corner brackets instead of panel
-> borders. Controls are filled, not outlined. The cockpit row and the spec copy still
-> carry the old regime and are the next pass — see **Sources of truth**.
+> borders. Controls are filled, not outlined. The sweep is finished — the cockpit row
+> takes the same skin, the spec copy describes the laws that hold, and the three skins
+> are retuned. See **Sources of truth**.
 
 ## Live preview
 
@@ -87,7 +88,7 @@ whichever view the markup defaults to.
 | 03 | Patterns | index, row rhythm, armed action, panel anatomy |
 | 04 | Tokens | surface law, hue map, three faces, motion, the law itself, skins |
 | 05 | Spec | eight rules, focus contract, spacing ladder, twenty-two locks, inventory, refusals |
-| 06 | Gate | the evidence: four gates, contrast matrix, three widths, eight caught defects |
+| 06 | Gate | the evidence: four gates, contrast matrix, three widths, nine caught defects |
 
 ### Controls
 
@@ -115,7 +116,7 @@ that can fail.
 | Question | Authority | Where it lives |
 |---|---|---|
 | What exists, and what data does it show? | the v18 mock | `tradingos-ui-kit-panels-v18.html` (kept outside the repo); its 57-element inventory is the `INVENTORY` list in `preview/measure.py` |
-| What does it look like? | the redesign | the Illustrator panels. **Not transcribed yet** — until they are, the v0.7.1 skin is what the build has and it is not a fidelity target for anything |
+| What does it look like? | the redesign | the Illustrator panels, colour-picked in v0.8.0 and applied to the whole kit in v0.8.1 — 22 values, transcribed at their own numbers |
 | What is forbidden? | the law | `tools/law.py`, which fails the build |
 | Does the build agree with itself? | the contract | `build.sh`, which refuses a drifted hash |
 | Is anything missing or clipped? | the gate | `preview/measure.py` |
@@ -141,31 +142,33 @@ Edit `src/`, then:
 
 ## The material law
 
-> **Status — v0.8.0.** Rules 1 and 2 below were the old regime (`#000000` for every
-> surface, depth by hairline). The tonal ladder replaced them: four inward surface
-> steps and a border only where it carries meaning. Rule 3 (one hue, one job) and rules
-> 7 and 8 survive.
+> **Status — v0.8.1.** Rules 1, 2, 3 and 5 below are written in the redesign's terms
+> now. Rules 4, 6, 7 and 8 never changed.
 
 Three foundations from the brief, and two of them are negative rules. A negative rule in
 a document is a preference; a negative rule that fails a build is a law. `tools/law.py`
 is the second kind.
 
-1. **Black is structure. One grey is agency.**
-   `#000000` for every surface that holds information, `#111111` for what you can press,
-   and nothing else. Six steps of grey are six chances to fake depth.
+1. **Four surface steps, inward.**
+   `#07070a` page, `#050507` panel, `#030305` row, `#000000` well — about 2% luminance
+   apart, each one step deeper than the thing that contains it. Depth is a step, and a
+   border only survives where it is structural or where the edge *is* the meaning.
 
-2. **Hierarchy is a rule and a value step. Never a light.**
-   Zero gradients, zero shadows, zero inset rims, zero glow. Depth is a 1px hairline.
+2. **A rule where it is structural, a step everywhere else. Never a light.**
+   Zero gradients, zero shadows, zero inset rims, zero glow. A hairline is a cell
+   separator, not a box drawn round a control.
 
 3. **One hue, one job — plus a channel and a region.**
-   Green = measurement up. Red = measurement down and destruction. Blue = action.
-   Lime = parameter. Amber = state. White = focus, which is not a meaning.
+   Orange = action. Green = status. Blue = data up, and the selected filter. Red = data
+   down. Lime = the frame and a parameter. `#ff0000` = the slider thumb, and nothing
+   else. White = focus, which is not a meaning.
 
 4. **Saturated area is bounded.**
    One hue ≤ 4% of the viewport; all solid blocks ≤ 10%. A solid fill is the loudest
    thing on a dark screen, so there is at most one per panel.
 
-5. **Focus is white, 2px.** An affordance does not get to spend a hue.
+5. **Focus is white, 2px.** An affordance does not get to spend a hue — except a field,
+   which is a well with no edge to change and rings in orange instead.
 
 6. **State is a doubled edge, never a glow.** Nothing in this kit emits light.
 
@@ -181,10 +184,10 @@ Four, and each one can fail. They run before every commit.
 
 | Gate | Command | Asserts |
 |---|---|---|
-| Material law | `python3 tools/law.py` | 10 banned properties, 0 breaches |
+| Material law | `python3 tools/law.py` | 10 banned properties, 0 breaches — including the literals of every retired palette |
 | Inventory | `python3 preview/measure.py` | 57 selectors × 3 widths, 0 overflow, 0 text under 9px |
-| Contrast | `python3 tools/contrast.py` | 3 skins × 15 pairs, AA on every text pair |
-| Build contract | `./build.sh` | markup and stylesheet share a content hash |
+| Contrast | `python3 tools/contrast.py` | 3 skins × 27 pairs, three named tiers: data 4.5, label 1.5, signal 2.0 |
+| Build contract | `./build.sh` | markup and stylesheet share a content hash, and every `var()` in the page resolves |
 
 
 ---

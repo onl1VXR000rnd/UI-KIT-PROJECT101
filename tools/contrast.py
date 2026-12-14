@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Contrast gate for the AEON kit, v0.8.0.
+"""Contrast gate for the AEON kit, v0.8.1.
 
 Reads dist/aeon.css, pulls the token blocks out of it, and checks the pairs
 that matter. No dependencies, no colour library — the sRGB formula is four
@@ -24,6 +24,12 @@ the one on the screen. So the gate names the tiers instead:
 
   forbid  documented pairs that must stay BELOW a ratio, because using them
           would be a defect (ink-1 on --ok) rather than a style choice
+
+A SKIN IS A REMAP, NOT A REPLACEMENT - the v0.8.1 fix. The parser used to read
+each skin block on its own, so a token the skin did not restate came back
+"not defined" and was skipped. --focus was skipped in both skins for a whole
+release: the gate was measuring two skins and reporting three. A skin block is
+an override of :root now, and the merged set is what gets measured.
 """
 
 import re
@@ -47,6 +53,11 @@ def parse(css):
             continue
         body = m.group(1)
         out[name] = dict(re.findall(r"(--[\w-]+):\s*(#[0-9a-fA-F]{6})", body))
+    # a skin overrides :root, it does not replace it
+    root = out.get("aeon", {})
+    for name, tok in out.items():
+        if name != "aeon":
+            out[name] = {**root, **tok}
     return out
 
 
@@ -116,12 +127,14 @@ def main():
         return 1
 
     fail = 0
+    checked = 0
     for skin, tok in tokens.items():
         print(f"\n{skin}")
         for fg, bg, minimum, tier in TEXT:
             if fg not in tok or bg not in tok:
                 print(f"  SKIP  {fg} on {bg} (not defined in this skin)")
                 continue
+            checked += 1
             r = ratio(tok[fg], tok[bg])
             ok = r >= minimum
             fail += 0 if ok else 1
@@ -136,9 +149,9 @@ def main():
 
     print()
     if fail:
-        print(f"{fail} failure(s)")
+        print(f"{fail} failure(s) of {checked} pairs")
         return 1
-    print("all pairs pass")
+    print(f"all {checked} pairs pass, across {len(tokens)} skins")
     return 0
 
 

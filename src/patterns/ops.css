@@ -1,29 +1,32 @@
 /* ==========================================================================
    AEON COMPONENT UI KIT / patterns / ops
-   v0.7.1 — the operational workspace, transcribed from the source mock.
+   v0.8.1 — the operational workspace, transcribed from the source mock, and
+   skinned by the redesign.
 
-   v0.7.2 — the transcription now covers STRUCTURE ONLY. The mock still owns
-   what exists here: five blocks, one row, these proportions, these columns.
-   It no longer owns how they look. The colours below, the borders, the
-   --tos-* values and the hairline surfaces are the old skin, kept only
-   because v0.8.0 has not landed yet; they are not a fidelity target and no
-   future diff against the mock may be used to defend them.
+   STRUCTURE IS THE MOCK'S. SKIN IS THE REDESIGN'S.
 
-   WHAT THIS FILE IS NOW
+   v0.7.2 drew that boundary and v0.8.0 painted most of the kit across it.
+   This file was the exception: it still carried the mock's own palette -
+   twenty-five --tos-* literals - and the hairline boxes the mock used to
+   separate controls, which is why the cockpit was the one screen the tonal
+   sweep did not reach.
 
-   v0.6.0 rewrote these five blocks from a reading of the mock. That is the
-   defect this release exists to correct: a reading is an interpretation, and
-   an interpretation drifts. Widths were re-derived as 24-column spans, the
-   command pad was re-cut into a 5fr/7fr split, buttons were rebuilt on the
-   kit's .btn, and a media query reflowed the row below 2160. Every one of
-   those was a decision nobody asked for.
+   WHAT THIS PASS CHANGED, AND WHAT IT DID NOT
 
-   So the rule for this file is now mechanical, and it is the whole rule:
+       geometry    untouched. --u stays frozen at 0.75px, the widths stay the
+                   mock's fr ratio, the row still scrolls instead of reflowing
+                   below its floor, and all 57 elements are still there.
+       palette     --tos-* is deleted. Every colour is a token: four surface
+                   steps, six ink steps, one hue per role.
+       borders     off every control. A rule survives only where it is
+                   structural (a cell separator, a section rule) or where the
+                   edge IS the meaning (the armed close block).
+       frame       each module takes the panel's two lime corner brackets. The
+                   mock drew no frame because the mock had no surfaces to
+                   separate; the tonal ladder separates them now, and two
+                   corners say where a module begins without closing a box.
 
-       every declaration below is the mock's declaration, at the mock's value,
-       under a name that says which mock element it is.
-
-   The mapping is one-to-one:
+   THE MAPPING IS STILL ONE-TO-ONE, and it is still the rule for this file:
 
        .tos-dash          .cockpit
        .tos-balance       .acct
@@ -65,39 +68,14 @@
 .cockpit {
   --u: 0.75px;
 
-  /* --- the mock's palette, under the mock's own names -------------------
-     These are not new colours. They are the ten values the mock uses that the
-     kit's token set does not carry: the solid candy fills behind BUY and SELL,
-     the selected-tab red, the orange of the mode badge, and the four text
-     steps between --ink-1 and --ink-4. Scoped here so the rest of the kit is
-     untouched, and named tos-* so any rule below can be checked against the
-     mock line for line.
+  /* --- palette: tokens only, since v0.8.1 -------------------------------
+     This block used to hold the mock's own twenty-five values: the solid
+     candy fills behind BUY and SELL, the red selected tab, the orange mode
+     badge, four text steps between --ink-1 and --ink-4. The redesign's
+     palette carries all of them under names that say what they mean, so
+     nothing here is scoped to the cockpit any more: a change to --ok reaches
+     this row the same way it reaches a button.
      ---------------------------------------------------------------------- */
-  --tos-bg:         #0a0a0c;
-  --tos-bg-deep:    #000000;
-  --tos-page:       #050507;
-  --tos-line:       #26262b;
-  --tos-text:       #f2f2f4;
-  --tos-text-dim:   #8a8a92;
-  --tos-text-mute:  #6d6d72;
-  --tos-label:      #b4b4bb;
-  --tos-val:        #d6d6da;
-  --tos-val-2:      #9a9aa2;
-  --tos-val-3:      #d8d8dc;
-  --tos-blue:       #0a84ff;
-  --tos-blue-btn:   #0a6cff;
-  --tos-blue-deep:  #1414ff;
-  --tos-red:        #ff1a1a;
-  --tos-red-bg:     #4a0000;
-  --tos-red-line:   #d40000;
-  --tos-red-dim:    #b00000;
-  --tos-green:      #1ee600;
-  --tos-green-bg:   #004400;
-  --tos-green-line: #00c800;
-  --tos-green-dim:  #0f7f00;
-  --tos-green-fill: #1ec800;
-  --tos-lime:       #a9ef00;
-  --tos-orange:     #ff4d0a;
 
   display: grid;
   /* the mock's drawn widths, as a ratio. They only ever resolve to the mock's
@@ -109,10 +87,10 @@
   gap: calc(var(--u) * 12);
   padding: 0;
   width: calc(1854.4px + var(--u) * 36);
-  background: var(--tos-page);
-  /* the mock's body colour, inherited by everything that does not name a
-     colour of its own - #f2f2f4, not the kit's --ink-1 */
-  color: var(--tos-text);
+  background: var(--sf-page);
+  /* the body colour is --ink-1 - the brightest data step, inherited by
+     everything below that does not name a colour of its own */
+  color: var(--ink-1);
   font-family: var(--font-core);
   font-variant-numeric: tabular-nums;
   user-select: none;
@@ -127,18 +105,31 @@
   flex-direction: column;
   min-width: 0;
   min-height: 0;
-  background: var(--tos-bg);
+  background: var(--sf-panel);
 }
 
-/* The mock has no panel chrome at all: no border, no corner tick, no index
-   tab. The .mod class stays because the DOM contract and the gate read it;
-   the mark it draws is suppressed, because a mark the mock does not have is
-   the exact kind of addition this release is undoing. */
+/* The frame: two lime corner brackets, the same pair .panel draws.
+   The mock drew no panel chrome at all - no border, no tick, no index tab -
+   because it had one surface and a box was the only way to say "this is a
+   module". The tonal ladder says it now (--sf-panel on --sf-page), and the
+   brackets say where the module begins and ends without closing a cell
+   around it. .mod stays because the DOM contract and the gate read it. */
 .cockpit .mod {
   border: 0;
-  background: var(--tos-bg);
+  background: var(--sf-panel);
 }
-.cockpit .mod::before { content: none; }
+.cockpit .mod::before,
+.cockpit .mod::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 0 solid var(--edge);
+  pointer-events: none;
+  z-index: 3;
+}
+.cockpit .mod::before { top: 0; left: 0; border-top-width: 2px; border-left-width: 2px; }
+.cockpit .mod::after  { bottom: 0; right: 0; border-bottom-width: 2px; border-right-width: 2px; }
 
 :where(.cockpit) button {
   font: inherit;
@@ -149,7 +140,8 @@
   cursor: pointer;
 }
 
-/* focus is the kit's, not the mock's: blue on a blue hero is invisible */
+/* focus is the kit's, not the mock's: white, 2px, and it does not spend a
+   hue - this row already spends all five of them on meaning */
 .cockpit :focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
@@ -173,13 +165,18 @@
   font-weight: 300;
   letter-spacing: 0.08em;
   line-height: 1;
-  color: var(--tos-label);
+  color: var(--ink-2);
   text-transform: uppercase;
 }
 
 /* the slot is 44u and the glyphs are 40u: the box holds the width, the digits
    move inside it. No data-len step - a font size that is a function of the
    string is a font size that changes when the locale does. */
+/* The hero is --ink-1, not blue. Blue means "up" in this palette: a balance
+   is neither up nor down, and a hue spent on a neutral number stops meaning
+   anything the moment a real +3.44% sits beside it. The figure is the
+   brightest thing in the row because it is the largest, not because it is
+   coloured. */
 .acct__fig {
   display: flex;
   align-items: center;
@@ -189,7 +186,7 @@
   font-size: calc(var(--u) * 40);
   letter-spacing: -0.02em;
   line-height: 1;
-  color: var(--tos-blue);
+  color: var(--ink-1);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
@@ -207,7 +204,7 @@
   font-weight: 300;
   letter-spacing: 0.08em;
   line-height: 1;
-  color: var(--tos-text-dim);
+  color: var(--ink-4);
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -221,7 +218,7 @@
   font-size: calc(var(--u) * 18);
   font-weight: 300;
   line-height: 1;
-  color: var(--tos-text);
+  color: var(--ink-1);
   white-space: nowrap;
 }
 
@@ -252,7 +249,7 @@
   font-weight: 300;
   letter-spacing: 0.08em;
   line-height: 1;
-  color: var(--tos-label);
+  color: var(--ink-2);
   text-transform: uppercase;
 }
 
@@ -270,7 +267,7 @@
   font-size: calc(var(--u) * 13.5);
   font-weight: 300;
   line-height: 1;
-  color: var(--tos-val);
+  color: var(--ink-4);
 }
 
 .pnl__per b {
@@ -280,6 +277,7 @@
   font-weight: 300;
   font-size: calc(var(--u) * 19);
   line-height: 1;
+  color: var(--ink-1);
   white-space: nowrap;
 }
 
@@ -287,10 +285,14 @@
   display: grid;
   grid-template-rows: 1fr 0.62fr 1fr;
   min-width: calc(var(--u) * 482);
-  border-left: 1px solid var(--tos-line);
+  border-left: 1px solid var(--line);
+  /* the rows are one step in from the panel, not a box drawn round them:
+     rail #050507, rows #030305, parameter bar #000000 - three of the four
+     steps of the ladder inside one module. */
+  background: var(--sf-row);
 }
 
-.pnl__r { display: grid; border-bottom: 1px solid var(--tos-line); }
+.pnl__r { display: grid; border-bottom: 1px solid var(--line); }
 .pnl__r:last-child { border-bottom: 0; }
 .pnl__r--a,
 .pnl__r--b { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) calc(var(--u) * 120); }
@@ -302,16 +304,16 @@
   justify-content: center;
   gap: calc(var(--u) * 7);
   padding: calc(var(--u) * 8) calc(var(--u) * 12);
-  border-left: 1px solid var(--tos-line);
+  border-left: 1px solid var(--line);
   min-width: 0;
 }
 .pnl__c:first-child { border-left: 0; }
 
-/* the mock's hierarchy, kept as drawn: the caption is the bright line, the
-   figure is the second read. Inverted against SOUL 5 on purpose - this is the
-   mock's own inversion, and undoing it was one of the things that made the
-   last build stop looking like the mock. Flip the two colours to restore the
-   kit's rule; the geometry does not move. */
+/* The caption is a label and the figure is the value: --ink-4 against
+   --ink-1. The mock inverted the pair (a white caption over a grey figure)
+   and v0.7.1 kept the inversion as drawn, because the inversion was the
+   mock's. It is the mock's skin, not its structure, and the redesign reads
+   value-over-label. Only the two colours moved; the geometry is the mock's. */
 .pnl__c i {
   font-family: var(--font-display);
   font-style: normal;
@@ -319,41 +321,45 @@
   font-weight: 600;
   letter-spacing: 0.02em;
   line-height: 1;
-  color: #ffffff;
+  color: var(--ink-4);
   text-transform: uppercase;
   white-space: nowrap;
 }
-
-/* the mock hard-codes the TODAY PNL caption red with an inline style, so it
-   stays red on a green day. The caption follows the value instead: red when the
-   value is down, the normal caption colour otherwise. Same picture in the mock's
-   own state, correct in the other half of the week. */
-.pnl__c i:has(+ b.num--down) { color: var(--tos-red); }
 
 .pnl__c b {
   font-family: var(--font-display);
   font-weight: 700;
   font-size: calc(var(--u) * 13.5);
   line-height: 1;
-  color: var(--tos-val-2);
+  color: var(--ink-1);
   white-space: nowrap;
 }
 
-/* row b: the inline pair. Orange in the mock, for all three cells - TRADE,
-   WIN and LOSS together - which is why direction is lost here and carried by
-   the values in row a and row c instead. */
+/* the mock hard-codes the TODAY PNL caption red with an inline style, so it
+   stayed red on a green day. v0.7.1 answered by making the caption follow the
+   value. v0.8.1 puts the signal where the redesign puts it - on the figure -
+   and the caption goes back to being a label. The pair is written out here
+   because `.pnl__c b` outranks a lone `.num--down`: a rule that sets a colour
+   on the same element as a semantic class silently wins, and the direction
+   would be painted and then painted over. */
+.pnl__c b.num--up   { color: var(--ok); }
+.pnl__c b.num--down { color: var(--acc-down); }
+
+/* row b: the inline pair. The mock painted all three cells orange; orange is
+   the action hue here, and a count is not an action. The pair goes back to
+   label + value, and direction stays where the mock put it: in rows a and c. */
 .pnl__tw {
   display: flex;
   align-items: center;
   gap: calc(var(--u) * 6);
   padding: 0 calc(var(--u) * 12);
-  border-left: 1px solid var(--tos-line);
+  border-left: 1px solid var(--line);
   font-family: var(--font-core);
   font-size: calc(var(--u) * 13.5);
   font-weight: 300;
   line-height: 1;
   letter-spacing: 0.03em;
-  color: var(--tos-orange);
+  color: var(--ink-3);
   text-transform: uppercase;
   white-space: nowrap;
   min-width: 0;
@@ -363,14 +369,15 @@
   font-family: var(--font-display);
   font-weight: 700;
   font-size: calc(var(--u) * 13.5);
+  color: var(--ink-1);
 }
 
 .pnl__bar {
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: calc(var(--u) * 140) repeat(3, minmax(0, 1fr)) calc(var(--u) * 140);
-  background: var(--tos-bg-deep);
-  border-top: 1px solid var(--tos-line);
+  background: var(--sf-well);
+  border-top: 1px solid var(--line);
 }
 
 .pnl__it {
@@ -387,7 +394,7 @@
   height: calc(var(--u) * 20);
   flex: none;
   fill: none;
-  stroke: #e2e2e6;
+  stroke: var(--ink-2);
   stroke-width: 3;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -400,7 +407,7 @@
   font-size: calc(var(--u) * 13.5);
   font-weight: 300;
   line-height: 1;
-  color: var(--tos-val-2);
+  color: var(--ink-4);
   white-space: nowrap;
 }
 
@@ -411,29 +418,36 @@
   font-weight: 700;
   font-size: calc(var(--u) * 15);
   line-height: 1;
-  color: var(--tos-val-3);
+  color: var(--ink-1);
   white-space: nowrap;
 }
+/* same specificity note as .pnl__c b: LEVERAGE carries .num--up and GAIN/LOSS
+   carries .num--down in the markup, and the rule above would paint over both */
+.pnl__it b.num--up   { color: var(--ok); }
+.pnl__it b.num--down { color: var(--acc-down); }
 
 /* ==========================================================================
    03 · TIMEFRAME STRIP
-   Ten tabs. Selected is red in the mock - red meaning "this one is on", not
-   "this one destroys" - and the red is kept here because a control that
-   looks different from the mock is the defect being corrected.
+   Ten tabs on a well. Selected was red in the mock, which was red meaning
+   "this one is on" - a second meaning for the one hue the redesign reserves
+   for "down". A selected tab is a selection, and this palette has one colour
+   for that: --tint-select under a 2px --acc-up rule, the same pair the
+   redesign's filter tabs draw. It is the first use of --tint-select in the
+   kit; it was defined and waiting for exactly this control.
    ========================================================================== */
 .tfstrip {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: calc(var(--u) * 8) calc(var(--u) * 12);
-  background: var(--tos-bg-deep);
+  background: var(--sf-well);
   flex: 1 1 auto;
 }
 
 .tfstrip__b {
   height: calc(var(--u) * 30);
   padding: 0 calc(var(--u) * 8);
-  border: 1px solid transparent;
+  border: 0;
   border-radius: 0;
   background: transparent;
   font-family: var(--font-display);
@@ -441,15 +455,15 @@
   font-size: calc(var(--u) * 13);
   line-height: 1;
   letter-spacing: 0.01em;
-  color: var(--tos-text-mute);
+  color: var(--ink-4);
   cursor: pointer;
   transition: color 0.15s, background 0.15s;
 }
-.tfstrip__b:hover { color: #b8b8be; }
+.tfstrip__b:hover { color: var(--ink-2); }
 .tfstrip__b[aria-selected="true"] {
-  background: #3d0000;
-  border-color: #e01010;
-  color: var(--tos-red);
+  background: var(--tint-select);
+  color: var(--acc-up);
+  box-shadow: inset 0 -2px 0 var(--acc-up);
 }
 
 /* ==========================================================================
@@ -471,8 +485,9 @@
 
 .cmd__mode {
   padding: calc(var(--u) * 8) calc(var(--u) * 15);
-  border: 1px solid var(--tos-orange);
-  color: var(--tos-orange);
+  border: 0;
+  background: var(--tint-action);
+  color: var(--acc-action);
   font-family: var(--font-display);
   font-weight: 500;
   font-size: calc(var(--u) * 14);
@@ -481,11 +496,13 @@
   white-space: nowrap;
 }
 
-/* 1px, and it keeps its 1px. In the mock this rail collapses to zero because
+/* 2px, and it keeps its 2px. In the mock this rail collapses to zero because
    the header row is 11px wider than its column and flex shrinks it away - an
    accident, not a decision. flex: none restores the rail the comment in the
-   mock says it is. */
-.cmd__bar { align-self: stretch; flex: none; width: 1px; background: var(--tos-orange); }
+   mock says it is, and the tonal pass gives it the weight a rule needs to
+   read as an accent rail rather than as a stray hairline: 2px of action,
+   the same rail .panel--key draws down its header. */
+.cmd__bar { align-self: stretch; flex: none; width: 2px; background: var(--acc-action); }
 
 .cmd__t {
   font-family: var(--font-core);
@@ -493,7 +510,7 @@
   font-weight: 400;
   letter-spacing: 0.03em;
   line-height: 1;
-  color: var(--tos-text);
+  color: var(--ink-1);
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -505,7 +522,7 @@
   font-weight: 300;
   line-height: 1;
   letter-spacing: 0;
-  color: var(--tos-text-dim);
+  color: var(--ink-3);
 }
 
 /* --- lot size ------------------------------------------------------------ */
@@ -517,7 +534,7 @@
   font-weight: 500;
   line-height: 1;
   letter-spacing: 0.03em;
-  color: var(--tos-text-dim);
+  color: var(--ink-4);
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -527,13 +544,15 @@
   font-size: calc(var(--u) * 15);
   font-weight: 500;
   line-height: 1;
-  color: #ffffff;
+  color: var(--ink-1);
   min-width: calc(var(--u) * 46);
   text-align: right;
 }
 
-/* square rail, no gradient: a black track, and a dark-red fill that stops
-   where the thumb is. --p is written by the slider. */
+/* square rail, no gradient: a well for a track, an action-orange fill that
+   stops where the thumb is, and a #ff0000 thumb - the one position colour in
+   the palette, and the only element in this row that gets it. --p is written
+   by the slider. */
 .cmd__range {
   position: relative;
   flex: 1;
@@ -552,8 +571,8 @@
   border-radius: 0;
   pointer-events: none;
 }
-.cmd__range::before { right: 0; background: #000000; }
-.cmd__range::after { width: var(--p, 26%); background: #821800; }
+.cmd__range::before { right: 0; background: var(--sf-well); }
+.cmd__range::after { width: var(--p, 26%); background: var(--acc-action); }
 
 .cmd__range input[type="range"] {
   position: absolute;
@@ -595,7 +614,7 @@
   margin-top: calc(var(--u) * -3.75);
   border: 0;
   border-radius: 0;
-  background: #ff3000;
+  background: var(--acc-pos);
   box-shadow: none;
   transition: background-color 0.12s, box-shadow 0.12s;
 }
@@ -604,25 +623,26 @@
   height: calc(var(--u) * 12);
   border: 0;
   border-radius: 0;
-  background: #ff3000;
+  background: var(--acc-pos);
   box-shadow: none;
 }
 .cmd__range input[type="range"]:hover::-webkit-slider-thumb,
-.cmd__range input[type="range"]:active::-webkit-slider-thumb { background: #ff5500; }
+.cmd__range input[type="range"]:active::-webkit-slider-thumb { background: var(--acc-down-hi); }
 .cmd__range input[type="range"]:hover::-moz-range-thumb,
-.cmd__range input[type="range"]:active::-moz-range-thumb { background: #ff5500; }
+.cmd__range input[type="range"]:active::-moz-range-thumb { background: var(--acc-down-hi); }
 .cmd__range input[type="range"]:focus-visible { outline: none; }
 .cmd__range input[type="range"]:focus-visible::-webkit-slider-thumb {
-  box-shadow: 0 0 0 calc(var(--u) * 2) rgba(255, 85, 0, 0.28);
+  box-shadow: 0 0 0 calc(var(--u) * 2) var(--acc-action-line);
 }
 .cmd__range input[type="range"]:focus-visible::-moz-range-thumb {
-  box-shadow: 0 0 0 calc(var(--u) * 2) rgba(255, 85, 0, 0.28);
+  box-shadow: 0 0 0 calc(var(--u) * 2) var(--acc-action-line);
 }
 
 /* --- close filter --------------------------------------------------------
-   Three flat boxes on black, green text, no radius. Selected is a solid
-   #1ec800 block with white text - the one place in the composition where a
-   saturated fill carries a word. */
+   Three filters on a well. They were green in the mock, selected solid green
+   with white text. Green is status here, not scope: these pick which
+   positions the close buttons act on, so they use the selection pair the
+   timeframe strip uses - --tint-select under a 2px --acc-up rule. */
 .cmd__filters {
   display: grid;
   grid-template-columns: 1.45fr 1fr 1fr;
@@ -631,9 +651,9 @@
 }
 .cmd__f {
   height: calc(var(--u) * 30);
-  background: #000000;
-  border: 1px solid #2a2a2e;
-  color: #1f8f00;
+  background: var(--sf-raised);
+  border: 0;
+  color: var(--ink-4);
   font-family: var(--font-core);
   font-size: calc(var(--u) * 14);
   font-weight: 400;
@@ -641,11 +661,11 @@
   text-transform: uppercase;
   transition: background 0.15s, color 0.15s;
 }
-.cmd__f:hover { color: #2fcf00; }
+.cmd__f:hover { background: var(--sf-pressed); color: var(--ink-2); }
 .cmd__f[aria-pressed="true"] {
-  background: var(--tos-green-fill);
-  border-color: var(--tos-green-fill);
-  color: #ffffff;
+  background: var(--tint-select);
+  color: var(--acc-up);
+  box-shadow: inset 0 -2px 0 var(--acc-up);
   font-weight: 500;
 }
 
@@ -667,28 +687,28 @@
   justify-content: center;
   gap: calc(var(--u) * 7);
   padding: calc(var(--u) * 6);
-  border: 1px solid;
+  border: 0;
   transition: background 0.12s, transform 0.08s;
 }
 .cmd__o:active { transform: translateY(1px); }
 /* Hover and press were `filter: brightness()`, which tools/law.py bans and
-   which v0.7.1 shipped anyway - the law was not run on that release. The
-   values below are the same arithmetic done once, in hex: 0x44 x 1.25 = 0x55,
-   0x44 x 1.5 = 0x66, 0x4a x 1.25 = 0x5d, 0x4a x 1.5 = 0x6f. */
-.cmd__o--buy:hover  { background: #005500; }
-.cmd__o--buy:active { background: #006600; }
-.cmd__o--sell:hover  { background: #5d0000; }
-.cmd__o--sell:active { background: #6f0000; }
+   which v0.7.1 shipped anyway - the law was not run on that release. v0.7.1
+   did the arithmetic once in hex; the tints do it in the palette's own
+   channel, so a skin that remaps --ok remaps the hover with it.
+   Two tonal blocks, not two solids: SOLID IS SINGULAR, and BUY next to SELL
+   is the one place where a rule would be broken by both of them at once. */
 .cmd__o--buy {
-  background: var(--tos-green-bg);
-  border-color: var(--tos-green-line);
-  color: var(--tos-green);
+  background: var(--tint-ok);
+  color: var(--ok);
 }
 .cmd__o--sell {
-  background: var(--tos-red-bg);
-  border-color: var(--tos-red-line);
-  color: var(--tos-red);
+  background: var(--tint-down);
+  color: var(--acc-down);
 }
+.cmd__o--buy:hover  { background: rgba(0, 255, 24, 0.16); }
+.cmd__o--buy:active { background: rgba(0, 255, 24, 0.22); }
+.cmd__o--sell:hover  { background: rgba(197, 0, 0, 0.28); }
+.cmd__o--sell:active { background: rgba(197, 0, 0, 0.34); }
 .cmd__o > span {
   display: flex;
   align-items: center;
@@ -717,9 +737,8 @@
 .cmd__mid { display: flex; flex-direction: column; gap: calc(var(--u) * 6); }
 
 /* the swap figure is #4a4a50 in the mock - 2.25:1, unreadable. Kept at the
-   mock's size and position, lifted to --tos-text-mute, which is the nearest
-   step that is legible. This is the one colour in the composition that is
-   deliberately not the mock's. */
+   mock's size and position, lifted to --ink-4 (3.5:1 on the panel, label
+   tier). It is a cost beside a verb, not a value you act on. */
 .cmd__swap {
   text-align: center;
   font-family: var(--font-core);
@@ -727,16 +746,16 @@
   font-weight: 300;
   line-height: 1;
   letter-spacing: 0.06em;
-  color: var(--tos-text-mute);
+  color: var(--ink-4);
   padding-top: calc(var(--u) * 3);
   white-space: nowrap;
 }
 
 .cmd__tpsl { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 4); }
 .cmd__x {
-  background: #050508;
-  border: 1px solid #14141a;
-  color: var(--tos-blue-btn);
+  background: var(--sf-raised);
+  border: 0;
+  color: var(--ink-4);
   font-family: var(--font-core);
   font-size: calc(var(--u) * 14);
   font-weight: 600;
@@ -744,11 +763,11 @@
   text-transform: uppercase;
   transition: background-color 0.15s, border-color 0.15s, color 0.15s;
 }
-.cmd__x:hover { border-color: #0000ff; color: #0000ff; }
+.cmd__x:hover { background: var(--sf-pressed); color: var(--ink-1); }
 .cmd__x[aria-pressed="true"] {
-  background: #0000a3;
-  border-color: #0000a3;
-  color: #d1e7ff;
+  background: var(--tint-edge);
+  color: var(--edge);
+  box-shadow: inset 0 -2px 0 var(--edge);
 }
 
 /* --- presets ------------------------------------------------------------- */
@@ -767,7 +786,7 @@
   font-weight: 300;
   line-height: 1;
   letter-spacing: 0.04em;
-  color: #75757c;
+  color: var(--ink-4);
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -776,9 +795,9 @@
 .cmd__dd__btn {
   width: 100%;
   height: 100%;
-  background: #000000;
-  border: 1px solid #1d3b17;
-  color: var(--tos-lime);
+  background: var(--sf-well);
+  border: 0;
+  color: var(--edge);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -788,7 +807,7 @@
   font-weight: 300;
   line-height: 1;
 }
-.cmd__dd__btn:hover { border-color: #3d7a2a; }
+.cmd__dd__btn:hover { background: var(--tint-edge); }
 /* the label is a value, so it truncates rather than wraps: a wrapped label in
    a 30u box is a two-line label in a one-line box */
 .cmd__dd__btn > span {
@@ -801,7 +820,7 @@
   width: 0;
   height: 0;
   border: calc(var(--u) * 5) solid transparent;
-  border-top: calc(var(--u) * 6) solid #e4e4e4;
+  border-top: calc(var(--u) * 6) solid currentColor;
   border-bottom: 0;
 }
 .cmd__dd__list {
@@ -817,8 +836,8 @@
   width: max-content;
   min-width: 100%;
   list-style: none;
-  background: #000000;
-  border: 1px solid #1d3b17;
+  background: var(--sf-overlay);
+  border: 1px solid var(--line-strong);
   z-index: 9;
 }
 .cmd__dd.is-open .cmd__dd__list { display: block; }
@@ -828,18 +847,19 @@
   font-size: calc(var(--u) * 13.5);
   font-weight: 300;
   line-height: 1;
-  color: var(--tos-lime);
+  color: var(--edge);
   white-space: nowrap;
   cursor: pointer;
 }
-.cmd__dd__list li:hover { background: #12260d; }
+.cmd__dd__list li:hover { background: var(--tint-edge); }
 
 /* --- close --------------------------------------------------------------
-   Three buttons, 34u, on three near-black fills with one-colour edges. CLOSE
-   ALL is blue, because in the mock it is a scope selector, not a detonator.
-   It is armed instead: one click turns the same button into a full-width
-   confirm that carries the count and the P&L. The row never gains a fourth
-   button - that fourth button was the layout defect. */
+   Three buttons, 34u, tonal fills, no edges. CLOSE ALL is the scope selector,
+   not a detonator, and it arms instead: one click turns the same button into
+   a full-width confirm that carries the count and the P&L. The row never
+   gains a fourth button - that fourth button was the layout defect.
+   Armed it goes SOLID: that is the one block on the panel that commits, and
+   the palette's rule is that there is at most one of those at a time. */
 .cmd__close {
   display: grid;
   grid-template-columns: minmax(0, 1fr) calc(var(--u) * 104) minmax(0, 1fr);
@@ -848,7 +868,7 @@
 }
 .cmd__c {
   height: calc(var(--u) * 34);
-  border: 1px solid;
+  border: 0;
   font-family: var(--font-display);
   font-size: calc(var(--u) * 14);
   font-weight: 600;
@@ -856,14 +876,14 @@
   line-height: 1;
   text-transform: uppercase;
   white-space: nowrap;
-  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+  transition: background-color 0.15s, color 0.15s;
 }
-.cmd__c--buy { background: #020b02; border-color: #0e3a0e; color: var(--tos-green-dim); }
-.cmd__c--buy:hover { background: #0d6300; border-color: #00ff2a; color: #00ff2a; }
-.cmd__c--all { background: #02020c; border-color: #000083; color: var(--tos-blue-deep); }
-.cmd__c--all:hover { background: #000352; border-color: #0008ff; color: #0044ff; }
-.cmd__c--sell { background: #0b0202; border-color: #3a0000; color: var(--tos-red-dim); }
-.cmd__c--sell:hover { background: #5f0000; border-color: #ff0000; color: #ff0000; }
+.cmd__c--buy  { background: var(--tint-ok);     color: var(--ok); }
+.cmd__c--sell { background: var(--tint-down);   color: var(--acc-down); }
+.cmd__c--all  { background: var(--tint-action); color: var(--acc-action); }
+.cmd__c--buy:hover  { background: rgba(0, 255, 24, 0.16);  color: var(--ok-hi); }
+.cmd__c--sell:hover { background: rgba(197, 0, 0, 0.28);   color: var(--acc-down-hi); }
+.cmd__c--all:hover  { background: rgba(255, 78, 0, 0.22);  color: var(--acc-action-hi); }
 
 /* armed: the same three cells, two of them withdrawn, the third spanning the
    row with the scope printed on it. */
@@ -871,14 +891,13 @@
 .cmd__close.is-armed .cmd__c--sell { display: none; }
 .cmd__close.is-armed .cmd__c--all {
   grid-column: 1 / -1;
-  background: #0000a3;
-  border-color: #0000a3;
-  color: #ffffff;
+  background: var(--acc-action);
+  color: var(--ink-inv);
+  font-weight: 700;
 }
 .cmd__close.is-armed .cmd__c--all:hover {
-  background: #0008ff;
-  border-color: #0008ff;
-  color: #ffffff;
+  background: var(--acc-action-hi);
+  color: var(--ink-inv);
 }
 
 /* ==========================================================================
@@ -908,12 +927,12 @@
   max-height: calc(6.4em + 18px);
   overflow: hidden;
   padding: 8px 12px;
-  background: var(--tos-bg);
-  border: 1px solid var(--tos-line);
+  background: var(--sf-well);
+  border: 0;
   font-family: var(--font-mono);
   font-size: 11px;
   line-height: 1.6;
-  color: #7d8590;
+  color: var(--ink-3);
 }
 .opslog__line {
   box-sizing: border-box;
