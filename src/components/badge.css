@@ -8,39 +8,39 @@
   gap: 4px;
   height: 14px;
   padding: 0 4px;
-  border: var(--bd) solid var(--line-2);
-  background: transparent;
+  border: 0;
+  background: var(--sf-raised);
   font-family: var(--font-core);
   font-size: var(--fs-9);
   font-weight: 600;
   letter-spacing: 0.10em;
   text-transform: uppercase;
   line-height: 1;
-  color: var(--fg-2);
+  color: var(--ink-2);
   white-space: nowrap;
   flex: 0 0 auto;
 }
 .badge .dot { width: 4px; height: 4px; }
 
-.badge--up    { color: var(--green);  border-color: var(--green-bd);  background: var(--green-dim); }
-.badge--down  { color: var(--red);    border-color: var(--red-bd);   background: var(--red-dim); }
-.badge--warn  { color: var(--amber); border-color: var(--amber-bd);  background: var(--amber-dim); }
-.badge--info  { color: var(--blue);   border-color: var(--blue-bd);  background: var(--blue-dim); }
-.badge--priv  { color: var(--amber);   border-color: var(--amber-bd);  background: var(--amber-dim); }
-.badge--mute  { color: var(--fg-3);   border-color: var(--line); }
-.badge--solid { color: var(--fg-inv); background: var(--fg-1); border-color: var(--fg-1); }
+.badge--up    { color: var(--ok);  border: 1px solid var(--ok-line);  background: var(--tint-ok); }
+.badge--down  { color: var(--acc-down);    border: 1px solid var(--acc-down-line);   background: var(--tint-down); }
+.badge--warn  { color: var(--acc-action); border: 1px solid var(--acc-action-line);  background: var(--tint-action); }
+.badge--info  { color: var(--acc-action);   border: 1px solid var(--acc-action-line);  background: var(--tint-action); }
+.badge--priv  { color: var(--acc-action);   border: 1px solid var(--acc-action-line);  background: var(--tint-action); }
+.badge--mute  { color: var(--ink-3);   border: 0; background: var(--sf-raised); }
+.badge--solid { color: var(--ink-inv); background: var(--ink-1); border: 0; }
 
 /* square swatch used for severity, no text */
 .sev {
   width: 3px;
   align-self: stretch;
   flex: 0 0 auto;
-  background: var(--fg-4);
+  background: var(--ink-4);
 }
-.sev--up   { background: var(--green); }
-.sev--down { background: var(--red); }
-.sev--warn { background: var(--amber); }
-.sev--info { background: var(--blue); }
+.sev--up   { background: var(--ok); }
+.sev--down { background: var(--acc-down); }
+.sev--warn { background: var(--acc-action); }
+.sev--info { background: var(--acc-action); }
 
 /* --- inline status pill ------------------------------------------------ */
 .status {
@@ -50,13 +50,13 @@
   font-family: var(--font-mono);
   font-size: var(--fs-9);
   letter-spacing: 0.04em;
-  color: var(--fg-2);
+  color: var(--ink-2);
   white-space: nowrap;
 }
 .status .dot { width: 5px; height: 5px; }
-.status--live  { color: var(--green); }
-.status--warn  { color: var(--amber); }
-.status--dead  { color: var(--red); }
+.status--live  { color: var(--ok); }
+.status--warn  { color: var(--acc-action); }
+.status--dead  { color: var(--acc-down); }
 
 /* --- counter / kpi chip ------------------------------------------------ */
 .chip {
@@ -65,11 +65,12 @@
   gap: var(--sp-1);
   height: 16px;
   padding: 0 var(--sp-2);
-  border: var(--bd) solid var(--line);
+  border: 0;
+  background: var(--sf-raised);
   font-family: var(--font-mono);
   font-size: var(--fs-9);
-  color: var(--fg-3);
+  color: var(--ink-3);
   letter-spacing: 0.02em;
   white-space: nowrap;
 }
-.chip b { color: var(--fg-1); font-weight: 500; }
+.chip b { color: var(--ink-1); font-weight: 500; }

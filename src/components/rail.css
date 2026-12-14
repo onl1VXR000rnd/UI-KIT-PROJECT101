@@ -23,11 +23,11 @@
   letter-spacing: 0.06em;
 }
 .closegrid .btn:not(.btn--solid-danger) {
-  border-color: var(--line-2);
+  border-color: var(--line-strong);
 }
 .closegrid .btn:not(.btn--solid-danger):hover {
-  background: var(--s-2);
-  border-color: var(--line-3);
+  background: var(--sf-raised);
+  border-color: var(--line-strong);
 }
 
 /* --- numeric group -------------------------------------------------------
@@ -53,8 +53,8 @@
    -------------------------------------------------------------------------- */
 
 .btn.is-armed {
-  color: var(--amber);
-  border-color: var(--amber);
+  color: var(--acc-action);
+  border-color: var(--acc-action);
 }
 @keyframes armed-pulse { 50% { opacity: 0.55; } }
 

@@ -17,8 +17,8 @@ html {
 
 body {
   margin: 0;
-  background: var(--void);
-  color: var(--fg-1);
+  background: var(--sf-page);
+  color: var(--ink-1);
   font-family: var(--font-ui);
   font-size: var(--fs-12);
   line-height: var(--lh-ui);

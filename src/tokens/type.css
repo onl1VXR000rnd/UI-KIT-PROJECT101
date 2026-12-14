@@ -95,11 +95,11 @@
   font-weight: 500;
   letter-spacing: var(--tr-caps);
   text-transform: uppercase;
-  color: var(--fg-3);
+  color: var(--ink-3);
   line-height: 1;
 }
-.lbl--dim { color: var(--fg-4); }
-.lbl--hi  { color: var(--fg-2); }
+.lbl--dim { color: var(--ink-4); }
+.lbl--hi  { color: var(--ink-2); }
 
 /* data numerals: tabular, slashed zero, never let a column jitter */
 .num {
@@ -108,9 +108,9 @@
   font-feature-settings: "tnum" 1, "zero" 1;
   letter-spacing: var(--tr-num);
 }
-.num--up   { color: var(--green); }
-.num--down { color: var(--red); }
-.num--flat { color: var(--fg-2); }
+.num--up   { color: var(--ok); }
+.num--down { color: var(--acc-down); }
+.num--flat { color: var(--ink-2); }
 
 /* Display figure: Orbitron inside a fixed slot, right-aligned. See the header
    comment - the slot is what makes this legal, not the size. */

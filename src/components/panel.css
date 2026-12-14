@@ -15,32 +15,27 @@
   flex-direction: column;
   min-width: 0;
   min-height: 0;
-  background: var(--s-0);
-  /* The edge is a BORDER, not an inset shadow, since v0.6.0.
-     An inset shadow is a light drawn inside the shape: on a surface lighter
-     than the page it reads as a machined rim, and a uniform light rim around a
-     raised plate is a bevel. On #000 over #000 there is no plate to raise, so
-     the same line reads as what it is - a rule. A border also cannot be
-     confused with a state, which is how --armed and --crit were being lost
-     before P3.3. */
-  border: var(--bd) solid var(--line);
-  transition: border-color var(--dur-2) var(--ease-out);
+  background: var(--sf-panel);
+  /* No border. v0.7.x drew a 1px rule round every panel because the palette
+     had one surface and nothing else could separate one plate from another.
+     The tonal ladder does that now: --sf-panel on --sf-page is the edge. */
 }
 
-/* corner ticks */
+/* corner brackets - the frame, in lime, replacing the four-sided border.
+   Two 14px brackets instead of a box: the panel reads as an instrument that
+   was placed on the page, not as a cell in a table. */
 .panel::before,
 .panel::after {
   content: "";
   position: absolute;
-  width: 7px; height: 7px;
-  border: 0 solid var(--fg-4);
-  opacity: 0.85;
+  width: 14px; height: 14px;
+  border: 0 solid var(--edge);
   pointer-events: none;
   z-index: 3;
-  transition: border-color var(--dur-2) var(--ease-out), opacity var(--dur-2) var(--ease-out);
+  transition: border-color var(--dur-2) var(--ease-out);
 }
-.panel::before { top: 0; left: 0; border-top-width: 1px; border-left-width: 1px; }
-.panel::after  { bottom: 0; right: 0; border-bottom-width: 1px; border-right-width: 1px; }
+.panel::before { top: 0; left: 0; border-top-width: 2px; border-left-width: 2px; }
+.panel::after  { bottom: 0; right: 0; border-bottom-width: 2px; border-right-width: 2px; }
 
 /* The panel you are interacting with is marked WHITE, not gold.
    Focus is an affordance, not a meaning: it does not get to spend a hue, so
@@ -48,9 +43,8 @@
    is a ring pretending to be a lamp, and the edge already says what it needs
    to say. */
 .panel:focus-within {
-  outline: var(--bd) solid var(--focus);
-  outline-offset: -1px;
-  border-color: var(--line-3);
+  outline: 2px solid var(--acc-action);
+  outline-offset: -2px;
   z-index: 4;
 }
 .panel:focus-within::before,
@@ -67,8 +61,8 @@
   height: var(--panel-hd);
   flex: 0 0 auto;
   padding: 0 var(--sp-3);
-  background: var(--s-1);
-  border-bottom: var(--bd) solid var(--line);
+  background: var(--sf-page);
+  border-bottom: 0;
   /* No sheen. The 2.2% white gradient that lived here was gradient #1 of the
      four this kit permitted, and it was the visible cause of the grey header
      band: #101012 lifted to rgb(21,21,23) at the top, which a colour picker
@@ -83,17 +77,17 @@
   font-weight: 600;
   letter-spacing: var(--tr-caps);
   text-transform: uppercase;
-  color: var(--fg-2);
+  color: var(--ink-2);
   white-space: nowrap;
 }
 
 .panel-meta {
   font-family: var(--font-mono);
   font-size: var(--fs-9);
-  /* --fg-4 is 2.4:1 and reserved for decoration. The meta slot holds live
-     facts - "6 OPEN", "AUD/USD", "10 TRADES" - so it sits at --fg-3 (4.9:1).
+  /* --ink-4 is 2.4:1 and reserved for decoration. The meta slot holds live
+     facts - "6 OPEN", "AUD/USD", "10 TRADES" - so it sits at --ink-3 (4.9:1).
      A fact set at decorative weight is a caption pretending to be data. */
-  color: var(--fg-3);
+  color: var(--ink-3);
   letter-spacing: 0.02em;
   white-space: nowrap;
 }
@@ -120,12 +114,11 @@
   align-items: center;
   padding-right: var(--sp-2);
   margin-right: var(--sp-1);
-  border-right: var(--bd) solid var(--line);
   font-family: var(--font-mono);
   font-size: var(--fs-9);
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.04em;
-  color: var(--fg-4);
+  color: var(--ink-4);
 }
 
 /* --- body -------------------------------------------------------------- */
@@ -157,18 +150,18 @@
   height: var(--panel-ft);
   flex: 0 0 auto;
   padding: 0 var(--sp-3);
-  background: var(--s-1);
-  border-top: var(--bd) solid var(--line);
+  background: var(--sf-page);
+  border-top: 0;
   font-family: var(--font-mono);
   font-size: var(--fs-9);
-  color: var(--fg-3);
+  color: var(--ink-3);
 }
 
 /* --- footer, cell form -------------------------------------------------
    For a SET of standing facts, not for a data row. Each cell is
    icon + label + value, divided by the same 1px hairline the panels use, so a
    footer reads as a parameter bar rather than as a table that lost its body.
-   The value outranks its label: --fs-11 --fg-1 against --fs-9 --fg-3. That
+   The value outranks its label: --fs-11 --ink-1 against --fs-9 --ink-3. That
    ordering is the whole rule (SOUL 5: a value beats its caption).
    ---------------------------------------------------------------------- */
 .panel-ft--cells {
@@ -187,23 +180,20 @@
   gap: var(--sp-2);
   min-width: 0;
   padding: 0 var(--sp-3);
-  border-left: var(--bd) solid var(--line);
 }
-
-.panel-ft--cells > .cell:first-child { border-left: 0; }
 
 .panel-ft--cells .cell__i {
   width: 12px;
   height: 12px;
   flex: 0 0 auto;
-  color: var(--fg-3);
+  color: var(--ink-3);
 }
 
 .panel-ft--cells .cell__k {
   font-size: var(--fs-9);
   letter-spacing: var(--tr-caps);
   text-transform: uppercase;
-  color: var(--fg-3);
+  color: var(--ink-3);
   white-space: nowrap;
 }
 
@@ -211,7 +201,7 @@
   margin-left: auto;
   font-size: var(--fs-11);
   font-variant-numeric: tabular-nums;
-  color: var(--fg-1);
+  color: var(--ink-1);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -223,27 +213,27 @@
    competing with the data for attention; a doubled edge is louder than a
    halo precisely because it stays inside the geometry. */
 .panel--armed {
-  outline: 2px solid var(--amber);
+  outline: 2px solid var(--acc-action);
   outline-offset: -2px;
-  border-color: var(--amber);
+  border-color: var(--acc-action);
 }
 .panel--armed::before,
-.panel--armed::after { border-color: var(--amber); opacity: 1; }
+.panel--armed::after { border-color: var(--acc-action); opacity: 1; }
 
 .panel--crit {
-  outline: 2px solid var(--red);
+  outline: 2px solid var(--acc-down);
   outline-offset: -2px;
-  border-color: var(--red);
+  border-color: var(--acc-down);
 }
 .panel--crit::before,
-.panel--crit::after { border-color: var(--red); opacity: 1; }
+.panel--crit::after { border-color: var(--acc-down); opacity: 1; }
 
-.panel--live .panel-hd { border-bottom-color: var(--green-dim); }
+.panel--live .panel-hd { border-bottom-color: var(--tint-ok); }
 
 /* Header accent rail, used on the cockpit's primary panel.
    It was an inset box-shadow - a 2px bar drawn as light inside the header,
    which is the "accent rail" DECISIONS #10 deleted. It is a border-left now:
    same 2px, same place, but a rule instead of a painted light. */
 .panel--key .panel-hd {
-  border-left: 2px solid var(--blue);
+  border-left: 2px solid var(--acc-action);
 }

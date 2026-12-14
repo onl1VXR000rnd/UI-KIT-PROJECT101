@@ -1,21 +1,29 @@
 #!/usr/bin/env python3
-"""Contrast gate for the AEON kit.
+"""Contrast gate for the AEON kit, v0.8.0.
 
-Reads dist/aeon.css, pulls the token blocks out of it, and checks the pairs that
-matter. No dependencies, no colour library — the sRGB formula is four lines and
-the whole point is that this can be run by anyone, on any machine, forever.
-
-Why a script and not a table in a doc: a table cannot tell you that today's
---green is 14.9:1. A script that fails the build can.
+Reads dist/aeon.css, pulls the token blocks out of it, and checks the pairs
+that matter. No dependencies, no colour library — the sRGB formula is four
+lines and the whole point is that this can be run by anyone, on any machine,
+forever.
 
     python3 tools/contrast.py            # check, exit 1 on failure
     python3 tools/contrast.py --table    # print every pair, check nothing
 
-Rules:
-  text   >= 4.5:1 on its own surface (WCAG AA, normal text)
-  deco   >= 1.2:1 (a hairline must be visible, not readable)
+THREE TIERS, NOT ONE — the v0.8.0 change.
+
+v0.7.x held every text pair to 4.5:1 and treated the result as a law. The
+redesign does not work that way: it sets labels and tertiary data at 1.6-3.6:1
+on purpose, because a label that shouts is a label competing with the value it
+describes. Pretending otherwise would have meant shipping a palette that is not
+the one on the screen. So the gate names the tiers instead:
+
+  data   >= 4.5:1   values, symbols, anything a decision is read from
+  label  >= 1.5:1   headers, captions, tertiary data — exempt from AA, floor
+                    is visibility: a label you cannot see is not a label
+  signal >= 2.0:1   the negative red the redesign uses for a falling %
+
   forbid  documented pairs that must stay BELOW a ratio, because using them
-          would be a defect (white on --green) rather than a style choice
+          would be a defect (ink-1 on --ok) rather than a style choice
 """
 
 import re
@@ -58,27 +66,50 @@ def ratio(a, b):
     return (hi + 0.05) / (lo + 0.05)
 
 
-TEXT = [  # token, surface, minimum
-    ("--fg-1", "--s-0", 4.5), ("--fg-2", "--s-0", 4.5), ("--fg-3", "--s-0", 4.5),
-    ("--fg-1", "--s-1", 4.5), ("--fg-2", "--s-1", 4.5), ("--fg-3", "--s-1", 4.5),
-    # the five hues, each on the surface it is allowed to sit on. --lime and
-    # --amber were added in v0.6.0: the old table checked --orange and --gold,
-    # which by then were aliases for the same value, so it was checking one
-    # colour twice and two colours not at all.
-    ("--green", "--s-0", 4.5), ("--red", "--s-0", 4.5),
-    ("--blue", "--s-0", 4.5), ("--lime", "--s-0", 4.5), ("--amber", "--s-0", 4.5),
-    # focus is white and must stay unmistakable on every surface it can land on
-    ("--focus", "--s-0", 4.5), ("--focus", "--s-2", 4.5),
-    ("--fg-inv", "--green", 4.5),
+# (token, surface, minimum, tier)
+TEXT = [
+    # --- data: values a decision is read from ----------------------------
+    ("--ink-1", "--sf-panel", 4.5, "data"),
+    ("--ink-1", "--sf-row", 4.5, "data"),
+    ("--ink-1", "--sf-well", 4.5, "data"),
+    ("--ink-2", "--sf-panel", 4.5, "data"),
+    ("--ink-2", "--sf-row", 4.5, "data"),
+    ("--ink-3", "--sf-panel", 4.5, "data"),
+    ("--ink-3", "--sf-row", 4.5, "data"),
+    ("--acc-action", "--sf-panel", 4.5, "data"),
+    ("--acc-action", "--sf-row", 4.5, "data"),
+    ("--acc-action-hi", "--sf-panel", 4.5, "data"),
+    ("--ok", "--sf-panel", 4.5, "data"),
+    ("--ok", "--sf-row", 4.5, "data"),
+    ("--acc-up", "--sf-panel", 4.5, "data"),
+    ("--acc-up", "--sf-row", 4.5, "data"),
+    ("--edge", "--sf-panel", 4.5, "data"),
+    ("--acc-down-hi", "--sf-panel", 4.5, "data"),
+    ("--acc-down-hi", "--sf-row", 4.5, "data"),
+    # text on a solid accent block
+    ("--ink-inv", "--acc-action", 4.5, "data"),
+    # focus is white and must stay unmistakable on every surface it lands on
+    ("--focus", "--sf-panel", 4.5, "data"),
+    ("--focus", "--sf-well", 4.5, "data"),
+
+    # --- label: exempt from AA by decision A, floor is visibility --------
+    ("--ink-4", "--sf-panel", 1.5, "label"),
+    ("--ink-4", "--sf-page", 1.5, "label"),
+    ("--ink-5", "--sf-page", 1.5, "label"),
+    ("--ink-6", "--sf-row", 1.5, "label"),
+    ("--ink-4", "--sf-well", 1.5, "label"),
+
+    # --- signal: the redesign's negative red, kept as drawn --------------
+    ("--acc-down", "--sf-row", 2.0, "signal"),
+    ("--acc-down", "--sf-panel", 2.0, "signal"),
 ]
 
 FORBID = [  # must stay below, because using it is the defect
-    ("--fg-1", "--green", 4.5),  # white on green: never a fill behind white text
+    ("--ink-1", "--ok", 4.5),  # light on green: never a fill behind light text
 ]
 
 
 def main():
-    table = "--table" in sys.argv
     tokens = parse(CSS.read_text())
     if not tokens:
         print(f"FAIL  could not parse tokens out of {CSS}")
@@ -87,21 +118,21 @@ def main():
     fail = 0
     for skin, tok in tokens.items():
         print(f"\n{skin}")
-        for fg, bg, minimum in TEXT:
+        for fg, bg, minimum, tier in TEXT:
             if fg not in tok or bg not in tok:
                 print(f"  SKIP  {fg} on {bg} (not defined in this skin)")
                 continue
             r = ratio(tok[fg], tok[bg])
             ok = r >= minimum
             fail += 0 if ok else 1
-            print(f"  {'ok  ' if ok else 'FAIL'}  {fg:11s} on {bg:9s} {r:5.2f}:1  (min {minimum})")
+            print(f"  {'ok  ' if ok else 'FAIL'}  {tier:6s} {fg:15s} on {bg:10s} {r:5.2f}:1  (min {minimum})")
         for fg, bg, ceiling in FORBID:
             if fg not in tok or bg not in tok:
                 continue
             r = ratio(tok[fg], tok[bg])
             ok = r < ceiling
             fail += 0 if ok else 1
-            print(f"  {'ok  ' if ok else 'FAIL'}  {fg:11s} on {bg:9s} {r:5.2f}:1  (must stay under {ceiling})")
+            print(f"  {'ok  ' if ok else 'FAIL'}  forbid {fg:15s} on {bg:10s} {r:5.2f}:1  (must stay under {ceiling})")
 
     print()
     if fail:

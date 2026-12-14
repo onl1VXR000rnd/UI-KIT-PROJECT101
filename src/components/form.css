@@ -19,13 +19,13 @@
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--fg-3);
+  color: var(--ink-3);
   line-height: 1;
 }
-.field-lbl .req { color: var(--red); }
+.field-lbl .req { color: var(--acc-down); }
 .field-lbl .opt {
   margin-left: auto;
-  color: var(--fg-4);
+  color: var(--ink-4);
   letter-spacing: 0.04em;
   text-transform: none;
   font-family: var(--font-mono);
@@ -34,7 +34,7 @@
 .field-hint {
   font-family: var(--font-mono);
   font-size: var(--fs-9);
-  color: var(--fg-4);
+  color: var(--ink-4);
   line-height: 1.4;
 }
 .field-err {
@@ -43,7 +43,7 @@
   gap: var(--sp-2);
   font-family: var(--font-mono);
   font-size: var(--fs-9);
-  color: var(--red);
+  color: var(--acc-down);
   line-height: 1.4;
 }
 
@@ -54,38 +54,39 @@
   width: 100%;
   height: var(--ctl-h);
   padding: 0 var(--sp-2);
-  background: var(--s-sunken);
-  border: var(--bd) solid var(--line-2);
-  color: var(--fg-1);
+  background: var(--sf-well);
+  border: 0;
+  color: var(--ink-1);
   font-family: var(--font-mono);
   font-size: var(--fs-11);
   font-variant-numeric: tabular-nums slashed-zero;
   line-height: 1;
   transition:
-    border-color var(--dur-1) var(--ease-out),
     background var(--dur-1) var(--ease-out),
-    box-shadow var(--dur-1) var(--ease-out);
+    outline-color var(--dur-1) var(--ease-out);
 }
 
 .input::placeholder,
-.textarea::placeholder { color: var(--fg-4); }
+.textarea::placeholder { color: var(--ink-4); }
 
 .input:hover,
 .select:hover,
-.textarea:hover { border-color: var(--line-3); }
+.textarea:hover { background: var(--sf-raised); }
 
+/* Focus is a ring, not a border. A border changes the box; a ring says
+   "this is where your keys go" without resizing anything. */
 .input:focus,
 .select:focus,
 .textarea:focus {
-  border-color: var(--amber);
-  background: var(--s-0);
-  box-shadow: var(--glow-focus);
+  background: var(--sf-raised);
+  outline: 2px solid var(--acc-action);
+  outline-offset: -2px;
 }
 
 .input[aria-invalid="true"],
 .textarea[aria-invalid="true"] {
-  border-color: var(--red);
-  box-shadow: var(--glow-crit);
+  outline: 2px solid var(--acc-down);
+  outline-offset: -2px;
 }
 
 .input:disabled,
@@ -118,8 +119,8 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M0 0h8L4 5z' fill='%2395736A'/%3E%3C/svg%3E");
 }
 .select option {
-  background: var(--s-1);
-  color: var(--fg-1);
+  background: var(--sf-panel);
+  color: var(--ink-1);
 }
 
 /* --- input with leading icon / trailing unit --------------------------- */
@@ -132,7 +133,7 @@
 .input-wrap .ic {
   position: absolute;
   left: var(--sp-2);
-  color: var(--fg-4);
+  color: var(--ink-4);
   pointer-events: none;
   display: flex;
 }
@@ -144,7 +145,7 @@
   font-family: var(--font-core);
   font-size: var(--fs-9);
   letter-spacing: 0.1em;
-  color: var(--fg-4);
+  color: var(--ink-4);
   pointer-events: none;
 }
 .input-wrap .input--unit { padding-right: 2rem; text-align: right; }
@@ -167,16 +168,16 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--s-1);
-  border: var(--bd) solid var(--line-2);
-  color: var(--fg-2);
+  background: var(--sf-raised);
+  border: 0;
+  color: var(--ink-2);
   font-family: var(--font-mono);
   font-size: var(--fs-12);
   line-height: 1;
   transition: background var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out);
 }
-.stepper .step:hover { background: var(--s-3); color: var(--fg-1); }
-.stepper .step:active { background: var(--blue-dim); color: var(--blue-hi); }
+.stepper .step:hover { background: var(--sf-pressed); color: var(--ink-1); }
+.stepper .step:active { background: var(--tint-action); color: var(--acc-action-hi); }
 
 /* --- checkbox / radio -------------------------------------------------- */
 .check {
@@ -186,34 +187,34 @@
   cursor: pointer;
   font-size: var(--fs-12);
   line-height: 1.35;
-  color: var(--fg-2);
+  color: var(--ink-2);
   user-select: none;
 }
-.check:hover { color: var(--fg-1); }
+.check:hover { color: var(--ink-1); }
 
 .check input {
   appearance: none;
   flex: 0 0 auto;
   width: 12px; height: 12px;
   margin: 2px 0 0;
-  background: var(--s-sunken);
-  border: var(--bd) solid var(--line-3);
+  background: var(--sf-well);
+  border: 2px solid var(--ink-5);
   position: relative;
   cursor: pointer;
   transition: background var(--dur-1) var(--ease-out), border-color var(--dur-1) var(--ease-out);
 }
-.check input:hover { border-color: var(--fg-3); }
+.check input:hover { border-color: var(--ink-3); }
 
 .check input:checked {
-  background: var(--blue);
-  border-color: var(--blue);
+  background: var(--acc-action);
+  border-color: var(--acc-action);
 }
 .check input[type="checkbox"]:checked::after {
   content: "";
   position: absolute;
   left: 3px; top: 0px;
   width: 3px; height: 7px;
-  border: solid var(--fg-inv);
+  border: solid var(--ink-inv);
   border-width: 0 1.5px 1.5px 0;
   transform: rotate(42deg);
 }
@@ -223,7 +224,7 @@
   content: "";
   position: absolute;
   inset: 3px;
-  background: var(--fg-inv);
+  background: var(--ink-inv);
 }
 
 .check input:disabled { opacity: 0.35; pointer-events: none; }
@@ -232,7 +233,7 @@
 .check .txt small {
   font-family: var(--font-mono);
   font-size: var(--fs-9);
-  color: var(--fg-4);
+  color: var(--ink-4);
   line-height: 1.4;
 }
 
@@ -243,15 +244,15 @@
   gap: var(--sp-2);
   cursor: pointer;
   font-size: var(--fs-11);
-  color: var(--fg-2);
+  color: var(--ink-2);
   user-select: none;
 }
 .switch input {
   appearance: none;
   width: 24px; height: 12px;
   margin: 0;
-  background: var(--s-3);
-  border: var(--bd) solid var(--line-2);
+  background: var(--sf-pressed);
+  border: 0;
   position: relative;
   cursor: pointer;
   flex: 0 0 auto;
@@ -262,16 +263,15 @@
   position: absolute;
   top: 1px; left: 1px;
   width: 8px; height: 8px;
-  background: var(--fg-3);
+  background: var(--ink-3);
   transition: transform var(--dur-2) var(--ease-out), background var(--dur-2) var(--ease-out);
 }
 .switch input:checked {
-  background: var(--blue-dim);
-  border-color: var(--blue-bd);
+  background: var(--tint-action);
 }
 .switch input:checked::after {
   transform: translateX(12px);
-  background: var(--blue);
+  background: var(--acc-action);
 }
 
 /* --- range ------------------------------------------------------------- */
@@ -284,19 +284,19 @@
 }
 .range::-webkit-slider-runnable-track {
   height: 2px;
-  background: var(--line-2);
+  background: var(--line-strong);
 }
 .range::-webkit-slider-thumb {
   appearance: none;
   width: 8px; height: 12px;
   margin-top: -5px;
-  background: var(--blue);
+  background: var(--acc-pos);
   border: 0;
 }
-.range::-moz-range-track { height: 2px; background: var(--line-2); }
+.range::-moz-range-track { height: 2px; background: var(--line-strong); }
 .range::-moz-range-thumb {
   width: 8px; height: 12px;
-  background: var(--blue);
+  background: var(--acc-pos);
   border: 0;
 }
 

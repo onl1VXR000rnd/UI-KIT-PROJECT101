@@ -6,22 +6,22 @@
 
 ::selection {
   background: var(--sel);
-  color: var(--fg-1);
+  color: var(--ink-1);
 }
 
 /* --- scrollbars: 6px, square, no track ------------------------------- */
 * {
   scrollbar-width: thin;
-  scrollbar-color: var(--s-3) transparent;
+  scrollbar-color: var(--sf-pressed) transparent;
 }
 
 ::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb {
-  background: var(--s-3);
+  background: var(--sf-pressed);
   border: 0;
 }
-::-webkit-scrollbar-thumb:hover { background: var(--line-3); }
+::-webkit-scrollbar-thumb:hover { background: var(--line-strong); }
 ::-webkit-scrollbar-corner { background: transparent; }
 
 /* --- focus ------------------------------------------------------------ */
@@ -72,12 +72,12 @@ textarea:focus-visible {
 .u-trunc  { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .u-scroll { overflow: auto; }
 
-.u-up   { color: var(--green); }
-.u-down { color: var(--red); }
-.u-warn { color: var(--amber); }
-.u-dim  { color: var(--fg-3); }
-.u-dim2 { color: var(--fg-4); }
-.u-hi   { color: var(--fg-1); }
+.u-up   { color: var(--ok); }
+.u-down { color: var(--acc-down); }
+.u-warn { color: var(--acc-action); }
+.u-dim  { color: var(--ink-3); }
+.u-dim2 { color: var(--ink-4); }
+.u-hi   { color: var(--ink-1); }
 
 /* --- corner tick: the signature motif --------------------------------- */
 .tick { position: relative; }
@@ -86,7 +86,7 @@ textarea:focus-visible {
   content: "";
   position: absolute;
   width: 6px; height: 6px;
-  border: 0 solid var(--fg-4);
+  border: 0 solid var(--ink-4);
   pointer-events: none;
   z-index: 3;
 }

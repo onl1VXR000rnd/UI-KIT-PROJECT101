@@ -1,5 +1,68 @@
 # Changelog
 
+## v0.8.0 "TONAL" — 2026-12-15
+
+Phase 2, and the first half of the sweep. The palette is no longer invented; it is
+colour-picked from the redesign and transcribed at its own values.
+
+### The palette — 22 values, taken from the image
+
+| role | values |
+|---|---|
+| surfaces, inward | `#07070a` page · `#050507` panel · `#030305` row · `#000000` well |
+| ink, six steps | `#b3b3b3` · `#999999` · `#808080` · `#666666` · `#4d4d4d` · `#333333` |
+| accent | `#ff4e00` action · `#00ff18` ok · `#009eff` up · `#c50000` down · `#94f100` edge · `#ff0000` position |
+| tint | `#350f00` action · `#002f5e` select · `#002d00` ok · `#160000` down |
+| line | `#131316` structural, one value |
+
+The ladder runs **inward** — a well is darker than a row, a row darker than a panel —
+which is the opposite of the old "raised surface" model and the reason a panel needs no
+border: `#050507` on `#07070a` is the edge.
+
+Token names moved with the meaning: `--s-0/-1` → `--sf-panel`, `--fg-1..4` → `--ink-1..4`,
+`--blue` → `--acc-action`, `--green` → `--ok`, `--red` → `--acc-down`, `--amber` →
+`--acc-action`, `--lime` → `--edge`. 25 files, 800 references, no aliases left behind.
+
+### The border is gone from the controls
+
+- `.panel`: the four-sided 1px box is replaced by two 14px corner brackets in lime —
+  the frame without the cell.
+- `.input`, `.select`, `.textarea`: well fill, no border; focus is a 2px ring, not a
+  border colour change.
+- `.btn`: filled blocks. The T1 "outline" tier is a `--sf-raised` fill; primary and
+  danger are tints; solid variants are fills. No border on any of them.
+- `.seg`, `.tabs`, `.tab`: no box, no dividers between segments; active is a tint plus
+  a 2px underline.
+- `.badge`, `.chip`: neutral badges are fills; the semantic ones keep their 1px edge,
+  because there the edge is the meaning.
+- `.switch`, `.check`: no border; the slider thumb is `#ff0000` — the one position colour.
+
+Remaining: 103 drawn border declarations, of which 5 are the semantic badge edges and
+most of the rest are structural rules (table separators, appbar dividers, section
+lines) in `shell.css`, `console.css`, `ops.css`. The cockpit row still carries its v18
+transcription and needs its own pass.
+
+### The contrast gate got three tiers (choice A)
+
+`tools/contrast.py` now names what it measures instead of pretending one rule fits:
+
+| tier | floor | what |
+|---|---|---|
+| data | 4.5:1 | values, symbols, accent text |
+| label | 1.5:1 | headers, captions, tertiary data — exempt from AA |
+| signal | 2.0:1 | the negative red, kept as drawn |
+
+The redesign's labels sit at 1.6–3.6:1. Pretending they pass AA would have meant
+shipping a palette that is not the one on screen; the gate names the exemption instead
+of hiding it.
+
+### Known, not yet done
+
+- `ops.css` (the cockpit row) still uses its own `--tos-*` palette and borders.
+- The copy in `index.html` (Tokens, Spec, Gate views) still describes the old laws:
+  "two surfaces", "focus is white", "zero shadow". It is now false and must be rewritten.
+- Skins redshift and grayscale were remapped to the new token names but not re-tuned.
+
 ## v0.7.2 "NO DOCUMENTS" — 2026-12-15
 
 Phase 0 and 1 of the visual overhaul. No skin has changed yet: this release deletes the

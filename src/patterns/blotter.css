@@ -3,7 +3,7 @@
    The position table. This is the component the whole system exists for.
    ========================================================================== */
 
-.blotter .tbl th { background: var(--s-0); }
+.blotter .tbl th { background: var(--sf-panel); }
 
 /* column contract */
 .blotter col.c-sym   { width: 74px; }
@@ -31,16 +31,16 @@
   height: 9px;
   background: currentColor;
 }
-.side-tag--long  { color: var(--green); }
-.side-tag--short { color: var(--red); }
+.side-tag--long  { color: var(--ok); }
+.side-tag--short { color: var(--acc-down); }
 
 /* summary strip under the blotter */
 .blotter-sum {
   display: flex;
   align-items: stretch;
   height: var(--panel-ft);
-  border-top: var(--bd) solid var(--line-2);
-  background: var(--s-1);
+  border-top: var(--bd) solid var(--line-strong);
+  background: var(--sf-panel);
 }
 .blotter-sum > div {
   display: flex;
@@ -50,11 +50,11 @@
   border-right: var(--bd) solid var(--line);
   font-family: var(--font-mono);
   font-size: var(--fs-9);
-  color: var(--fg-3);
+  color: var(--ink-3);
   white-space: nowrap;
 }
 .blotter-sum > div b {
-  color: var(--fg-1);
+  color: var(--ink-1);
   font-weight: 500;
   font-variant-numeric: tabular-nums;
 }

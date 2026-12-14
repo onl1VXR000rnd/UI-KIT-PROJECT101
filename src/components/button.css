@@ -29,12 +29,12 @@
 :root {
   --tone-0-bg:      transparent;
   --tone-0-bd:      transparent;
-  --tone-1-bd:      var(--line-2);
-  --tone-2-bg:      var(--s-2);
-  --tone-3-fill:    var(--blue-dim);
-  --tone-3-bd:      var(--blue);
-  --tone-4-fill:    var(--red-dim);
-  --tone-4-bd:      var(--red);
+  --tone-1-bd:      transparent;
+  --tone-2-bg:      var(--sf-raised);
+  --tone-3-fill:    var(--tint-action);
+  --tone-3-bd:      var(--acc-action);
+  --tone-4-fill:    var(--tint-down);
+  --tone-4-bd:      var(--acc-down);
   --btn-tint-hover: rgba(255, 255, 255, 0.06);
 }
 
@@ -47,10 +47,9 @@
   gap: var(--sp-2);
   height: var(--ctl-h);
   padding: 0 var(--sp-4);
-  border: var(--bd) solid var(--tone-1-bd);
-  border-radius: 0;
-  background: transparent;
-  color: var(--fg-1);
+  border: 0;
+  background: var(--sf-raised);
+  color: var(--ink-1);
   font-family: var(--font-core);
   font-size: var(--fs-10);
   font-weight: 500;
@@ -60,7 +59,6 @@
   white-space: nowrap;
   cursor: pointer;
   transition: background-color var(--dur-1) var(--ease-out),
-              border-color var(--dur-1) var(--ease-out),
               color var(--dur-1) var(--ease-out);
 }
 
@@ -72,97 +70,90 @@
 
 .btn:disabled,
 .btn[aria-disabled="true"] {
-  border-color: var(--line);
-  color: var(--fg-4);
+  background: transparent;
+  color: var(--ink-4);
   cursor: not-allowed;
 }
 
 /* --- T0, quiet: no edge until you touch it ---------------------------- */
 .btn--quiet,
 .btn--ghost {
-  border-color: transparent;
-  color: var(--fg-3);
+  background: transparent;
+  color: var(--ink-3);
 }
 .btn--quiet:hover,
 .btn--ghost:hover {
-  background: var(--s-2);
-  color: var(--fg-1);
+  background: var(--sf-raised);
+  color: var(--ink-1);
 }
 
 /* --- T1 hover: agency is grey, and grey only appears under the pointer -- */
-.btn:hover { border-color: var(--line-3); background: var(--s-2); }
-.btn:active { background: var(--s-3); }
+.btn:hover { background: var(--sf-pressed); }
+.btn:active { background: var(--sf-pressed); }
 
 /* --- T2, plate: the default action, already grey ---------------------- */
 .btn--plate {
-  background: var(--tone-2-bg);
-  border-color: transparent;
-  color: var(--fg-1);
+  background: var(--sf-raised);
+  color: var(--ink-1);
 }
-.btn--plate:hover { background: var(--s-3); }
+.btn--plate:hover { background: var(--sf-pressed); }
 
 /* --- T3, primary: ACTION, tonal --------------------------------------- */
 .btn--primary {
   background: var(--tone-3-fill);
-  border-color: var(--tone-3-bd);
-  color: var(--blue);
+  color: var(--acc-action);
 }
 .btn--primary:hover {
-  background: rgba(10, 132, 255, 0.20);
-  border-color: var(--blue-hi);
-  color: var(--blue-hi);
+  background: rgba(255, 78, 0, 0.22);
+  color: var(--acc-action-hi);
 }
 
 /* --- T3, solid: one per panel ----------------------------------------- */
 .btn--solid {
-  background: var(--blue);
-  border-color: var(--blue);
-  color: var(--fg-inv);
+  background: var(--acc-action);
+  color: var(--ink-inv);
   font-weight: 700;
 }
-.btn--solid:hover { background: var(--blue-hi); border-color: var(--blue-hi); }
+.btn--solid:hover { background: var(--acc-action-hi); }
 
 /* --- T4, hazard: tonal and solid -------------------------------------- */
 .btn--danger {
   background: var(--tone-4-fill);
-  border-color: var(--tone-4-bd);
-  color: var(--red);
+  color: var(--acc-down-hi);
 }
 .btn--danger:hover {
-  background: rgba(255, 26, 26, 0.20);
-  border-color: var(--red-hi);
-  color: var(--red-hi);
+  background: rgba(197, 0, 0, 0.28);
+  color: var(--acc-down-hi);
 }
 .btn--solid-danger {
-  background: var(--red);
-  border-color: var(--red);
-  color: var(--fg-inv);
+  background: var(--acc-down);
+  color: var(--ink-inv);
   font-weight: 700;
 }
-.btn--solid-danger:hover { background: var(--red-hi); border-color: var(--red-hi); }
+.btn--solid-danger:hover { background: var(--acc-down-hi); border-color: var(--acc-down-hi); }
 
 /* --- armed: amber, tonal. No glow. ------------------------------------ */
 .btn--armed {
-  background: var(--amber-dim);
-  border-color: var(--amber);
-  color: var(--amber);
+  background: var(--tint-action);
+  border-color: var(--acc-action);
+  color: var(--acc-action);
 }
 .btn--armed:hover {
-  background: rgba(255, 197, 61, 0.20);
-  border-color: var(--amber-hi);
-  color: var(--amber-hi);
+  background: rgba(255, 78, 0, 0.22);
+  border-color: var(--acc-action-hi);
+  color: var(--acc-action-hi);
 }
 
 /* --- parameter: lime, for the things you SET -------------------------- */
 .btn--param {
-  background: var(--lime-dim);
-  border-color: var(--lime-bd);
-  color: var(--lime);
+  background: var(--tint-edge);
+  border-color: var(--edge-line);
+  color: var(--edge);
 }
 .btn--param:hover {
-  background: rgba(169, 239, 0, 0.16);
-  border-color: var(--lime);
-  color: var(--lime-hi);
+  background: rgba(148, 241, 0, 0.16);
+  border-color: var(--edge);
+  color: var(--edge-hi);
 }
 
 /* --- sizes ------------------------------------------------------------ */
@@ -230,7 +221,7 @@
   white-space: nowrap;
 }
 .btn--exec .btn__seam {
-  background: var(--void);
+  background: var(--sf-page);
   width: 1px;
 }
 .btn--exec .btn__data {
@@ -265,38 +256,38 @@
 
 /* direction: the only place hue and glyph are both mandatory */
 .btn--long {
-  background: var(--green-dim);
-  border-color: var(--green-bd);
-  color: var(--green);
+  background: var(--tint-ok);
+  border-color: var(--ok-line);
+  color: var(--ok);
 }
-.btn--long:hover { background: rgba(30, 230, 0, 0.18); border-color: var(--green); }
-.btn--long .btn__seam { background: var(--green); opacity: 0.35; }
+.btn--long:hover { background: rgba(0, 255, 24, 0.16); border-color: var(--ok); }
+.btn--long .btn__seam { background: var(--ok); opacity: 0.35; }
 
 .btn--short {
-  background: var(--red-dim);
-  border-color: var(--red);
-  color: var(--red);
+  background: var(--tint-down);
+  border-color: var(--acc-down);
+  color: var(--acc-down);
 }
-.btn--short:hover { background: rgba(255, 26, 26, 0.18); border-color: var(--red-hi); }
-.btn--short .btn__seam { background: var(--red); opacity: 0.35; }
+.btn--short:hover { background: rgba(255, 26, 26, 0.18); border-color: var(--acc-down-hi); }
+.btn--short .btn__seam { background: var(--acc-down); opacity: 0.35; }
 
 /* the one solid block on the panel: it commits */
 .btn--commit {
-  background: var(--green);
-  border-color: var(--green);
-  color: var(--fg-inv);
+  background: var(--ok);
+  border-color: var(--ok);
+  color: var(--ink-inv);
 }
 .btn--commit .btn__verb { font-weight: 700; }
 .btn--commit .btn__role { opacity: 0.72; }
-.btn--commit .btn__seam { background: var(--fg-inv); opacity: 0.9; }
-.btn--commit:hover { background: var(--green-hi); border-color: var(--green-hi); }
+.btn--commit .btn__seam { background: var(--ink-inv); opacity: 0.9; }
+.btn--commit:hover { background: var(--ok-hi); border-color: var(--ok-hi); }
 
 /* a destructive commit is still a commit: same weight, different job */
 .btn--commit-danger {
-  background: var(--red);
-  border-color: var(--red);
-  color: var(--fg-inv);
+  background: var(--acc-down);
+  border-color: var(--acc-down);
+  color: var(--ink-inv);
 }
 .btn--commit-danger .btn__role { opacity: 0.78; }
-.btn--commit-danger .btn__seam { background: var(--fg-inv); opacity: 0.9; }
-.btn--commit-danger:hover { background: var(--red-hi); border-color: var(--red-hi); }
+.btn--commit-danger .btn__seam { background: var(--ink-inv); opacity: 0.9; }
+.btn--commit-danger:hover { background: var(--acc-down-hi); border-color: var(--acc-down-hi); }

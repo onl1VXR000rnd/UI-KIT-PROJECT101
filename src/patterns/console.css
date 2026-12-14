@@ -34,7 +34,7 @@ body[data-view="console"] .workspace {
   background: var(--line);
   padding: 0;
   padding-bottom: calc(var(--bar-h-3) + 1px);
-  border-top: var(--bd) solid var(--line-2);
+  border-top: var(--bd) solid var(--line-strong);
   /* Height, honestly. `fr` tracks resolve against a DEFINITE container, and a
      container sized by min-height is not definite - so `1fr` behaves as
      max-content and the rack ends up 28px taller than the window, with a
@@ -64,8 +64,8 @@ body[data-view="console"] .panel::after { display: none; }
   display: grid;
   grid-template-columns: calc(var(--u) * 190) repeat(6, minmax(0, 1fr)) auto;
   height: calc(var(--u) * 52);
-  border-bottom: var(--bd) solid var(--line-2);
-  background: var(--void);
+  border-bottom: var(--bd) solid var(--line-strong);
+  background: var(--sf-page);
 }
 
 .deck__c {
@@ -85,7 +85,7 @@ body[data-view="console"] .panel::after { display: none; }
   font-weight: 400;
   letter-spacing: 0.1em;
   line-height: 1;
-  color: var(--fg-4);
+  color: var(--ink-4);
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -94,7 +94,7 @@ body[data-view="console"] .panel::after { display: none; }
   font-family: var(--font-mono);
   font-size: calc(var(--u) * 17);
   line-height: 1;
-  color: var(--fg-1);
+  color: var(--ink-1);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -109,11 +109,11 @@ body[data-view="console"] .panel::after { display: none; }
   font-weight: 400;
   font-size: calc(var(--u) * 12);
   letter-spacing: 0.1em;
-  color: var(--fg-3);
+  color: var(--ink-3);
   margin-left: calc(var(--u) * 6);
 }
-.deck__v--up   { color: var(--green); }
-.deck__v--down { color: var(--red); }
+.deck__v--up   { color: var(--ok); }
+.deck__v--down { color: var(--acc-down); }
 
 /* the right end of the tape: a live state, not a number */
 .deck__c--end {
@@ -134,7 +134,7 @@ body[data-view="console"] .panel::after { display: none; }
   height: calc(var(--u) * 36);
   flex: 0 0 auto;
   padding-right: calc(var(--u) * 8);
-  border-bottom: var(--bd) solid var(--line-2);
+  border-bottom: var(--bd) solid var(--line-strong);
 }
 
 .rack-id {
@@ -148,7 +148,7 @@ body[data-view="console"] .panel::after { display: none; }
   font-family: var(--font-mono);
   font-size: calc(var(--u) * 12);
   letter-spacing: 0.06em;
-  color: var(--fg-4);
+  color: var(--ink-4);
   font-variant-numeric: tabular-nums;
 }
 
@@ -158,7 +158,7 @@ body[data-view="console"] .panel::after { display: none; }
   font-weight: 600;
   letter-spacing: 0.12em;
   line-height: 1;
-  color: var(--fg-1);
+  color: var(--ink-1);
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -167,7 +167,7 @@ body[data-view="console"] .panel::after { display: none; }
   font-family: var(--font-mono);
   font-size: calc(var(--u) * 12);
   line-height: 1;
-  color: var(--fg-3);
+  color: var(--ink-3);
   letter-spacing: 0.02em;
   white-space: nowrap;
   overflow: hidden;
@@ -199,7 +199,7 @@ body[data-view="console"] .tbl th {
   padding: 0 calc(var(--u) * 14);
   font-size: calc(var(--u) * 12);
   letter-spacing: 0.12em;
-  border-bottom: var(--bd) solid var(--line-2);
+  border-bottom: var(--bd) solid var(--line-strong);
 }
 
 body[data-view="console"] .tbl td {
@@ -223,7 +223,7 @@ body[data-view="console"] .tbl .c-id {
    cursor is not a signal. */
 body[data-view="console"] .tbl tbody tr[aria-selected="true"] {
   background: var(--sel);
-  box-shadow: inset 2px 0 0 var(--blue);
+  box-shadow: inset 2px 0 0 var(--acc-action);
 }
 
 /* --- blotter column contract ------------------------------------------ */
@@ -252,8 +252,8 @@ body[data-view="console"] .tbl tbody tr[aria-selected="true"] {
   height: calc(var(--u) * 12);
   background: currentColor;
 }
-.side-tag--long  { color: var(--green); }
-.side-tag--short { color: var(--red); }
+.side-tag--long  { color: var(--ok); }
+.side-tag--short { color: var(--acc-down); }
 
 /* exposure cell: a 40u meter and its number, right-aligned as one object */
 .exp-cell {
@@ -275,7 +275,7 @@ body[data-view="console"] .tbl tbody tr[aria-selected="true"] {
    ========================================================================== */
 body[data-view="console"] .panel-ft--cells {
   height: calc(var(--u) * 48);
-  border-top: var(--bd) solid var(--line-2);
+  border-top: var(--bd) solid var(--line-strong);
 }
 body[data-view="console"] .panel-ft--cells > .cell {
   gap: calc(var(--u) * 8);
@@ -297,7 +297,7 @@ body[data-view="console"] .panel-ft {
   height: calc(var(--u) * 34);
   padding: 0 calc(var(--u) * 14);
   font-size: calc(var(--u) * 12);
-  border-top: var(--bd) solid var(--line-2);
+  border-top: var(--bd) solid var(--line-strong);
 }
 
 /* ==========================================================================
@@ -314,13 +314,13 @@ body[data-view="console"] .ladder-row {
 }
 body[data-view="console"] .ladder-row .q { font-size: calc(var(--u) * 13); }
 body[data-view="console"] .ladder-row > i { top: 2px; bottom: 2px; }
-body[data-view="console"] .ladder-row:hover { background: var(--s-2); }
+body[data-view="console"] .ladder-row:hover { background: var(--sf-raised); }
 
 body[data-view="console"] .ladder-mid {
   height: calc(var(--u) * 34);
   margin: 0;
   padding: 0 calc(var(--u) * 14);
-  background: var(--void);
+  background: var(--sf-page);
   font-size: calc(var(--u) * 13);
 }
 body[data-view="console"] .ladder-mid .lbl { font-size: calc(var(--u) * 12); letter-spacing: 0.12em; }
@@ -346,7 +346,7 @@ body[data-view="console"] .ticket-ft {
   padding: calc(var(--u) * 10) calc(var(--u) * 14);
   gap: calc(var(--u) * 8);
   margin-top: auto;
-  border-top: var(--bd) solid var(--line-2);
+  border-top: var(--bd) solid var(--line-strong);
 }
 /* the ticket fills its module so the commit sits on the floor of the frame,
    where the hand ends - not floating under the last field */
@@ -406,7 +406,7 @@ body[data-view="console"] .meter-row .lbl {
   font-family: var(--font-core);
   font-size: calc(var(--u) * 12);
   letter-spacing: 0.08em;
-  color: var(--fg-3);
+  color: var(--ink-3);
   text-transform: uppercase;
 }
 body[data-view="console"] .meter-row .val {

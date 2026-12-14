@@ -1,16 +1,16 @@
 # AEON Component UI Kit
 
-**v0.7.2** · Dark-only control surface for technical operators.
+**v0.8.0** · Dark-only control surface for technical operators.
 
 A UI kit for interfaces that are used, not demoed. Built for AEON‑LTX Trading OS:
 2560×1440 @ 27″, keyboard-first, high information density, no light mode, no mobile.
 
-> Zero radius. Zero shadow. Two surfaces. Five hues, one job each. Nothing decorative.
+> Zero radius. Zero shadow. Four surfaces, inward. Six ink steps. A border only where it means something.
 
-> **Status — v0.7.2.** The `docs/` tree is deleted. The skin in this box is still the
-> v0.7.1 skin: pure-black surfaces, 112 drawn borders, hairline depth. It is no longer
-> authoritative for anything. The visual language is being replaced by the tonal
-> redesign in v0.8.0 — see **Sources of truth** below for what decides what.
+> **Status — v0.8.0.** The palette is the redesign's, transcribed: four inward surface
+> steps, six ink steps, orange as the action hue, lime corner brackets instead of panel
+> borders. Controls are filled, not outlined. The cockpit row and the spec copy still
+> carry the old regime and are the next pass — see **Sources of truth**.
 
 ## Live preview
 
@@ -141,11 +141,10 @@ Edit `src/`, then:
 
 ## The material law
 
-> **Status — v0.7.2.** Rules 1, 2 and 6 below are the old regime: `#000000` for every
-> surface, depth by hairline, no shadow anywhere. That regime is the defect, not the
-> law. It is written here only because the build still implements it; v0.8.0 replaces
-> it with a tonal ladder and a border budget taken from the redesign. What survives
-> from this list is rule 3 (one hue, one job) and rules 7 and 8.
+> **Status — v0.8.0.** Rules 1 and 2 below were the old regime (`#000000` for every
+> surface, depth by hairline). The tonal ladder replaced them: four inward surface
+> steps and a border only where it carries meaning. Rule 3 (one hue, one job) and rules
+> 7 and 8 survive.
 
 Three foundations from the brief, and two of them are negative rules. A negative rule in
 a document is a preference; a negative rule that fails a build is a law. `tools/law.py`

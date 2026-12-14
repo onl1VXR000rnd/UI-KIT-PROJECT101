@@ -21,19 +21,19 @@
   font-size: var(--fs-9);
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--fg-4);
+  color: var(--ink-4);
   white-space: nowrap;
 }
 .cred-v {
   font-family: var(--font-mono);
   font-size: var(--fs-10);
-  color: var(--fg-2);
+  color: var(--ink-2);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.cred-v--masked { color: var(--fg-4); letter-spacing: 0.12em; }
-.cred-v--key    { color: var(--fg-3); letter-spacing: 0.06em; }
+.cred-v--masked { color: var(--ink-4); letter-spacing: 0.12em; }
+.cred-v--key    { color: var(--ink-3); letter-spacing: 0.06em; }
 
 /* two credential columns: uses the width of a wide panel without stretching
    a single value across 900px of nothing */
@@ -54,12 +54,12 @@
 .splitbar {
   display: flex;
   height: 4px;
-  background: var(--s-sunken);
+  background: var(--sf-well);
   border: var(--bd) solid var(--line);
 }
 .splitbar i { display: block; height: 100%; }
-.splitbar i.a { background: var(--fg-3); }
-.splitbar i.b { background: var(--line-3); }
+.splitbar i.a { background: var(--ink-3); }
+.splitbar i.b { background: var(--line-strong); }
 
 /* long prose values: let the row grow instead of ellipsing the meaning away */
 .cred--wrap {

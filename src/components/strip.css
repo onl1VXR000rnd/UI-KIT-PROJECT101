@@ -9,7 +9,7 @@
   display: flex;
   align-items: stretch;
   min-height: 30px;
-  background: var(--s-0);
+  background: var(--sf-panel);
   overflow: hidden;
 }
 
@@ -30,12 +30,12 @@
   font-size: var(--fs-9);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--fg-4);
+  color: var(--ink-4);
 }
 .strip-v {
   font-family: var(--font-mono);
   font-size: var(--fs-11);
-  color: var(--fg-1);
+  color: var(--ink-1);
   font-variant-numeric: tabular-nums;
 }
 .strip-v--sym {
@@ -64,10 +64,10 @@
   display: block;
   width: 4px;
   height: 9px;
-  background: var(--s-3);
+  background: var(--sf-pressed);
 }
-.gauge i.on    { background: var(--fg-2); }
-.gauge i.on--hi { background: var(--fg-1); }
-.gauge i.thr   { outline: var(--bd) solid var(--amber); outline-offset: 0; }
+.gauge i.on    { background: var(--ink-2); }
+.gauge i.on--hi { background: var(--ink-1); }
+.gauge i.thr   { outline: var(--bd) solid var(--acc-action); outline-offset: 0; }
 
 .gauge--tall i { height: 14px; width: 6px; }

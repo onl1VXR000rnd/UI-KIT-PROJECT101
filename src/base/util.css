@@ -23,13 +23,13 @@
   font-family: var(--font-mono);
   font-size: var(--fs-9);
   letter-spacing: 0.05em;
-  color: var(--fg-4);
+  color: var(--ink-4);
 }
 .note {
   font-family: var(--font-mono);
   font-size: var(--fs-9);
   line-height: 1.55;
-  color: var(--fg-4);
+  color: var(--ink-4);
   margin: 0;
 }
 

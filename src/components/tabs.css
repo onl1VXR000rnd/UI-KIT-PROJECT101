@@ -6,8 +6,8 @@
   display: flex;
   align-items: stretch;
   height: var(--panel-hd);
-  border-bottom: var(--bd) solid var(--line-2);
-  background: var(--s-0);
+  border-bottom: var(--bd) solid var(--line-strong);
+  background: var(--sf-panel);
 }
 
 .tab {
@@ -20,31 +20,30 @@
   font-weight: 600;
   letter-spacing: var(--tr-caps);
   text-transform: uppercase;
-  color: var(--fg-3);
-  border-right: var(--bd) solid var(--line);
+  color: var(--ink-3);
   transition: color var(--dur-1) var(--ease-out), background var(--dur-1) var(--ease-out);
   white-space: nowrap;
 }
-.tab:hover { color: var(--fg-1); background: var(--s-1); }
+.tab:hover { color: var(--ink-1); background: var(--sf-panel); }
 .tab[aria-selected="true"] {
-  color: var(--fg-1);
-  background: var(--s-1);
-  box-shadow: inset 0 -2px 0 var(--blue);
+  color: var(--ink-1);
+  background: var(--sf-panel);
+  box-shadow: inset 0 -2px 0 var(--acc-action);
 }
 .tab .cnt {
   font-family: var(--font-mono);
   font-size: var(--fs-9);
-  color: var(--fg-4);
+  color: var(--ink-4);
   letter-spacing: 0;
 }
-.tab[aria-selected="true"] .cnt { color: var(--blue); }
+.tab[aria-selected="true"] .cnt { color: var(--acc-action); }
 
 /* --- segmented --------------------------------------------------------- */
 .seg {
   display: inline-flex;
   height: var(--ctl-h-sm);
-  border: var(--bd) solid var(--line-2);
-  background: var(--s-sunken);
+  border: 0;
+  background: transparent;
   flex: 0 0 auto;
 }
 .seg > button {
@@ -56,17 +55,15 @@
   font-weight: 600;
   letter-spacing: 0.10em;
   text-transform: uppercase;
-  color: var(--fg-3);
-  border-right: var(--bd) solid var(--line);
+  color: var(--ink-3);
   transition: color var(--dur-1) var(--ease-out), background var(--dur-1) var(--ease-out);
   white-space: nowrap;
 }
-.seg > button:last-child { border-right: 0; }
-.seg > button:hover { color: var(--fg-1); background: var(--s-2); }
+.seg > button:hover { color: var(--ink-1); background: var(--sf-raised); }
 .seg > button[aria-pressed="true"] {
-  color: var(--blue-hi);
-  background: var(--blue-dim);
-  box-shadow: inset 0 -2px 0 var(--blue);
+  color: var(--acc-action-hi);
+  background: var(--tint-action);
+  box-shadow: inset 0 -2px 0 var(--acc-action);
 }
 
 /* --- tab panel --------------------------------------------------------- */

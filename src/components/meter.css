@@ -14,13 +14,13 @@
   display: block;
   height: 100%;
   width: var(--v, 0%);
-  background: var(--blue);
+  background: var(--acc-action);
   transition: width var(--dur-3) var(--ease-out);
 }
-.meter--up   > i { background: var(--green); }
-.meter--warn > i { background: var(--amber); }
-.meter--down > i { background: var(--red); }
-.meter--amber > i { background: var(--amber); }
+.meter--up   > i { background: var(--ok); }
+.meter--warn > i { background: var(--acc-action); }
+.meter--down > i { background: var(--acc-down); }
+.meter--acc-action > i { background: var(--acc-action); }
 
 /* --- segmented gauge: 20 hard blocks, instrument style ----------------- */
 .seg-meter {
@@ -39,7 +39,7 @@
   width: var(--v, 0%);
   background-image: repeating-linear-gradient(
     90deg,
-    var(--c, var(--green)) 0 3px,
+    var(--c, var(--ok)) 0 3px,
     transparent 3px 5px
   );
   transition: width var(--dur-3) var(--ease-out);
@@ -58,7 +58,7 @@
   font-family: var(--font-mono);
   font-size: var(--fs-10);
   font-variant-numeric: tabular-nums;
-  color: var(--fg-1);
+  color: var(--ink-1);
   text-align: right;
 }
 .meter-row .seg-meter,
@@ -73,15 +73,15 @@
 }
 .spark polyline {
   fill: none;
-  stroke: var(--blue);
+  stroke: var(--acc-action);
   stroke-width: 1.25;
   vector-effect: non-scaling-stroke;
 }
-.spark .area { stroke: none; fill: var(--blue-dim); }
-.spark--up polyline { stroke: var(--green); }
-.spark--up .area { fill: var(--green-dim); }
-.spark--down polyline { stroke: var(--red); }
-.spark--down .area { fill: var(--red-dim); }
+.spark .area { stroke: none; fill: var(--tint-action); }
+.spark--up polyline { stroke: var(--ok); }
+.spark--up .area { fill: var(--tint-ok); }
+.spark--down polyline { stroke: var(--acc-down); }
+.spark--down .area { fill: var(--tint-down); }
 .spark .base { stroke: var(--line); stroke-width: 1; }
 
 /* --- kpi block --------------------------------------------------------- */
@@ -99,7 +99,7 @@
   font-size: var(--fs-9);
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--fg-4);
+  color: var(--ink-4);
   line-height: 1;
   white-space: nowrap;
 }
@@ -108,28 +108,28 @@
   font-size: var(--fs-17);
   font-variant-numeric: tabular-nums slashed-zero;
   line-height: 1.1;
-  color: var(--fg-1);
+  color: var(--ink-1);
   white-space: nowrap;
 }
 .kpi-v .u {
   font-size: var(--fs-10);
-  color: var(--fg-3);
+  color: var(--ink-3);
   margin-left: 2px;
 }
 .kpi-d {
   font-family: var(--font-mono);
   font-size: var(--fs-9);
-  color: var(--fg-3);
+  color: var(--ink-3);
   white-space: nowrap;
 }
-.kpi-d--up   { color: var(--green); }
-.kpi-d--down { color: var(--red); }
+.kpi-d--up   { color: var(--ok); }
+.kpi-d--down { color: var(--acc-down); }
 
 /* --- heat cell --------------------------------------------------------- */
 .heat {
   display: block;
   height: 100%;
   min-height: 8px;
-  background: var(--navy);
+  background: var(--sf-page);
   opacity: var(--o, 0.2);
 }

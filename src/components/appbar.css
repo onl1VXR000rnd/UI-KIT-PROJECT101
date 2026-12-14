@@ -10,8 +10,8 @@
   display: flex;
   align-items: stretch;
   height: var(--bar-h);
-  background: var(--s-0);
-  border-bottom: var(--bd) solid var(--line-2);
+  background: var(--sf-panel);
+  border-bottom: var(--bd) solid var(--line-strong);
 }
 
 /* --- brand ------------------------------------------------------------- */
@@ -26,7 +26,7 @@
 
 .brand-mark {
   width: 13px; height: 13px;
-  background: var(--blue);
+  background: var(--acc-action);
   /* one cut corner is the only "curve" this system allows: none */
   clip-path: polygon(0 0, 100% 0, 100% 58%, 58% 100%, 0 100%);
   flex: 0 0 auto;
@@ -38,11 +38,11 @@
   font-weight: 700;
   letter-spacing: var(--tr-wide);
   text-transform: uppercase;
-  color: var(--fg-1);
+  color: var(--ink-1);
   line-height: 1;
 }
 .brand-name span {
-  color: var(--fg-4);
+  color: var(--ink-4);
   font-weight: 500;
   letter-spacing: 0.12em;
 }
@@ -50,7 +50,7 @@
 .brand-build {
   font-family: var(--font-mono);
   font-size: var(--fs-9);
-  color: var(--fg-4);
+  color: var(--ink-4);
   letter-spacing: 0.02em;
   margin-left: var(--sp-2);
 }
@@ -72,23 +72,23 @@
   font-weight: 600;
   letter-spacing: var(--tr-caps);
   text-transform: uppercase;
-  color: var(--fg-3);
+  color: var(--ink-3);
   border-right: var(--bd) solid var(--line);
   position: relative;
   transition: color var(--dur-2) var(--ease-out), background var(--dur-2) var(--ease-out);
 }
-.nav-i:hover { color: var(--fg-1); background: var(--s-1); }
+.nav-i:hover { color: var(--ink-1); background: var(--sf-panel); }
 .nav-i[aria-current="page"] {
-  color: var(--fg-1);
-  background: var(--s-1);
-  box-shadow: inset 0 -2px 0 var(--blue);
+  color: var(--ink-1);
+  background: var(--sf-panel);
+  box-shadow: inset 0 -2px 0 var(--acc-action);
 }
-.nav-i[aria-current="page"] .nav-n { color: var(--blue); }
+.nav-i[aria-current="page"] .nav-n { color: var(--acc-action); }
 
 .nav-n {
   font-family: var(--font-mono);
   font-size: var(--fs-9);
-  color: var(--fg-4);
+  color: var(--ink-4);
   font-weight: 400;
 }
 
@@ -114,19 +114,19 @@
   font-size: var(--fs-9);
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--fg-4);
+  color: var(--ink-4);
   line-height: 1;
 }
 .stat-v {
   font-family: var(--font-mono);
   font-size: var(--fs-11);
   font-variant-numeric: tabular-nums slashed-zero;
-  color: var(--fg-1);
+  color: var(--ink-1);
   line-height: 1;
   white-space: nowrap;
 }
-.stat-v--live { color: var(--green); }
-.stat-v--warn { color: var(--amber); }
+.stat-v--live { color: var(--ok); }
+.stat-v--warn { color: var(--acc-action); }
 
 /* --- status bar -------------------------------------------------------- */
 .statusbar {
@@ -136,11 +136,11 @@
   display: flex;
   align-items: stretch;
   height: var(--bar-h-3);
-  background: var(--s-0);
-  border-top: var(--bd) solid var(--line-2);
+  background: var(--sf-panel);
+  border-top: var(--bd) solid var(--line-strong);
   font-family: var(--font-mono);
   font-size: var(--fs-9);
-  color: var(--fg-3);
+  color: var(--ink-3);
   letter-spacing: 0.02em;
 }
 .statusbar > * {
@@ -164,7 +164,7 @@
   gap: var(--sp-3);
   height: var(--bar-h-2);
   padding: 0 var(--sp-3);
-  background: var(--s-0);
+  background: var(--sf-panel);
   border-bottom: var(--bd) solid var(--line);
 }
 
@@ -174,25 +174,25 @@
   gap: var(--sp-2);
   font-family: var(--font-mono);
   font-size: var(--fs-9);
-  color: var(--fg-3);
+  color: var(--ink-3);
   letter-spacing: 0.02em;
 }
-.crumbs b { color: var(--fg-1); font-weight: 400; }
-.crumbs i { color: var(--fg-4); font-style: normal; }
+.crumbs b { color: var(--ink-1); font-weight: 400; }
+.crumbs i { color: var(--ink-4); font-style: normal; }
 
 /* --- palette trigger --------------------------------------------------- */
 .stat--btn {
   cursor: pointer;
   transition: background var(--dur-1) var(--ease-out);
 }
-.stat--btn:hover { background: var(--s-2); }
+.stat--btn:hover { background: var(--sf-raised); }
 .stat--btn .stat-v { display: flex; align-items: center; gap: 2px; }
 .stat--btn .kbd {
   min-width: 12px;
   height: 12px;
-  border-color: var(--line-2);
+  border-color: var(--line-strong);
   background: transparent;
-  color: var(--fg-3);
+  color: var(--ink-3);
   font-size: var(--fs-9);
 }
 

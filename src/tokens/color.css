@@ -1,268 +1,262 @@
 /* ==========================================================================
    AEON COMPONENT UI KIT / tokens / color
-   v0.6.0 "ENGINEERED" — the two-value surface law.
+   v0.8.0 "TONAL" — the palette is transcribed from the redesign.
 
-   THE LAW, and it is the whole file:
+   WHAT CHANGED AND WHY
 
-       BLACK IS STRUCTURE. ONE GREY IS AGENCY.
-       #000000  every surface that holds information
-       #111111  every surface you can press, and nothing else
+   v0.7.x had two surfaces, both #000000, and a rule as the only separator.
+   The comment in this file used to call that a law. It was a cage: with one
+   surface there was nothing to step to, so every boundary had to be drawn as
+   a 1px line, and 102 of those lines became boxes around controls - a bevel
+   made of hairlines. The redesign answers it with four surface steps and
+   colour that carries a role.
 
-   Why the old ladder is gone. v0.5.0 had six surface steps (#000000, #0A0A0C,
-   #101012, #17171A, #1F1F23, #28282D) and a 2.2% white sheen on every panel
-   header. Six steps of grey are six chances to fake depth: a fill lighter than
-   the page reads as "raised", and once a surface is raised the eye expects a
-   light source, so the header grew a gradient to justify itself and the panel
-   grew an inner rim to look machined. Three separate rules, none of them
-   decided, and together they produced a grey bevel on 12 panels.
+   THE LADDER RUNS INWARD, NOT UP
 
-   With one value there is nothing to raise. A panel is a hole in the page
-   bounded by a rule. Depth is a value step and a rule, never a light.
+       #07070a  the page, and the header band that sits on it
+       #050507  a panel body
+       #030305  a row of data inside a panel
+       #000000  a well: a field, a search, an inactive chip
 
-   HUE IS A SECONDARY CUE, NEVER THE ONLY ONE. At maximum chroma five hues
-   cannot all sit 40 degrees apart: lime sits 35 degrees from green and 36 from
-   amber. So every hue also owns a CHANNEL (edge only / text only / fill) and a
-   REGION (which part of the interface it may appear in), and every directional
-   value carries a glyph. That is why this palette is safe under deuteranopia
-   without deleting a single colour from the mock.
+   Each step is ~2% luminance. Enough to separate, not enough to read as a
+   box. Depth is a step, never a line - and a line is now only allowed where
+   it is structural (a section rule) or semantic (a badge, an active chip, a
+   status box).
+
+   HUE IS A ROLE, NOT A DECORATION
+
+       orange  what the agent does: the action, the toggle, the slider, the
+               magic number, the corner bracket
+       green   status: saved, synced, net
+       blue    data up: a positive %, its bar, the selected filter
+       red     data down: a negative %, its bar, a sell
+       lime    the frame: the corner bracket that replaces the panel border
+       #ff0000 the thumb of a slider - position, and nothing else
+
+   Text is a six-step ink ladder, transcribed at the redesign's own values.
+   The three lowest steps sit below 4.5:1 by design (choice A, v0.8.0): the
+   redesign uses them for labels and tertiary data, and the gate names them
+   as an exempt tier instead of pretending they pass.
    ========================================================================== */
 
 :root {
-  /* --- surfaces: two values, no ladder ---------------------------------- */
-  --void:        #000000;   /* the page. Also the panel.                   */
-  --s-sunken:    #000000;   /* wells are black and bounded by a rule        */
-  --s-0:         #000000;   /* panel base                                   */
-  --s-1:         #000000;   /* header and footer: same value as the body    */
-  --s-2:         #111111;   /* AGENCY - hover, plate, anything pressable    */
-  --s-3:         #191919;   /* agency, pressed                              */
-  --s-4:         #000000;   /* overlay: black plus a rule, never a shadow   */
+  /* --- surfaces: four steps, inward ------------------------------------- */
+  --sf-page:    #07070a;   /* page, header band, table head              */
+  --sf-panel:   #050507;   /* panel body                                 */
+  --sf-row:     #030305;   /* data row                                   */
+  --sf-well:    #000000;   /* field, search, inactive chip               */
+  --sf-raised:  #0b0b0f;   /* hover on a panel                           */
+  --sf-pressed: #101014;   /* pressed                                    */
+  --sf-overlay: #0b0b0f;   /* dropdown, modal - lifted, never shadowed   */
 
-  /* --- lines: the only thing that draws structure ----------------------- */
-  --line:        rgba(255, 255, 255, 0.14);
-  --line-2:      rgba(255, 255, 255, 0.26);
-  --line-3:      rgba(255, 255, 255, 0.42);
+  /* --- line: one value, structural only --------------------------------- */
+  --line:        #131316;  /* section rule, table separator              */
+  --line-strong: #1f1f24;  /* the rule under a header band               */
 
-  /* --- text ------------------------------------------------------------- */
-  --fg-1:        #EDEDF0;   /* 17.6:1 on black */
-  --fg-2:        #A8A8B0;   /*  9.0:1 */
-  --fg-3:        #8A8A92;   /*  6.1:1 - the floor for text */
-  --fg-4:        #4E4E57;   /*  2.5:1 - decorative only, never a fact */
-  --fg-inv:      #000000;
+  /* --- ink: six steps, the redesign's own ------------------------------- */
+  --ink-1:   #b3b3b3;      /* 9.8:1 on --sf-row  - the brightest data    */
+  --ink-2:   #999999;      /* 7.2:1 - symbol, quantity                   */
+  --ink-3:   #808080;      /* 5.2:1 - secondary data                     */
+  --ink-4:   #666666;      /* 3.6:1 - LABEL tier (exempt, see gate)      */
+  --ink-5:   #4d4d4d;      /* 2.4:1 - panel title (exempt)               */
+  --ink-6:   #333333;      /* 1.6:1 - tertiary data (exempt)             */
+  --ink-inv: #050507;      /* text on a solid accent block               */
 
-  /* --- accents: five hues, five jobs, five regions ----------------------
-     Taken from the mock. Each one is stated with its channel and its region
-     because that, not the hex, is what makes the mapping unambiguous.
-     ---------------------------------------------------------------------- */
+  /* --- accent: action --------------------------------------------------- */
+  --acc-action:      #ff4e00;
+  --acc-action-hi:   #ff7a3d;
+  --acc-action-line: rgba(255, 78, 0, 0.55);
+  --tint-action:     #350f00;
+  --tint-action-ghost: rgba(255, 78, 0, 0.06);
 
-  /* MEASUREMENT - up. Text and glyph only, never an edge.               */
-  --green:       #1EE600;   /* 12.3:1 on black */
-  --green-hi:    #6BFF4D;
-  --green-dim:   rgba(30, 230, 0, 0.10);
-  --green-bd:    rgba(30, 230, 0, 0.55);
+  /* --- accent: status --------------------------------------------------- */
+  --ok:        #00ff18;
+  --ok-hi:     #5cff6b;
+  --ok-line:   rgba(0, 255, 24, 0.55);
+  --tint-ok:   #002d00;
 
-  /* MEASUREMENT - down, and destruction. Text, edge, fill.              */
-  --red:         #FF1A1A;   /*  5.4:1 */
-  --red-hi:      #FF5C5C;
-  --red-dim:     rgba(255, 26, 26, 0.10);
-  --red-bd:      rgba(255, 26, 26, 0.40);
+  /* --- accent: data ----------------------------------------------------- */
+  --acc-up:        #009eff;
+  --acc-up-hi:     #4dbcff;
+  --tint-select:   #002f5e;
 
-  /* ACTION - the things you do. Edge and fill; never a measurement.     */
-  --blue:        #0A84FF;   /*  5.8:1 */
-  --blue-hi:     #5AB0FF;
-  --blue-dim:    rgba(10, 132, 255, 0.10);
-  --blue-bd:     rgba(10, 132, 255, 0.40);
-  --blue-ghost:  rgba(10, 132, 255, 0.05);
+  --acc-down:      #c50000;
+  --acc-down-hi:   #ff3b2f;
+  --acc-down-line: rgba(197, 0, 0, 0.55);
+  --tint-down:     #160000;
 
-  /* PARAMETER - the values you SET before acting: lot, points, presets.
-     Controls and their values only. Never a P&L, never a price.         */
-  --lime:        #A9EF00;   /* 14.9:1 */
-  --lime-hi:     #C8FF4D;
-  --lime-dim:    rgba(169, 239, 0, 0.09);
-  --lime-bd:     rgba(169, 239, 0, 0.45);
+  /* --- accent: frame ---------------------------------------------------- */
+  --edge:      #94f100;
+  --edge-hi:   #b4ff3d;
+  --edge-line: rgba(148, 241, 0, 0.55);
+  --tint-edge: rgba(148, 241, 0, 0.09);
 
-  /* STATE - degraded and armed share one hue and are separated by TONE,
-     not by hue: armed is a solid block or a 2px edge, degraded is text or
-     a dashed edge. That is the "tonal" in Tonal Contrast Button System.  */
-  --amber:       #FFC53D;   /* 13.3:1 */
-  --amber-hi:    #FFD673;
-  --amber-dim:   rgba(255, 197, 61, 0.10);
-  --amber-bd:    rgba(255, 197, 61, 0.40);
-
-  --navy:        #000000;
+  /* --- the one position colour ------------------------------------------ */
+  --acc-pos:    #ff0000;
 
   /* --- semantic aliases ------------------------------------------------- */
-  --accent:      var(--blue);
-  --up:          var(--green);
-  --down:        var(--red);
-  --warn:        var(--amber);
-  --priv:        var(--amber);
-  --live:        var(--green);
-  --param:       var(--lime);
-  /* focus is an affordance, not a meaning: it does not get to spend a hue */
-  --focus:       #FFFFFF;
+  --accent:     var(--acc-action);
+  --up:         var(--acc-up);
+  --down:       var(--acc-down);
+  --warn:       var(--acc-action);
+  --priv:       var(--acc-action);
+  --live:       var(--ok);
+  --param:      var(--edge);
 
-  /* --- glow: zero. There is no state that emits light in this system ----
-     v0.5.0 allowed three. A ring that glows is a ring that is pretending to
-     be a lamp; the edge already says what it needs to say.                */
-  --glow-focus:  none;
-  --glow-crit:   none;
-  --glow-armed:  none;
+  /* focus is an affordance, not a meaning: it does not spend a hue */
+  --focus:      #ffffff;
 
-  --sel:         rgba(255, 255, 255, 0.14);
+  /* --- no light anywhere ------------------------------------------------ */
+  --glow-focus: none;
+  --glow-crit:  none;
+  --glow-armed: none;
+
+  --sel:        rgba(255, 255, 255, 0.10);
 
   /* --- value flash: a tint that decays, never a shadow ------------------ */
-  --flash-up:    rgba(30, 230, 0, 0.10);
-  --flash-down:  rgba(255, 26, 26, 0.11);
+  --flash-up:   rgba(0, 158, 255, 0.12);
+  --flash-down: rgba(197, 0, 0, 0.14);
 }
 
 /* ==========================================================================
-   SKIN: REDSHIFT
-   Long-wavelength monochrome, 580-650nm. Luminance carries all meaning.
-   The surface law does not change between skins: a skin remaps hue, not
-   structure. That is what makes the law a law.
+   SKIN: REDSHIFT — the same ladder, hue moved to the long end. A skin remaps
+   hue, not structure: the four surface steps stay four steps.
    ========================================================================== */
 [data-skin="redshift"] {
-  --void:        #000000;
-  --s-sunken:    #000000;
-  --s-0:         #000000;
-  --s-1:         #000000;
-  --s-2:         #1A0508;
-  --s-3:         #24080C;
-  --s-4:         #000000;
+  --sf-page:    #0a0605;
+  --sf-panel:   #070404;
+  --sf-row:     #040202;
+  --sf-well:    #000000;
+  --sf-raised:  #140a08;
+  --sf-pressed: #1c0e0b;
+  --sf-overlay: #140a08;
 
-  --line:        rgba(255, 120, 90, 0.16);
-  --line-2:      rgba(255, 120, 90, 0.30);
-  --line-3:      rgba(255, 120, 90, 0.46);
+  --line:        #1e120e;
+  --line-strong: #2c1a14;
 
-  --fg-1:        #F6E4DC;
-  --fg-2:        #C6A69C;
-  --fg-3:        #9A7A70;
-  --fg-4:        #5E4640;
-  --fg-inv:      #000000;
+  --ink-1:   #e8cfc4;
+  --ink-2:   #c9a89c;
+  --ink-3:   #a4857a;
+  --ink-4:   #7d6057;
+  --ink-5:   #5a423b;
+  --ink-6:   #3d2b26;
+  --ink-inv: #070404;
 
-  --blue:        #FF6B3D;
-  --blue-hi:     #FF8F6A;
-  --blue-dim:    rgba(255, 107, 61, 0.14);
-  --blue-ghost:  rgba(255, 107, 61, 0.06);
+  --acc-action:      #ff6b3d;
+  --acc-action-hi:   #ff8f6a;
+  --acc-action-line: rgba(255, 107, 61, 0.55);
+  --tint-action:     #2a0f06;
+  --tint-action-ghost: rgba(255, 107, 61, 0.06);
 
-  --green:       #FFB347;
-  --green-hi:    #FFC978;
-  --green-dim:   rgba(255, 179, 71, 0.13);
-  --green-bd:    rgba(255, 179, 71, 0.45);
+  --ok:        #ffb347;
+  --ok-hi:     #ffc978;
+  --ok-line:   rgba(255, 179, 71, 0.55);
+  --tint-ok:   #2a1c08;
 
-  --red:         #FF3B2F;
-  --red-hi:      #FF6B5F;
-  --red-dim:     rgba(255, 59, 47, 0.13);
+  --acc-up:        #ff8a5c;
+  --acc-up-hi:     #ffb08f;
+  --tint-select:   #2b1208;
 
-  --lime:        #FFE08A;
-  --lime-hi:     #FFEFC0;
-  --lime-dim:    rgba(255, 224, 138, 0.09);
-  --lime-bd:     rgba(255, 224, 138, 0.45);
+  --acc-down:      #c22a1f;
+  --acc-down-hi:   #ff3b2f;
+  --acc-down-line: rgba(194, 42, 31, 0.55);
+  --tint-down:     #1a0605;
 
-  --amber:       #FFD08A;
-  --amber-hi:    #FFE0B0;
-  --amber-dim:   rgba(255, 208, 138, 0.11);
+  --edge:      #ffd08a;
+  --edge-hi:   #ffe0b0;
+  --edge-line: rgba(255, 208, 138, 0.55);
+  --tint-edge: rgba(255, 208, 138, 0.09);
 
-  --navy:        #000000;
-
-  --focus:       #FFFFFF;
-  --sel:         rgba(255, 107, 61, 0.30);
-  --flash-up:    rgba(255, 179, 71, 0.12);
-  --flash-down:  rgba(255, 59, 47, 0.13);
+  --acc-pos:    #ff3b2f;
+  --sel:        rgba(255, 107, 61, 0.18);
+  --flash-up:   rgba(255, 179, 71, 0.12);
+  --flash-down: rgba(194, 42, 31, 0.14);
 }
 
 /* ==========================================================================
-   SKIN: EXTREME GRAYSCALE
-   A token remap, not `filter: grayscale(1)`. Colour's job goes to three
-   channels: glyph, weight, luminance. Side effect, not coincidence: this is
-   also the deuteranopia mode.
+   SKIN: GRAYSCALE — colour's job goes to glyph, weight and luminance.
+   Also the deuteranopia mode.
    ========================================================================== */
 [data-skin="grayscale"] {
-  --void:      #000000;
-  --s-sunken:  #000000;
-  --s-0:       #000000;
-  --s-1:       #000000;
-  --s-2:       #1C1C1C;
-  --s-3:       #262626;
-  --s-4:       #000000;
+  --sf-page:    #0a0a0a;
+  --sf-panel:   #070707;
+  --sf-row:     #040404;
+  --sf-well:    #000000;
+  --sf-raised:  #121212;
+  --sf-pressed: #1a1a1a;
+  --sf-overlay: #121212;
 
-  --line:      rgba(255, 255, 255, 0.16);
-  --line-2:    rgba(255, 255, 255, 0.32);
-  --line-3:    rgba(255, 255, 255, 0.50);
+  --line:        #1c1c1c;
+  --line-strong: #2a2a2a;
 
-  --fg-1:      #DEDEDE;
-  --fg-2:      #A6A6A6;
-  --fg-3:      #8C8C8C;
-  --fg-4:      #545454;
-  --fg-inv:    #000000;
+  --ink-1:   #b8b8b8;
+  --ink-2:   #9a9a9a;
+  --ink-3:   #808080;
+  --ink-4:   #666666;
+  --ink-5:   #4d4d4d;
+  --ink-6:   #333333;
+  --ink-inv: #070707;
 
-  --blue:      #C6C6C6;
-  --blue-hi:   #F0F0F0;
-  --blue-dim:  rgba(255, 255, 255, 0.13);
-  --blue-ghost:rgba(255, 255, 255, 0.05);
+  --acc-action:      #d0d0d0;
+  --acc-action-hi:   #f0f0f0;
+  --acc-action-line: rgba(255, 255, 255, 0.45);
+  --tint-action:     #1c1c1c;
+  --tint-action-ghost: rgba(255, 255, 255, 0.05);
 
-  --green:     #FFFFFF;
-  --green-hi:  #FFFFFF;
-  --green-dim: rgba(255, 255, 255, 0.16);
-  --green-bd:  rgba(255, 255, 255, 0.45);
+  --ok:        #ffffff;
+  --ok-hi:     #ffffff;
+  --ok-line:   rgba(255, 255, 255, 0.45);
+  --tint-ok:   #1e1e1e;
 
-  --red:       #8A8A8A;
-  --red-hi:    #A8A8A8;
-  --red-dim:   rgba(255, 255, 255, 0.05);
+  --acc-up:        #c8c8c8;
+  --acc-up-hi:     #eeeeee;
+  --tint-select:   #1a1a1a;
 
-  --lime:      #E4E4E4;
-  --lime-hi:   #F6F6F6;
-  --lime-dim:  rgba(255, 255, 255, 0.10);
-  --lime-bd:   rgba(255, 255, 255, 0.45);
+  --acc-down:      #6e6e6e;
+  --acc-down-hi:   #8f8f8f;
+  --acc-down-line: rgba(255, 255, 255, 0.30);
+  --tint-down:     #111111;
 
-  --amber:     #D8D8D8;
-  --amber-hi:  #F0F0F0;
-  --amber-dim: rgba(255, 255, 255, 0.10);
+  --edge:      #e4e4e4;
+  --edge-hi:   #f6f6f6;
+  --edge-line: rgba(255, 255, 255, 0.45);
+  --tint-edge: rgba(255, 255, 255, 0.08);
 
-  --navy:      #000000;
-
-  --focus:     #FFFFFF;
-  --sel:       rgba(255, 255, 255, 0.28);
-  --flash-up:  rgba(255, 255, 255, 0.16);
-  --flash-down:rgba(255, 255, 255, 0.07);
+  --acc-pos:    #ffffff;
+  --sel:        rgba(255, 255, 255, 0.20);
+  --flash-up:   rgba(255, 255, 255, 0.14);
+  --flash-down: rgba(255, 255, 255, 0.07);
 }
 
 /* ==========================================================================
    SKIN OVERRIDES THAT ARE NOT TOKENS
    Hazard cannot be a hue in grayscale, so it becomes the highest-contrast
-   block on screen. Note what is NOT here any more: the grayscale panel border
-   used to be a stronger --line-2 drawn as an inset rim to replace the
-   separation hue. With one surface value the rim is gone in every skin, so
-   the exception is gone with it.
+   block on screen.
    ========================================================================== */
-
 [data-skin="grayscale"] .btn--solid-danger,
 [data-skin="grayscale"] .btn--danger {
-  background: #FFFFFF;
+  background: #ffffff;
   color: #000000;
-  border-color: #FFFFFF;
   font-weight: 700;
 }
 
 [data-skin="grayscale"] .badge--down {
-  background: #FFFFFF;
+  background: #ffffff;
   color: #000000;
-  border-color: #FFFFFF;
   font-weight: 700;
 }
 [data-skin="grayscale"] .badge--warn {
   background: transparent;
   border-style: dashed;
-  color: #D8D8D8;
+  color: #d8d8d8;
 }
 [data-skin="grayscale"] .badge--up,
 [data-skin="grayscale"] .badge--info {
   background: rgba(255, 255, 255, 0.14);
-  border-color: rgba(255, 255, 255, 0.30);
-  color: #FFFFFF;
+  color: #ffffff;
 }
-[data-skin="grayscale"] .badge--mute { background: transparent; color: #6E6E6E; }
+[data-skin="grayscale"] .badge--mute { background: transparent; color: #6e6e6e; }
 
-[data-skin="grayscale"] .side-tag--long  { border-color: #FFFFFF; color: #FFFFFF; }
-[data-skin="grayscale"] .side-tag--short { border-color: #6A6A6A; color: #A0A0A0; }
-[data-skin="grayscale"] .meter i         { background: #E8E8E8; }
+[data-skin="grayscale"] .side-tag--long  { color: #ffffff; }
+[data-skin="grayscale"] .side-tag--short { color: #a0a0a0; }
+[data-skin="grayscale"] .meter i         { background: #e8e8e8; }

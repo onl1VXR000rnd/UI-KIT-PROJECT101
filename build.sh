@@ -22,7 +22,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-VER="0.7.2"
+VER="0.8.0"
 OUT="dist/aeon.css"
 
 # stable order, independent of the cascade order used for the body
